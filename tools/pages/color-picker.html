@@ -1,0 +1,23 @@
+<!-- Color Picker's own site: one colour, and everything on the page mixed from it. Facts from main.java and Controls.java; the numbers about HSB were counted over all 16,777,216 colours -->
+<div class="ck">
+  <section class="ck-hero" id="pick">
+    <h1><span class="sr">Color Picker</span></h1><p class="ck-lead">Color Picker. Six digits, 16,777,216 colours. Turn one.</p>
+    <div class="ck-dial sw-atom" role="group" aria-label="The colour, digit by digit"></div>
+    <div class="ck-under"><p data-name aria-live="polite"></p><div class="ck-chips" data-chips role="group" aria-label="Lighter and darker"></div>
+      <div class="ck-row"><button type="button" data-any>Any colour</button><button type="button" data-eye>From my screen</button><input type="text" data-type placeholder="#7C3AED, or teal" aria-label="Type a code or the name of a colour" spellcheck="false" autocomplete="off"></div></div>
+  </section>
+
+  <section class="ck-codes" id="codes"><div><h2>Three ways to write it</h2><p>That’s all the app does: you choose a colour, it gives you the code. Screens think in RGB. HEX is the same three numbers in short. HSB is how you’d say it: which colour, how strong, how bright.</p>
+      <div class="ck-row" role="group" aria-label="How to copy"><button type="button" data-css="0" aria-pressed="true">As the app copies it</button><button type="button" data-css="1" aria-pressed="false">Ready for CSS</button></div>
+      <dl><div><dt>RGB</dt><dd data-code="rgb"></dd><button type="button" data-copy="rgb" aria-label="Copy RGB">Copy</button></div><div><dt>HEX</dt><dd data-code="hex"></dd><button type="button" data-copy="hex" aria-label="Copy HEX">Copy</button></div><div><dt>HSB</dt><dd data-code="hsb"></dd><button type="button" data-copy="hsb" aria-label="Copy HSB">Copy</button></div></dl></div>
+    <div class="ck-sl"><label>Red<input type="range" min="0" max="255" aria-label="Red"><output></output></label><label>Green<input type="range" min="0" max="255" aria-label="Green"><output></output></label><label>Blue<input type="range" min="0" max="255" aria-label="Blue"><output></output></label><label>Hue<input type="range" min="0" max="1000" aria-label="Hue"><output></output></label><label>Saturation<input type="range" min="0" max="1000" aria-label="Saturation"><output></output></label><label>Brightness<input type="range" min="0" max="1000" aria-label="Brightness"><output></output></label></div></section>
+
+  <section class="ck-half" id="hsb"><div><h2>HSB is only nearly your colour</h2><p>My app rounds the three HSB numbers to two decimals. That leaves 767,523 colours it can name. There are 16,777,216.</p><p>So if the exact shade matters, copy RGB or HEX.</p><p class="big" data-was></p></div><div data-half><p>What comes back</p><p class="big" data-is></p><p data-lost aria-live="polite"></p></div></section>
+
+  <section class="ck-win" id="window"><div><h2>The whole window turns</h2><p>No little square in a corner. The window becomes the colour, so you see it large, the way you’ll use it.</p><p>The text stays black, though, on every colour. On about a fifth of them you have to squint.</p><p class="told" data-read aria-live="polite"></p><div class="ck-row"><button type="button" data-dark>Show me a bad one</button><button type="button" data-cancel>Press Cancel in the chooser</button></div></div>
+    <div class="ck-app"><p class="ck-bar">Color Chooser</p><div class="in"><p data-a="rgb"></p><i>Copy</i><p data-a="hex"></p><i>Copy</i><p data-a="hsb"></p><i>Copy</i><label>Change Colour<input type="color" aria-label="Change Colour"></label></div></div></section>
+
+  <section class="ck-twice" id="twice"><div><h2>I built it twice</h2></div><div><h3>Java Swing</h3><p>129 lines in one file. Java’s own colour chooser with its five tabs, and a window that takes the colour on. This is the one you can download.</p></div><div><h3>JavaFX</h3><p>The same idea, laid out in a design file instead of by hand. HSB comes in degrees and percent, with one decimal. The window stays white in this one. You’ll find it in the source.</p></div></section>
+
+  <section class="ck-get" id="get"><h2>Keep it on your desk</h2><p>89 KB, for Windows, with Java 21 or newer.</p><p class="ck-row"><a href="download.html">Download</a><a href="docs.html">Read the docs</a><a href="https://github.com/Shashwat-Gupta57/Color-Picker" target="_blank" rel="noopener">Source code</a></p></section>
+</div>

@@ -213,7 +213,7 @@ window.DOCS = {
     files: [{ name: 'res/saves.txt', d: 'Your high score' }]
   },
   'color-picker': {
-    guide: [{ t: 'Pick', d: 'Click Change Colour and choose any colour.' }, { t: 'Copy', d: 'Each of RGB, HEX and HSB has its own Copy button.' }, { t: 'Paste', d: 'The code is on your clipboard, ready for CSS, design tools or code.' }],
+    guide: [{ t: 'Pick', d: 'Click Change Colour and choose any colour.' }, { t: 'Copy', d: 'Each of RGB, HEX and HSB has its own Copy button.' }, { t: 'Paste', d: 'The numbers are on your clipboard. HEX comes without the #, so add it for CSS.' }],
     usecases: [{ t: 'Web & UI work', d: 'Grab a HEX for CSS or an HSB for design tools.' }]
   },
   'tic-tac-toe': {
