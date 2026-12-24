@@ -1,0 +1,75 @@
+<!-- CodeMeter's own site: an elevation drawing. The formulas are PhysicalCalculator.java's, the terminal text is real output of version 2.5.2 -->
+<div class="cm">
+  <section class="cm-hero" id="tower"><canvas class="cm-draw" role="img" aria-label="An elevation drawing: your code as a stack of paper, next to things of known height"></canvas>
+    <div class="cm-head"><h1>How tall is your code?</h1><p>Print it on both sides, stack the paper, and measure.</p>
+      <p class="cm-tall"><b data-tall></b><span data-like aria-live="polite"></span></p></div>
+    <div class="cm-panel"><label class="cm-num">Lines<input type="text" inputmode="numeric" data-type aria-label="Lines of code"></label><input type="range" min="100" max="1000" step="1" data-lines aria-label="Lines of code, from ten to ten billion">
+      <div class="cm-pre" role="group" aria-label="Examples"><button type="button" data-n="6327">CodeMeter itself</button><button type="button" data-n="120000">Redis</button><button type="button" data-n="30000000">Linux</button><button type="button" data-n="2000000000">Google</button><button type="button" data-n="910800000">One Burj Khalifa</button></div></div></section>
+
+  <section class="cm-rep" id="report"><div><h2>Every number has a reason</h2><p>My rule for this tool: if a figure rests on a guess, you can see the guess and change it. The paper, the font, the price, how fast you read. All of it is in <code>codemeter config</code>.</p>
+      <div class="cm-set"><label>Font size<output></output><input type="range" min="6" max="24" data-s="pt" data-u="pt"></label><label>Line spacing<output></output><input type="range" min="0.8" max="2" step="0.05" data-s="spacing" data-u=""></label><label>Paper thickness<output></output><input type="range" min="0.04" max="0.4" step="0.01" data-s="thick" data-u="mm"></label><label>Paper weight<output></output><input type="range" min="50" max="250" step="5" data-s="gsm" data-u="gsm"></label><label>Price of a page<output></output><input type="range" min="0.01" max="0.5" step="0.01" data-s="cost" data-u="$"></label><label>Reading speed<output></output><input type="range" min="50" max="800" step="10" data-s="read" data-u="wpm"></label><label class="chk"><input type="checkbox" data-s="both"> Print on both sides</label></div><p class="cm-row"><button type="button" data-reset>Back to the defaults</button></p></div>
+    <div class="cm-sheet"><h3><span data-lc></span> lines, printed</h3><dl><div><dt>Pages, at <span data-rows></span> lines each</dt><dd data-m="pages"></dd></div><div><dt>Sheets of A4</dt><dd data-m="sheets"></dd></div><div><dt>Weight</dt><dd data-m="kg"></dd></div><div><dt>Books of 300 pages</dt><dd data-m="books"></dd></div><div><dt>Trees</dt><dd data-m="trees"></dd></div><div><dt>Cost</dt><dd data-m="cost"></dd></div><div><dt>Printing it</dt><dd data-m="print"></dd></div><div><dt>Reading it, without a break</dt><dd data-m="read"></dd></div><div><dt>Typing it again</dt><dd data-m="type"></dd></div></dl><p class="small">With 40 characters a line. The real thing counts yours.</p></div></section>
+
+  <section class="cm-far" id="distance"><h2>And if you laid it out in one line?</h2><p>Every character, side by side, 1.5 millimetres each. <span data-lc></span> lines come to <b data-km></b>. That’s <b data-kmlike></b>.</p><svg class="cm-dist" viewBox="0 0 1000 240" role="img" aria-label="The length of all characters on a scale from one metre to the Moon"></svg></section>
+
+  <section class="cm-term" id="terminal"><div><h2>It tells you a story</h2><p>One command, and it walks you through your own project, page by page. This is real output: CodeMeter 2.5.2, measuring itself.</p>
+      <div role="tablist" aria-label="Commands"><button type="button" role="tab" id="t1" aria-controls="o1" data-tab>scan</button><button type="button" role="tab" id="t2" aria-controls="o2" data-tab>scan -t compact</button><button type="button" role="tab" id="t3" aria-controls="o3" data-tab>compare</button><button type="button" role="tab" id="t4" aria-controls="o4" data-tab>stats</button></div><p>There’s also <code>history</code>, <code>wrapped</code>, <code>milestones</code>, <code>export</code>, <code>config</code>, <code>doctor</code> and <code>benchmark</code>. <a href="docs.html#commands">What they do.</a></p></div>
+    <div class="cm-screen"><pre id="o1" role="tabpanel" aria-labelledby="t1" tabindex="0"><i>$ codemeter scan .</i>
+
+<i>Your codebase contains</i>
+<b class="y">4,944 lines of code</b>
+
+<i>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</i>
+
+LINE STACK
+
+If you stacked every single sheet of paper vertically,
+the tower would be
+<b>0.6 centimetres tall.</b>
+
+about the height of a matchbox.
+
+<i>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</i>
+
+CHARACTER DISTANCE
+
+If you placed every character in your codebase
+side by side, it would stretch
+<b>366.7 metres.</b>
+<i>(Calculated using 1.50 mm character width)</i>
+
+Equivalent to:
+<b class="g">✓ 4 football fields</b></pre><pre id="o2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><i>$ codemeter scan . -t compact</i>
+
+<b class="c">CODEMETER</b>
+. • 4,947 lines • 74 files
+<i>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</i>
+<b>Stack:</b> 0.6 cm (about the height of a matchbox.)
+<b>Weight:</b> 0.3 kg (about the weight of a smartphone.)
+<b>Length:</b> 366.8 m (4 football fields)
+<i>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</i></pre><pre id="o3" role="tabpanel" aria-labelledby="t3" tabindex="0" hidden><i>$ codemeter compare</i>
+
+Project Growth
+
+<i>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</i>
+
+Lines                +3 (0.0%)
+Files                +1 (1.4%)
+Characters           +93 (0.0%)
+Largest Language     Java unchanged</pre><pre id="o4" role="tabpanel" aria-labelledby="t4" tabindex="0" hidden><i>$ codemeter stats</i>
+
+LOC	4944
+Files	73
+Languages	10
+Characters	244455
+Words	19177
+Pages	116
+Character Distance	0.4 km</pre></div></section>
+
+  <section class="cm-ach" id="achievements"><h2>27 marks on the wall</h2><p data-got aria-live="polite"></p><ul class="sw-atom"><li><span aria-hidden="true">🔍</span><b>First Scan</b><small>Complete your first scan</small></li><li><span aria-hidden="true">🧭</span><b>Explorer</b><small>Scan 5 different projects</small></li><li><span aria-hidden="true">📦</span><b>Repository Collector</b><small>Scan 10 different projects</small></li><li><span aria-hidden="true">🗺️</span><b>Survey Master</b><small>Scan 25 different projects</small></li><li><span aria-hidden="true">📄</span><b>Centurion</b><small>100 files in a project</small></li><li><span aria-hidden="true">📚</span><b>Library</b><small>1,000 files</small></li><li><span aria-hidden="true">🏛️</span><b>Archive</b><small>10,000 files</small></li><li><span aria-hidden="true">🌆</span><b>Metropolis</b><small>100,000 files</small></li><li data-a="l 1000"><span aria-hidden="true">📝</span><b>Getting Started</b><small>1,000 lines</small></li><li data-a="l 10000"><span aria-hidden="true">✍️</span><b>Author</b><small>10,000 lines</small></li><li data-a="l 100000"><span aria-hidden="true">📖</span><b>Book Author</b><small>100,000 lines</small></li><li data-a="l 1000000"><span aria-hidden="true">📕</span><b>Novelist</b><small>1,000,000 lines</small></li><li data-a="l 10000000"><span aria-hidden="true">📗</span><b>Encyclopedia</b><small>10,000,000 lines</small></li><li data-a="c 1000000"><span aria-hidden="true">⌨️</span><b>Million Characters</b><small>1,000,000 characters</small></li><li data-a="c 10000000"><span aria-hidden="true">💎</span><b>Diamond Fingers</b><small>10,000,000 characters</small></li><li data-a="c 100000000"><span aria-hidden="true">👑</span><b>Royal Typist</b><small>100,000,000 characters</small></li><li data-a="k 1"><span aria-hidden="true">🏃</span><b>First Kilometer</b><small>Your code stretches 1 km</small></li><li data-a="k 42"><span aria-hidden="true">🏅</span><b>Marathon Runner</b><small>It stretches a marathon</small></li><li data-a="k 100"><span aria-hidden="true">🚴</span><b>Century Rider</b><small>It stretches 100 km</small></li><li data-a="t 1000"><span aria-hidden="true">🏔️</span><b>Mountain Builder</b><small>The stack is 1,000 m tall</small></li><li data-a="e 1"><span aria-hidden="true">🌍</span><b>Planet Walker</b><small>1% of the way around the Earth</small></li><li><span aria-hidden="true">💯</span><b>Century</b><small>100 scans</small></li><li><span aria-hidden="true">🎯</span><b>Sharpshooter</b><small>500 scans</small></li><li><span aria-hidden="true">🌐</span><b>Polyglot</b><small>5 languages in one project</small></li><li><span aria-hidden="true">🗼</span><b>Tower of Babel</b><small>10 languages in one project</small></li><li><span aria-hidden="true">📈</span><b>Double Up</b><small>Twice the size since the last scan</small></li><li><span aria-hidden="true">🚀</span><b>Rocket Growth</b><small>Ten times the size since the last scan</small></li></ul></section>
+
+  <section class="cm-get" id="get"><div><h2>Measure yours</h2><p>A single program for Windows, macOS and Linux. No Java. The counting itself is done by <a href="https://github.com/boyter/scc" target="_blank" rel="noopener">scc</a>, so that has to be installed as well.</p><p class="cm-row"><a href="docs.html">Read the docs</a><a href="download.html">All downloads</a><a href="https://github.com/Shashwat-Gupta57/CodeMeter" target="_blank" rel="noopener">Source code</a></p></div>
+    <div><div class="cm-pre" role="group" aria-label="Your system"><button type="button" data-os="win">Windows</button><button type="button" data-os="mac">macOS</button><button type="button" data-os="linux">Linux</button><button type="button" data-os="jar">Any, with Java 21</button></div>
+      <div data-for="win"><p class="cmd"><code>scoop install main/scc</code><button type="button" data-cp aria-label="Copy the command">Copy</button></p><p class="cmd"><code>scoop bucket add shashwat-gupta57 https://github.com/Shashwat-Gupta57/scoop-bucket</code><button type="button" data-cp aria-label="Copy the command">Copy</button></p><p class="cmd"><code>scoop install shashwat-gupta57/codemeter</code><button type="button" data-cp aria-label="Copy the command">Copy</button></p></div><div data-for="mac" hidden><p class="cmd"><code>brew install scc</code><button type="button" data-cp aria-label="Copy the command">Copy</button></p><p class="cmd"><code>brew tap Shashwat-Gupta57/homebrew-tap</code><button type="button" data-cp aria-label="Copy the command">Copy</button></p><p class="cmd"><code>brew install codemeter</code><button type="button" data-cp aria-label="Copy the command">Copy</button></p><p class="small">For Macs with Apple chips. On an Intel Mac, use the JAR.</p></div><div data-for="linux" hidden><p class="cmd"><code>go install github.com/boyter/scc/v3@latest</code><button type="button" data-cp aria-label="Copy the command">Copy</button></p><p class="cmd"><code>nix run github:Shashwat-Gupta57/CodeMeter</code><button type="button" data-cp aria-label="Copy the command">Copy</button></p><p class="small">Or take the program for x64 or ARM from the downloads.</p></div><div data-for="jar" hidden><p class="cmd"><code>java -jar codemeter.jar scan .</code><button type="button" data-cp aria-label="Copy the command">Copy</button></p><p class="small">The JAR is with the downloads. It needs scc too.</p></div>
+      <p class="cmd"><code>codemeter scan .</code><button type="button" data-cp aria-label="Copy the command">Copy</button></p></div></section>
+</div>

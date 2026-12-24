@@ -247,7 +247,7 @@ window.DOCS = {
     faq: [{ q: 'Does it upload my code?', a: 'No. It runs locally and only writes a file.' }, { q: 'What does it skip?', a: 'build/, target/, .git/, node_modules/, .gradle/, .idea/ and compiled files — plus anything in .jctxignore.' }]
   },
   'codemeter': {
-    guide: [{ t: 'Install', d: 'Homebrew, Winget, Scoop, Nix or the JAR — see Download.' }, { t: 'Scan', d: 'codemeter scan . in any project.' }, { t: 'Explore', d: 'history, compare, milestones and wrapped show how it grows.' }, { t: 'Share', d: 'codemeter export -f png -o report.png' }],
+    guide: [{ t: 'Install', d: 'Homebrew, Scoop, Nix or the JAR, plus scc or cloc to do the counting — see Download.' }, { t: 'Scan', d: 'codemeter scan . in any project.' }, { t: 'Explore', d: 'history, compare, milestones and wrapped show how it grows.' }, { t: 'Share', d: 'codemeter export -f png -o report.png' }],
     usecases: [{ t: 'Your year in code', d: 'codemeter wrapped at the end of the year.' }, { t: 'CI dashboards', d: 'codemeter stats emits script-friendly numbers.' }]
   },
   'nglobe': {

@@ -265,26 +265,25 @@ window.PROJECTS = [
     year: '2026',
     tags: ['Java 21', 'CLI', 'GraalVM', 'Picocli'],
     poster: { from: '#0f172a', to: '#14b8a6', ink: '#fff', glyph: '📏' },
-    stats: [['5,100+', 'lines of Java'], ['29', 'commits'], ['4', 'package managers'], ['6', 'export formats']],
+    stats: [['5,100+', 'lines of Java'], ['29', 'commits'], ['3', 'package managers'], ['6', 'export formats']],
     links: [{ label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/CodeMeter' }],
     story: [
-      'Every line counter tells you a number. CodeMeter tells you what the number means. Ten thousand lines of code is a stack of paper nineteen millimetres tall, weighing almost a kilogram — and a big enough codebase is measured in football fields, Eiffel Towers and the trees it would take to print it.',
-      'It is a fast, editorial-grade command-line app in Java 21 — not a TUI, just beautifully typeset output — with achievements, history, comparisons and a year-end "wrapped". It ships as a native GraalVM binary, so it starts instantly with no JVM, and it’s published to Homebrew, Winget, Scoop and Nix.'
+      'Every line counter tells you a number. CodeMeter tells you what the number means. Ten thousand lines of code is a stack of paper nine millimetres tall, weighing almost half a kilogram — and a big enough codebase is measured in football fields, Eiffel Towers and the trees it would take to print it.',
+      'It is a fast, editorial-grade command-line app in Java 21 — not a TUI, just beautifully typeset output — with achievements, history, comparisons and a year-end "wrapped". It ships as a native GraalVM binary, so it starts instantly with no JVM, and you can get it with Homebrew, Scoop or Nix.'
     ],
     highlights: [
       { t: 'Physical metrics', d: 'Lines become meters, kilograms, pages, football fields, Eiffel Towers, Burj Khalifas and trees.' },
-      { t: 'Blazing fast', d: 'Powered by scc and cloc underneath for the actual counting.' },
+      { t: 'Fast', d: 'scc or cloc does the actual counting underneath, so one of them has to be installed.' },
       { t: 'Achievements & ranks', d: 'Unlockable milestones that turn a growing codebase into a game.' },
       { t: 'History & compare', d: 'Every scan is remembered; compare your workspace with the last one.' },
       { t: 'Wrapped', d: 'A crafted end-of-year summary of everything you wrote.' },
       { t: 'Export anywhere', d: 'PDF, SVG, PNG, JSON, CSV and Markdown reports.' },
       { t: 'CI-friendly', d: 'Raw, script-friendly stats for pipelines.' },
-      { t: 'Zero dependencies', d: 'A native GraalVM executable — instant start, no Java required.' }
+      { t: 'No Java needed', d: 'A native GraalVM executable that starts instantly.' }
     ],
     install: [
       { label: 'Homebrew', code: 'brew tap Shashwat-Gupta57/homebrew-tap\nbrew install codemeter' },
-      { label: 'Winget', code: 'winget install ShashwatGupta.CodeMeter' },
-      { label: 'Scoop', code: 'scoop bucket add shashwat-gupta57 https://github.com/Shashwat-Gupta57/scoop-bucket\nscoop install shashwat-gupta57/codemeter' },
+      { label: 'Scoop', code: 'scoop bucket add shashwat-gupta57 https://github.com/Shashwat-Gupta57/scoop-bucket\nscoop install shashwat-gupta57/codemeter scc' },
       { label: 'Nix', code: 'nix run github:Shashwat-Gupta57/CodeMeter' },
       { label: 'JAR', code: 'java -jar codemeter.jar' }
     ],
