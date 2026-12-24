@@ -236,9 +236,9 @@ window.DOCS = {
     faq: [{ q: 'The screen doesn’t clear in my console.', a: 'The game clears the screen with \\u000C, which BlueJ understands. Use the exe (which translates it) in Windows Terminal, or run it in BlueJ.' }]
   },
   'widgets': {
-    controls: [{ keys: 'Drag', action: 'Move a widget anywhere — it remembers where' }, { keys: 'Edit', action: 'Weather and Mix: change the city' }, { keys: 'Control panel', action: 'Clock: recolour, move, resize, add or remove' }],
+    controls: [{ keys: 'Drag', action: 'Move a widget anywhere — it remembers where' }, { keys: 'Edit / Save', action: 'Weather and Mix: unlock the widget to drag it, then keep the position' }, { keys: 'Control panel', action: 'Clock: recolour, move, resize, add or remove' }],
     files: [{ name: 'weather.properties', d: 'apiKey and city for the Weather and Mix widgets' }, { name: 'widget.properties', d: 'The widget’s last position (written automatically)' }, { name: 'res/', d: 'Fonts and weather art' }],
-    faq: [{ q: 'The weather says “not available”.', a: 'Put a free WeatherAPI key in weather.properties next to the exe, and check the city name.' }]
+    faq: [{ q: 'The weather says “not available”.', a: 'Put a free WeatherAPI key in weather.properties next to the exe, and check the city name. Write spaces as %20, like New%20York.' }]
   },
   'jctx': {
     guide: [{ t: 'Install', d: 'pip install jctx' }, { t: 'Run', d: 'Jctx "path/to/project" — context.txt appears in the project folder.' }, { t: 'Paste', d: 'Paste it into any AI chat, then ask your question.' }],

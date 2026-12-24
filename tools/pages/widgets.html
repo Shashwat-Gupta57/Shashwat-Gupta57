@@ -1,0 +1,26 @@
+<!-- Widgets' own site: a desktop. The wallpaper follows the time and the weather, and the widgets on it follow the rules of MixWidget.java, WeatherWidget.java and ClockWidget.java -->
+<div class="wg">
+  <canvas class="wg-wall" aria-hidden="true"></canvas>
+  <section class="wg-desk" id="desk">
+    <div class="wg-title"><h1>Widgets</h1><p>A clock, the weather, or both, right on your wallpaper. These are real size, and they work: press Edit and put them where you like.</p></div>
+    <div class="w clock sw-atom" data-id="clock"><b data-time>00:00:00</b><button type="button" class="edit" aria-label="Edit: unlock this widget to move it">Edit</button></div>
+    <div class="w mix sw-atom" data-id="mix"><b data-time>00:00:00</b><i data-date>00-00-0000</i><p><img data-mi src="../../assets/img/widgets/cloudy.png" width="50" height="50" alt=""><span data-mt></span></p><button type="button" class="edit" aria-label="Edit: unlock this widget to move it">Edit</button></div>
+    <div class="w wea sw-atom" data-id="weather"><p><img data-wi src="../../assets/img/widgets/cloudy.png" width="50" height="50" alt=""><span data-w0></span></p><p data-w1></p><p data-w2></p><p data-w3></p><p data-w4></p><p data-w5></p><button type="button" class="edit" aria-label="Edit: unlock this widget to move it">Edit</button></div>
+  </section>
+
+  <section id="weather"><div class="pn wide"><h2>60 kinds of weather, <span data-n>11</span> with a picture</h2><p>The service I ask has sixty names for what’s outside. My widgets look for an exact match, and they only know a few. For “Overcast” or “Light rain” there’s nothing, so the picture from before stays up, and it may well be a sun.</p><p>Choose one. The widgets above and the sky behind this follow. The numbers in them are examples.</p>
+    <p class="told" data-kind aria-live="polite">The ones with a picture have it in front.</p><div class="minis"><p><img data-wi src="../../assets/img/widgets/cloudy.png" width="40" height="40" alt=""><span><small>Weather</small><br><span data-w0></span></span></p><p><img data-mi src="../../assets/img/widgets/cloudy.png" width="40" height="40" alt=""><span><small>Mix</small><br><span data-mt></span></span></p></div><ul class="kinds sw-atom"></ul>
+    <label class="sun">Time of day <output data-hour></output><input type="range" min="0" max="96" data-sun aria-label="Time of day"></label><p class="wg-row"><button type="button" data-now>Back to now</button></p></div></section>
+
+  <section id="clock" class="right"><div class="pn"><h2>How to grab something that isn’t there</h2><p>The clock is only digits. Its window is completely see-through, and Windows lets every click fall through a window like that. Good for the icons underneath. Bad if you want to move the clock.</p><p>So when you press Move Widget, the window gets one part in 255 of black. Nobody can see it, and from then on the mouse can hold it.</p>
+    <div class="thru"><button type="button" class="folder"><svg viewBox="0 0 64 52" aria-hidden="true"><path fill="#f2b632" d="M4 6h20l6 7h30v35H4z"/><path fill="#ffd769" d="M4 18h56v30H4z"/></svg>Folder</button><div class="ghost"><b data-time>00:00:00</b></div></div>
+    <label>Black <output data-al></output><input type="range" min="0" max="255" value="0" data-alpha aria-label="How black the window is"></label><p class="told" data-hit aria-live="polite"></p></div></section>
+
+  <section id="setup"><div class="pn"><h2>Tell it where you live</h2><p>The weather needs a key of your own. It’s free, at <a href="https://www.weatherapi.com/signup.aspx" target="_blank" rel="noopener">weatherapi.com</a>. Then it’s two lines in a file.</p>
+    <label>Key<input type="text" data-key placeholder="YOUR_FREE_WEATHERAPI_KEY" autocomplete="off" spellcheck="false"></label><label>City<input type="text" data-city value="New Delhi" autocomplete="off" spellcheck="false"></label>
+    <pre data-file></pre><p class="told" data-tip aria-live="polite"></p><p class="wg-row"><button type="button" data-copy>Copy</button></p><p class="small">Every five minutes the widget asks for <code data-url></code></p><p class="small">What you type here stays on this page.</p></div></section>
+
+  <section id="get" class="right"><div class="pn wide"><h2>Take one, or all three</h2><p>For Windows, with Java 21 or newer. Each one is a program of its own.</p>
+    <ul class="three"><li><h3>Clock</h3><p>Hours, minutes, seconds. Any colour, any size.</p><a href="https://github.com/Shashwat-Gupta57/Widgets/releases/download/v1.0.0/Widgets-clock-1.0.0-windows.zip">Download, 158 KB</a></li><li><h3>Weather</h3><p>Temperature, wind, pressure, humidity.</p><a href="https://github.com/Shashwat-Gupta57/Widgets/releases/download/v1.0.0/Widgets-weather-1.0.0-windows.zip">Download, 282 KB</a></li><li><h3>Mix</h3><p>Time, date and weather on one panel.</p><a href="https://github.com/Shashwat-Gupta57/Widgets/releases/download/v1.0.0/Widgets-mix-1.0.0-windows.zip">Download, 283 KB</a></li></ul>
+    <p class="wg-row"><a href="docs.html">Read the docs</a><a href="https://github.com/Shashwat-Gupta57/Widgets" target="_blank" rel="noopener">Source code</a></p></div></section>
+</div>

@@ -694,10 +694,10 @@ window.PROJECTS = [
     ],
     highlights: [
       { t: 'Weather Widget', d: 'Live conditions, temperature, wind speed and direction, pressure and humidity — refreshed every five minutes.' },
-      { t: 'Clock Widget', d: 'A transparent clock with a control panel: recolour it, move it, resize it, add or remove it. Plus 24-hour and JavaFX versions.' },
+      { t: 'Clock Widget', d: 'A transparent clock with a control panel: recolour it, move it, resize it, add or remove it.' },
       { t: 'MixWidget', d: 'Time, date and weather together, with its own illustrations for sun, cloud, rain, fog, snow, dust and storms.' },
       { t: 'Borderless & translucent', d: 'Rounded, see-through panels with no window chrome.' },
-      { t: 'Drag anywhere', d: 'Each widget remembers its position between launches.' },
+      { t: 'Drag anywhere', d: 'Press Edit, drag, press Save. Each widget remembers its position between launches.' },
       { t: 'Your own key', d: 'The WeatherAPI key and city live in weather.properties beside the app — never in the code.' }
     ],
     install: [
