@@ -1,0 +1,32 @@
+<!-- Tic Tac Toe's own site: a board inside every square. Facts from main.java and score.java, checked by pressing the real buttons; the counts are worked out in js/essence/tic-tac-toe.js -->
+<div class="xo">
+  <section class="xo-hero" id="play" data-on="title">
+    <canvas aria-hidden="true"></canvas>
+    <div class="xo-title"><h1>Tic<br>Tac<br>Toe</h1><p>Every square has a whole game inside. Pick one and fall in.</p></div>
+    <div class="xo-board" role="group" aria-label="The board"></div>
+    <div class="xo-bar"><p data-say aria-live="polite">X starts</p><div><button type="button" data-foe aria-pressed="false">Against the computer</button><button type="button" data-hint aria-pressed="false">Show who’s winning</button><button type="button" data-out hidden>Back out</button></div></div>
+  </section>
+
+  <section class="xo-score" id="scoreboard">
+    <table><caption>SCOREBOARD</caption><thead><tr><th scope="col">Round no.</th><th scope="col">X</th><th scope="col">O</th></tr></thead><tbody></tbody></table>
+    <div><h2>A draw isn’t worth writing down</h2><p>The scoreboard has ten rounds, and only wins get a line. If you’re both good, it stays empty all afternoon.</p><p>The rounds you play up there are written here.</p>
+      <p class="xo-row"><button type="button" data-rounds="perfect">Play ten perfect rounds</button><button type="button" data-rounds="silly">Play ten careless ones</button></p>
+      <p class="xo-row his"><button type="button" data-rounds="restart">RESTART</button><button type="button" data-rounds="reset">RESET</button></p><p data-note aria-live="polite">Two buttons that sound alike. Try them.</p></div>
+  </section>
+
+  <section class="xo-ends" id="ends">
+    <div><h2>138 ways to finish</h2><p>There are 255,168 different games. Turn the board around or hold it up to a mirror, and only 138 endings are left. These are all of them.</p>
+      <p class="xo-row" role="group" aria-label="Which endings to show"><button type="button" data-end="" aria-pressed="true">All</button><button type="button" data-end="X" aria-pressed="false">X wins</button><button type="button" data-end="O" aria-pressed="false">O wins</button><button type="button" data-end="D" aria-pressed="false">Draws</button></p><p data-ends aria-live="polite"></p></div>
+    <canvas role="img" aria-label="All 138 endings as small boards"></canvas>
+  </section>
+
+  <section class="xo-code" id="switches">
+    <div><h2>Eighteen switches</h2><p>My game has no board. It has nine switches for X and nine for O, and sixteen sentences that say which three make a win.</p><p>Fill in some squares and watch.</p><div class="xo-mini" role="group" aria-label="A board to try"></div></div>
+    <div class="xo-lamps"><p class="bits"></p><p class="next"></p><ol></ol></div>
+  </section>
+
+  <section class="xo-get" id="get">
+    <div><h2>Two players, one mouse</h2><p>The Windows game is 120 KB and needs Java 21 or newer.</p><p data-wide></p><p class="xo-row"><a href="download.html">Download</a><a href="docs.html">Read the docs</a><a href="https://github.com/Shashwat-Gupta57/Tic-Tac-Toe" target="_blank" rel="noopener">Source code</a></p></div>
+    <img src="../../assets/img/shots/tictactoe-1.webp" width="1600" height="1000" alt="The Windows game: the scoreboard on the left, the board on the right">
+  </section>
+</div>

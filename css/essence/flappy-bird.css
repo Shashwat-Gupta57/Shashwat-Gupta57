@@ -77,3 +77,4 @@
 .fb-text dt { margin-top: 1.4em; font-weight: 700; font-size: 1.1em; } .fb-text dd { margin: .3em 0 0; } .fb-text kbd { padding: .05em .5em; background: #fff; border: 2px solid var(--ink); box-shadow: 0 2px 0 var(--ink); font: 700 .88em var(--sans); }
 @media (max-width: 700px) { .fb-soil { grid-template-columns: minmax(0, 1fr); } .fb-shaft { display: none; } .fb-row { height: 330px; margin-inline: -8px; } }
 @media (prefers-reduced-motion: reduce) { .fb-row a, .fb-space kbd { transition: none; } }
+.fb-text ol { list-style: decimal; } .fb-text ul { list-style: disc; }

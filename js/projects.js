@@ -814,8 +814,8 @@ window.PROJECTS = [
       { src: S + 'tictactoe-2.webp', caption: 'A game in progress, scoreboard on the left' },
       { src: S + 'tictactoe-1.webp', caption: 'Round one to X' }
     ],
-    story: ['Two-player tic-tac-toe with a scoreboard that keeps count across ten rounds, plus restart for the board and reset for the whole match.'],
-    highlights: [{ t: 'Scoreboard', d: 'Ten rounds of wins for X and O.' }, { t: 'Restart & reset', d: 'A new board, or a whole new match.' }],
+    story: ['Two-player tic-tac-toe with a scoreboard that keeps count across ten rounds, plus RESET for a new board and RESTART for a whole new match.'],
+    highlights: [{ t: 'Scoreboard', d: 'Ten rounds of wins for X and O.' }, { t: 'Reset & restart', d: 'A new board, or a whole new match.' }],
     build: [['UI', 'Java Swing']]
   },
   {

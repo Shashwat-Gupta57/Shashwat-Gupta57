@@ -219,7 +219,7 @@ window.DOCS = {
     usecases: [{ t: 'Web & UI work', d: 'Grab a HEX for CSS or an HSB for design tools.' }]
   },
   'tic-tac-toe': {
-    controls: [{ keys: 'Mouse', action: 'Click a square to play' }, { keys: 'Restart', action: 'Clear the board' }, { keys: 'Reset', action: 'Clear the scoreboard too' }],
+    controls: [{ keys: 'Mouse', action: 'Click a square to play' }, { keys: 'RESET', action: 'Clear the board for the next round' }, { keys: 'RESTART', action: 'Clear the board and the scoreboard' }],
     guide: [{ t: 'Play', d: 'X and O take turns clicking squares.' }, { t: 'Keep score', d: 'The scoreboard records ten rounds.' }]
   },
   'terminal-game': {
