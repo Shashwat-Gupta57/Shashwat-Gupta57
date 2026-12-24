@@ -1,0 +1,87 @@
+/* Terminal Game's own site: its source file open in BlueJ, whose editor colours the block you are in: green for the class, yellow for the
+   method, mauve for loops, blue for ifs. The docs are a Javadoc page. The shared parts of the page take the colours through the site's tokens. */
+@font-face { font-family: "Courier Prime"; src: url(../../assets/fonts/courier-prime-normal400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url(../../assets/fonts/courier-prime-normal700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url(../../assets/fonts/courier-prime-italic400.woff2) format("woff2"); font-style: italic; font-display: swap; }
+.es-terminal-game {
+  --class: #dff2df; --class-l: #8fc48f; --method: #fbf8d0; --method-l: #cfc466; --loop: #eadcf4; --loop-l: #b48fd0; --if: #dbe7f8; --if-l: #8aa9d6; --tan: #f5c98f; --maroon: #660033;
+  --bg: #fff; --bg-2: #f3f3ee; --surface: #f6f6f1; --line: #c9c9bd; --line-2: #9a9a8c; --text: #161616; --muted: #3d3d3d; --dim: #55554c; --accent: #660033; --accent-ink: #fff; --accent-soft: #66003314;
+  --serif: "Courier Prime", "Courier New", monospace; --sans: "Courier Prime", "Courier New", monospace; --mono: "Courier Prime", "Courier New", monospace; --r: 4px;
+  --side: clamp(12px, 2.6vw, 44px); color-scheme: light;
+}
+.es-terminal-game .theme-btn { display: none; }
+.es-terminal-game .ms-nav { background: #fff; } .es-terminal-game :is(.ms-tabs a, .tour-btn, .btn) { border-radius: 4px; }
+.es-terminal-game :is(.pv-title, .ms-release h2) { font-weight: 700; letter-spacing: -.05em; }
+
+.tg { font: 400 clamp(17px, 1.3vw, 20px)/1.55 var(--mono); padding: 22px var(--side) 0; color: #161616; }
+.tg h1, .tg h2 { font: 700 clamp(34px, 5.2vw, 84px)/.95 var(--mono); letter-spacing: -.055em; text-wrap: balance; }
+.tg h1 { font-size: clamp(42px, 7.6vw, 128px); }
+.tg code { font-family: inherit; font-weight: 700; } .tg pre { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; margin: 0; }
+.tg .k { color: var(--maroon); font-weight: 700; } .tg .y { color: #00039a; } .tg .s { color: #006400; } .tg .c { color: #5b5b86; font-style: italic; }
+.tg :focus-visible { outline: 3px solid #00039a; outline-offset: 3px; }
+.tg-code-line { font-size: clamp(14px, 1.2vw, 18px); overflow-wrap: anywhere; }
+.tg-lead { max-width: 36em; margin-top: 22px; }
+
+/* the scopes */
+.tg-class { margin-top: 14px; padding: 14px 0 14px clamp(10px, 1.8vw, 28px); background: var(--class); border: 1px solid var(--class-l); border-right: 0; border-radius: 6px 0 0 6px; margin-right: calc(var(--side) * -1); }
+.tg-main { margin-top: 10px; padding: 14px 0 14px clamp(10px, 1.8vw, 28px); background: var(--method); border: 1px solid var(--method-l); border-right: 0; border-radius: 6px 0 0 6px; }
+.tg-main > section:not(.tg-window) { margin: 26px 0; padding: clamp(18px, 2vw, 28px) clamp(16px, 4vw, 70px) clamp(44px, 6vw, 90px); border: 1px solid; border-right: 0; border-radius: 6px 0 0 6px; }
+.tg-main > section > .tg-code-line { margin-bottom: clamp(26px, 4vw, 54px); }
+.tg-main > .tg-text { background: #fff; border-color: var(--method-l) !important; } .tg-main > .tg-loop { background: var(--loop); border-color: var(--loop-l) !important; } .tg-main > .tg-if { background: var(--if); border-color: var(--if-l) !important; } .tg-main > .tg-end { background: #fff; border-color: var(--method-l) !important; }
+
+.tg-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(30px, 5vw, 90px); align-items: center; padding: clamp(28px, 6vh, 80px) clamp(16px, 4vw, 70px) clamp(34px, 7vh, 90px) 0; }
+/* a class on BlueJ's bench, and the menu you get by right-clicking it */
+.tg-bench { position: relative; padding: 0 0 0 0; width: 330px; }
+.tg-box { width: 270px; background: var(--tan); border: 1px solid #000; box-shadow: 4px 4px 0 #0003; } .tg-box b { display: block; padding: 12px 8px; text-align: center; font-size: 17px; border-bottom: 1px solid #000; } .tg-box i { display: block; height: 66px; }
+.tg-menu { position: relative; margin: -46px 0 0 40px; width: 290px; padding: 5px; background: #fff; border: 1px solid #777; box-shadow: 5px 6px 14px #0003; font-size: 15px; letter-spacing: -.03em; }
+.tg-menu :is(span, a, button) { display: block; width: 100%; padding: 8px 12px; border: 0; background: none; color: #161616; font: inherit; text-align: left; text-decoration: none; } .tg-menu span { color: #777; } .tg-menu li:nth-child(2) { border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 5px; }
+.tg-menu button { background: #2a62c9; color: #fff; font-weight: 700; } .tg-menu a:hover { background: #2a62c9; color: #fff; } .tg-menu button:hover { background: #0b3f9c; }
+
+/* the terminal window */
+.tg-window { margin: 16px clamp(12px, 2vw, 34px) 0 0; background: #fff; border: 1px solid #666; border-radius: 8px; overflow: hidden; box-shadow: 0 24px 60px -30px #0009; }
+.tg-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 8px 14px; background: linear-gradient(#f2f2f2, #dcdcdc); border-bottom: 1px solid #999; font-size: 15px; } .tg-bar span { color: #444; }
+.tg .tg-screen { height: 37em; padding: 6px 10px; overflow: hidden; font-size: clamp(9px, .92vw, 14px); line-height: 1; line-height: 1em; background: #fff; }
+.tg-window form { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid #999; background: #f6f6f1; } .tg-window label { font-size: 15px; color: #00039a; font-weight: 700; }
+.tg-window input[type=text] { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid #888; background: #fff; color: #161616; font: 400 18px Consolas, "Courier New", monospace; } .waiting input[type=text] { border-color: #2a62c9; box-shadow: inset 0 0 0 1px #2a62c9; }
+.tg-window form button, .tg-chips button, .tg-legend button, .tg-btn { padding: 8px 16px; border: 1px solid #777; border-radius: 4px; background: linear-gradient(#fff, #e4e4e0); color: #161616; font: 700 16px/1.3 var(--mono); text-decoration: none; }
+:is(.tg-window form button, .tg-chips button, .tg-legend button, .tg-btn):hover { border-color: #00039a; background: #fff; }
+.tg-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 58px; padding: 0 14px 12px; background: #f6f6f1; }
+.tg-map { position: relative; height: 7px; background: repeating-linear-gradient(90deg, #00000014 0 1px, #0000 1px 8.333%), #e8e8df; border-block: 1px solid #bbb; } .tg-map i { position: absolute; top: -4px; width: 5px; height: 13px; margin-left: -2px; background: #d0021b; }
+.tg-editor { display: grid; grid-template-columns: 200px minmax(0, 1fr); background: var(--method); } .tg-editor p { padding: 14px; font-size: 15px; line-height: 1.35; } .tg-editor p b { display: block; font-size: 42px; line-height: 1; letter-spacing: -.05em; }
+.tg-code { height: 9.8em; padding: 6px 0; font: 14px/1.35em Consolas, "Courier New", monospace; background: #fff; border-left: 1px solid #bbb; overflow: hidden; } .tg-code div { white-space: pre; height: 1.35em; padding-right: 10px; } .tg-code div b { display: inline-block; width: 4.4em; padding-right: 1em; text-align: right; color: #888; font-weight: 400; } .tg-code .now { background: #ffe58a; }
+.tg-under { margin: 16px clamp(12px, 2vw, 34px) 0 0; font-size: 16px; }
+
+.tg-text > p { max-width: 38em; } .tg-text > p + p { margin-top: 20px; }
+.tg .tg-big { max-width: 21em; font: 700 clamp(25px, 3.3vw, 52px)/1.12 var(--mono); letter-spacing: -.045em; }
+.tg-fall { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 60px); margin-top: 40px; align-items: center; }
+.tg .tg-fall pre { height: 24.4em; overflow: hidden; padding: 0 14px; background: #fff; border: 1px solid var(--loop-l); font-size: clamp(11px, 1.35vw, 20px); line-height: 1; }
+.tg-fall input { width: 100%; height: 34px; margin: 8px 0 20px; accent-color: var(--maroon); } .tg-fall label { font-weight: 700; }
+.tg-fall dl { margin: 0 0 20px; } .tg-fall dl div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--loop-l); } .tg-fall dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tg-walks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 40px; } .tg-walks figure { margin: 0; padding: 26px 16px 18px; background: #fff; border: 1px solid var(--loop-l); }
+.tg .tg-walks pre { height: 6.4em; font-size: clamp(16px, 2.1vw, 32px); line-height: 1.02; padding-left: 24%; font-weight: 700; } .tg-walks figcaption { margin-top: 18px; font-size: 14.5px; line-height: 1.4; } .tg-walks :is(b, span) { display: block; } .tg-walks b { font-size: 18px; }
+
+.tg-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 30px 0 24px; } .tg-legend button::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 9px; background: var(--k); } .tg-legend [aria-pressed=true] { background: #161616; color: #fff; }
+.tg-sheet { position: relative; padding: 0; background: #fff; border: 1px solid var(--if-l); } .tg-sheet canvas { display: block; width: 100%; padding: 0; cursor: crosshair; touch-action: pan-y; }
+.tg-lens { position: absolute; z-index: 2; max-width: min(560px, 90%); padding: 9px 14px; overflow: hidden; background: #ffe58a; border: 1px solid #000; font: 14px/1.4 Consolas, "Courier New", monospace; white-space: nowrap; pointer-events: none; } .tg-lens b { margin-right: 14px; }
+
+.tg-lies { display: grid; gap: 30px; margin-top: 44px; } .tg-lies li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 40px; align-items: center; } .tg .tg-lies pre { padding: 16px 18px; background: #f3f3ee; border: 1px solid #aaa; font-size: clamp(13px, 1.25vw, 18px); white-space: pre-wrap; } 
+.tg-end { text-align: center; } .tg-end .tg-code-line { text-align: left; } .tg .tg-man { display: inline-block; text-align: left; font-size: clamp(24px, 3.4vw, 46px); line-height: 1.02; font-weight: 700; margin-bottom: 26px; }
+.tg-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 34px 0 26px; } .tg-btn { padding: 15px 26px; font-size: clamp(16px, 1.5vw, 21px); } .tg-btn.main { background: var(--maroon); border-color: var(--maroon); color: #fff; } .tg-btn.main:hover { background: #8f0048; }
+
+/* the docs: Javadoc, as it used to look */
+.jd { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 34px; padding: 0 var(--side) 70px 0; font-family: "DejaVu Sans", Verdana, Arial, sans-serif; font-size: 16px; }
+.jd-nav { position: sticky; top: 63px; align-self: start; height: calc(100vh - 63px); overflow: auto; background: #4d7a97; font-size: 15px; } .jd-nav a { display: block; padding: 11px 18px; color: #fff; text-decoration: none; border-bottom: 1px solid #ffffff26; } .jd-nav a:hover, .jd-nav a[aria-current] { background: #f8981d; color: #253441; }
+.jd-body { max-width: 980px; padding-top: 34px; } .jd :is(code, pre) { font-family: "DejaVu Sans Mono", Consolas, monospace; font-weight: 400; font-size: .94em; }
+.jd h1 { font: 700 clamp(24px, 3vw, 36px)/1.2 inherit; font-family: inherit; font-size: clamp(23px, 3vw, 36px); line-height: 1.2; letter-spacing: 0; color: #2c4557; overflow-wrap: anywhere; } .jd h2 { font: 700 21px/1.3 inherit; font-family: inherit; font-size: 21px; line-height: 1.3; letter-spacing: 0; padding: 9px 14px; background: #dee3e9; border: 1px solid #d0d9e0; color: #2c4557; margin: 0 0 18px; } .jd h3 { font-size: 18px; margin: 26px 0 8px; color: #2c4557; }
+.jd section { margin-top: 46px; scroll-margin-top: 80px; } .jd p, .jd li { line-height: 1.6; } .jd p { margin-top: 12px; max-width: 46em; } .jd ol, .jd ul { padding-left: 1.5em; margin-top: 10px; } .jd-body ol { list-style: decimal; } .jd-body ul { list-style: square; } .jd li { margin-top: 7px; }
+.jd a:not(.jd-nav a) { color: #33698a; } .jd-pack { color: #55554c; } .jd-tree { margin: 16px 0 !important; } .jd-sig { padding: 14px 16px; margin: 16px 0 !important; background: #f8f8f8; border: 1px solid #ddd; overflow-x: auto; }
+.jd dl { margin: 18px 0 0; } .jd dt { font-weight: 700; font-size: 14px; margin-top: 10px; color: #353833; } .jd dd { margin: 3px 0 0 26px; }
+.jd-sum { width: 100%; margin: 0 0 26px; border-collapse: collapse; border: 1px solid #eee; } .jd-sum caption { width: max-content; padding: 7px 14px; background: #f8981d; color: #253441; font-weight: 700; font-size: 15px; text-align: left; } .jd-sum th { padding: 9px 12px; background: #dee3e9; text-align: left; } .jd-sum td { padding: 10px 12px; vertical-align: top; } .jd-sum td:first-child { width: 32%; font-weight: 700; } .jd-sum tbody tr:nth-child(odd) { background: #fff; } .jd-sum tbody tr:nth-child(even) { background: #eeeeef; }
+.jd section.jd-detail { margin-top: 0; border: 1px solid #ededed; border-top: 0; padding: 0 0 20px; background: #f8f8f8; } .jd-detail h4 { padding: 9px 14px; background: #dee3e9; margin: 0; font-size: 16px; } .jd-detail > :not(h4) { margin-left: 16px !important; margin-right: 16px; } .jd-detail pre { margin-top: 14px; color: #161616; } .jd-detail:target { outline: 3px solid #f8981d; } .jd-faq dt { font-size: 16px; }
+
+@media (max-width: 900px) {
+  .tg-hero, .tg-fall { grid-template-columns: minmax(0, 1fr); padding-right: 14px; } .tg-bench { width: 100%; max-width: 330px; } .tg-menu { width: 280px; margin-left: 24px; } .tg-walks { grid-template-columns: 1fr 1fr; } .tg-lies li { grid-template-columns: minmax(0, 1fr); }
+  .tg-editor { grid-template-columns: minmax(0, 1fr); } .tg-editor p b { display: inline; font-size: inherit; } .tg-code { border-left: 0; border-top: 1px solid #bbb; font-size: 12px; } .tg .tg-screen { font-size: 11px; height: 38em; }
+  .jd { grid-template-columns: minmax(0, 1fr); padding-left: var(--side); } .jd-nav { position: static; height: auto; margin: 0 calc(var(--side) * -1); display: flex; flex-wrap: wrap; } .jd-nav a { padding: 8px 12px; border: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .es-terminal-game * { animation: none !important; transition: none !important; } }

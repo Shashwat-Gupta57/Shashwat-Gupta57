@@ -225,12 +225,11 @@ window.DOCS = {
   'terminal-game': {
     controlsTitle: 'Commands',
     controls: [
-      { keys: 'play', action: 'Start the game (title screen)' }, { keys: 'setings', action: 'Open settings (spelled as in the original)' },
+      { keys: 'play', action: 'Start the game (title screen)' }, { keys: 'settings', action: 'Open settings (the title screen misspells it)' },
       { keys: 'exit', action: 'Quit — at any time except during an animation' }, { keys: 'speed', action: 'Animation speed: slow, normal or fast' },
       { keys: 'loading', action: 'Turn the loading screen on or off' }, { keys: 'info', action: 'Every command, explained' },
       { keys: 'a number', action: 'Walk to that column' }, { keys: 'pause / restart', action: 'Pause screen / start over from the top' },
-      { keys: '#action#  #normal#', action: 'Action mode on / off' }, { keys: '#addPlayer#', action: 'Summon a second player' }
-    ],
+      { keys: '#action#  #normal#', action: 'Action mode on / off' }, ],
     guide: [
       { t: 'Start', d: 'Type play and enter a gamer tag.' },
       { t: 'Watch him land', d: 'The (^_^) falls from the top of the terminal and lands at column 30.' },

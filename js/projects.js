@@ -797,8 +797,8 @@ window.PROJECTS = [
       { src: S + 'flappy-1.webp', caption: 'Mid-flight between the pipes, high score in the corner' },
       { src: S + 'flappy-2.webp', caption: 'Press space to jump' }
     ],
-    story: ['My take on the one-button classic, built from scratch in Swing — my own gravity and flap physics, a pipe generator, a scrolling city skyline and a high score that survives restarts.'],
-    highlights: [{ t: 'One button', d: 'Space to flap.' }, { t: 'Real physics', d: 'Gravity and flap impulse, written by hand.' }, { t: 'High score', d: 'Your best run, remembered.' }],
+    story: ['My take on the one-button classic, built from scratch in Swing: a hand-written flap and fall, five pairs of pipes that keep coming round, and a high score that survives restarts.'],
+    highlights: [{ t: 'One button', d: 'Space to flap.' }, { t: 'Flap and fall', d: 'A steady rise and a steady drop, written by hand.' }, { t: 'High score', d: 'Your best run, remembered.' }],
     build: [['Engine', 'Swing game loop'], ['Objects', 'Bird, pipes and inverted pipes as classes']]
   },
   {
@@ -849,7 +849,7 @@ window.PROJECTS = [
       'In the half-yearly exams of 9th grade I genuinely disliked coding. It seemed pointless. Then one evening I wondered whether I could make a character walk across the BlueJ terminal from what I typed — and a month later I had written this.',
       'It is built from exactly what the 9th-grade Computer Applications syllabus teaches: variables, Scanner input, if-else, for loops, String comparisons and printing. Only two things came from outside the classroom — the code that clears the terminal, and the do-while loop. That was the whole toolkit.',
       'With it I built a game engine by hand. There are no arrays of sprites, no classes, no methods besides main: every frame of every animation is drawn line by line, character by character, out of nested loops that print spaces and slashes into exactly the right column — 942 print statements choreographed so that a little (^_^) falls from the top of the screen, lands with his arms up, and walks wherever you tell him.',
-      'A title screen, a settings menu that changes the animation speed and turns the loading screen off, a percentage loading bar, a gamer tag, a pause screen, typed commands and secret hash-codes that switch on an action mode and summon a second player. It is the most anyone could squeeze out of a school textbook — and it is the reason everything I have built since exists.'
+      'A title screen, a settings menu that changes the animation speed and turns the loading screen off, a percentage loading bar, a gamer tag, a pause screen, typed commands and secret hash-codes that switch an action mode on and off. It is the most anyone could squeeze out of a school textbook — and it is the reason everything I have built since exists.'
     ],
     showcase: '<section class="section pv-sec" id="toolkit"><div class="wrap"><header class="sec-head" data-reveal><span class="sec-num mono">✦</span><div><p class="eyebrow mono">The entire toolkit</p><h2 class="sec-title">Everything it’s <em>made of.</em></h2></div><p class="sec-sub">Counted from the source file itself.</p></header>'
       + '<div class="kit" data-reveal><div class="kit-col"><h3 class="mono">from the 9th-grade syllabus</h3><ul>'
@@ -865,7 +865,7 @@ window.PROJECTS = [
       { t: 'Loading bar', d: 'A percentage loading screen drawn in ASCII.' },
       { t: 'Gamer tag', d: 'Your name, asked for and remembered for the session.' },
       { t: 'Pause screen', d: 'Type pause at any time.' },
-      { t: 'Hash-codes', d: '#action# switches on action mode, #normal# turns it off, #addPlayer# summons a second player.' }
+      { t: 'Hash-codes', d: '#action# switches on action mode, #normal# turns it off.' }
     ],
     install: [
       { label: 'Windows exe', code: '1. Install Java once with the JRE Installer (no admin rights)\n2. Download Terminal-Game from the releases page\n3. Run Terminal Game.exe — best in Windows Terminal' },

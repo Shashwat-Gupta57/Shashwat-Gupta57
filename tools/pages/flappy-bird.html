@@ -1,0 +1,43 @@
+<!-- Flappy Bird's own site: one sideways flight, worked by one key. Facts from Panel1.java, bird.java and pipe.java -->
+<div class="fb" id="world">
+  <div class="fb-pin">
+    <div class="fb-city" aria-hidden="true"></div>
+    <div class="hz-track fb-track">
+      <section id="play" class="fb-play" data-key="Start"><h1 class="sr">Flappy Bird</h1><canvas tabindex="0" aria-label="Flappy Bird. Press Space to start and to flap."></canvas><p class="sr" aria-live="polite" data-say></p></section>
+      <i class="fb-gate" style="--o:74" aria-hidden="true"></i>
+      <section id="flap" data-key="Flap">
+        <div><h2>One flap</h2><p>Up 115 pixels in half a second. Then down, at one steady speed.</p><p>There’s no gravity in this game. Nothing speeds up as it falls, and that’s why the flight looks like a row of tents.</p></div>
+        <figure><canvas role="img" aria-label="The path of one flap: a straight climb of 115 pixels, a slower tip, and a straight fall"></canvas><figcaption data-say aria-live="polite">One press, one flap.</figcaption></figure>
+      </section>
+      <i class="fb-gate" style="--o:70" aria-hidden="true"></i>
+      <section id="stack" data-key="Flap, fast">
+        <div><h2>Flaps stack</h2><p>Every press starts a new thread, and each thread lifts the bird by itself. Press twice quickly and it climbs twice as fast.</p><p>So tap. Hold the key down and you’re in the ceiling.</p></div>
+        <figure><canvas role="img" aria-label="A bird climbing, with a bar for every flap that is still running"></canvas><figcaption data-say aria-live="polite">Now press it quickly, several times.</figcaption></figure>
+      </section>
+      <i class="fb-gate" style="--o:77" aria-hidden="true"></i>
+      <section id="tiny" data-key="Move the pipe">
+        <div><h2>The bird is tiny</h2><p>The picture is 64 by 45 pixels. What can crash is 15 by 9, in the top left corner.</p><p>The beak isn’t real. Neither is the belly. Fly low: you have more room under you than it looks.</p></div>
+        <figure><canvas role="img" aria-label="The bird enlarged, its small red crash box, and a pipe moving in from the right"></canvas><figcaption data-say aria-live="polite">Bring the pipe closer.</figcaption></figure>
+      </section>
+      <i class="fb-gate" style="--o:72" aria-hidden="true"></i>
+      <section id="five" data-key="Next pipe">
+        <div><h2>Five pipes</h2><p>There are only ever five pairs. When one leaves on the left, it goes to the back of the line at a new height.</p><p>The opening is always 200 pixels, and the next one always 400 further on. The first five never change.</p></div>
+        <figure><canvas role="img" aria-label="All five pairs of pipes in a row, with the part your screen shows marked"></canvas><figcaption data-say aria-live="polite">Fly past one.</figcaption></figure>
+      </section>
+      <i class="fb-gate" style="--o:76" aria-hidden="true"></i>
+      <section id="under" data-key="Another screen">
+        <div><h2>Under the pipes</h2><p>A pipe is a picture 600 pixels long. On a tall screen it ends in mid-air, and you can fly underneath.</p><p>You even get the point.</p></div>
+        <figure><canvas role="img" aria-label="A screen, the longest-hanging pipe, and the space left under it"></canvas><figcaption data-say aria-live="polite"></figcaption></figure>
+      </section>
+      <i class="fb-gate" style="--o:72" aria-hidden="true"></i>
+      <section id="land" class="fb-land" data-key="Fly again">
+        <div><h2>Now the real one</h2><p>285 KB for Windows, with Java 21 or newer. It fills your whole screen and remembers your best.</p>
+        <p class="fb-go"><a href="download.html">Download</a><a href="docs.html">Read the docs</a><a href="https://github.com/Shashwat-Gupta57/Flappy-Bird" target="_blank" rel="noopener">Source code</a></p></div>
+        <figure><img src="../../assets/img/shots/flappy-1.webp" width="1600" height="1000" alt="The Windows game: the bird between pipes, the high score top left and the score in the middle"></figure>
+      </section>
+    </div>
+    <i class="fb-bird" aria-hidden="true"></i>
+    <button class="fb-space" type="button"><kbd><b>Space</b><span data-label>Start</span></kbd></button>
+    <nav class="fb-steps" aria-label="Along the way"><button type="button" data-step="-1" aria-label="Back">◀</button><button type="button" data-step="1" aria-label="Onward">▶</button></nav>
+  </div>
+</div>

@@ -10,6 +10,7 @@
 
    A project with tools/pages/<id>.html has a site of its own: its landing page is that hand-written
    file, in the look of that site (css/essence, js/essence), and docs.html forwards to the site's docs.
+   With a tools/pages/<id>.docs.html as well, the whole site lives here: its docs are that file.
 
    Run after editing the data:   node tools/build-pages.js
    (the Pages deploy runs it too, so the site never drifts from the data) */
@@ -36,9 +37,10 @@ const PAGES = [
 
 const essence = (p) => path.join(__dirname, 'pages', `${p.id}.html`);
 const hasEssence = (p) => fs.existsSync(essence(p));
+const ownDocs = (p) => path.join(__dirname, 'pages', `${p.id}.docs.html`);
 
 const shell = (p, page, body) => {
-  const own = hasEssence(p), docs = own && DOCS[p.id].site.docs;
+  const own = hasEssence(p), docs = own && !fs.existsSync(ownDocs(p)) && DOCS[p.id].site.docs;
   const pz = p.poster || {};
   const img = p.cover || (p.shots && p.shots[0] && p.shots[0].src) || pz.icon || 'assets/img/developer.jpg';
   const url = `${SITE}projects/${p.id}/${page.file === 'index.html' ? '' : page.file}`;
@@ -79,7 +81,7 @@ const shell = (p, page, body) => {
   <script src="../../js/paths.js?v=dev" defer></script>
   <script src="../../js/main.js?v=dev" defer></script>
   <script src="../../js/gate.js?v=dev" defer></script>
-  <script src="../../js/build.js?v=dev" defer></script>${own && page.file === 'index.html' ? `\n  <script type="module" src="../../js/essence/${p.id}.js?v=dev"></script>` : ''}
+  <script src="../../js/build.js?v=dev" defer></script>${own && page.file !== 'download.html' ? `\n  <script type="module" src="../../js/essence/${p.id}.js?v=dev"></script>` : ''}
 </body>
 </html>
 `;
@@ -99,8 +101,9 @@ for (const p of PROJECTS) {
   fs.mkdirSync(dir, { recursive: true });
   for (const page of PAGES) {
     const own = hasEssence(p);
-    const html = own && page.file === 'docs.html' ? redirect(DOCS[p.id].site.docs)
-      : shell(p, page, own && page.file === 'index.html' ? R.renderEssence(p, fs.readFileSync(essence(p), 'utf8')) : page.render(p));
+    const body = !own ? null : page.file === 'index.html' ? essence(p) : page.file === 'docs.html' && fs.existsSync(ownDocs(p)) ? ownDocs(p) : null;
+    const html = own && !body && page.file === 'docs.html' ? redirect(DOCS[p.id].site.docs)
+      : shell(p, page, body ? R.renderEssence(p, fs.readFileSync(body, 'utf8'), page.file === 'docs.html' ? 'docs' : 'home') : page.render(p));
     fs.writeFileSync(path.join(dir, page.file), html);
     n++;
   }

@@ -322,8 +322,8 @@
     }
 
     // a project with a site of its own: a small version of that site, written by hand in tools/pages/<id>.html
-    function renderEssence(p, body) {
-      return siteNav(p, 'home') + '<main id="main"><div id="pview" data-project="' + esc(p.id) + '">' + body + pager(p) + '</div></main>';
+    function renderEssence(p, body, active) {
+      return siteNav(p, active) + '<main id="main"><div id="pview" data-project="' + esc(p.id) + '">' + body + pager(p) + '</div></main>';
     }
 
     /* ---------- docs ---------- */

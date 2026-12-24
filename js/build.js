@@ -583,7 +583,7 @@
       if (!l.bg && where(l.el) !== 'here') continue;   // only what a cursor can work on right now
       var r = l.el.getBoundingClientRect();
       if (r.bottom <= 0 || r.top >= H || r.right <= 0 || r.left >= W) continue;
-      var d = Math.max(0, r.top) / H, pin = l.el.closest('[data-hscroll].hz-on');
+      var d = Math.max(0, r.top) / H, pin = l.el.closest('.hz-on');
       if (pin) {
         var left = Math.max(0, pin.getBoundingClientRect().bottom - H);   // scroll left before the pin lets go
         d = (Math.max(0, r.top) + left) / H;

@@ -1,0 +1,110 @@
+<!-- Flying Dual's own site: a page for two people at one keyboard (css/essence/flying-dual.css, js/essence/flying-dual.js) -->
+<div class="fd">
+  <section class="fd-arena" id="arena">
+    <canvas tabindex="0" aria-label="Flying Dual. Red flies with W A S D and fires with Space. Green flies with the arrow keys and fires with Enter."></canvas>
+    <div class="fd-panel fd-title" data-panel="title">
+      <h1><span>FLYING</span> <span>DUAL</span></h1>
+      <p>Two players. One keyboard. Two minutes.</p>
+      <div class="fd-names"><label><span class="sr">Red’s name</span><input id="name1" maxlength="10" placeholder="Red" autocomplete="off" spellcheck="false" /></label><label><span class="sr">Green’s name</span><input id="name2" maxlength="10" placeholder="Green" autocomplete="off" spellcheck="false" /></label></div>
+      <fieldset class="fd-level"><legend>Bullets each</legend><label><input type="radio" name="level" value="1" />1<span>Easy</span></label><label><input type="radio" name="level" value="2" checked />2<span>Normal</span></label><label><input type="radio" name="level" value="3" />3<span>Hard</span></label></fieldset>
+      <div class="fd-go"><button type="button" data-act="two">We’re two</button><button type="button" class="alone" data-act="one">I’m alone</button></div>
+    </div>
+    <div class="fd-panel dim" data-panel="pause" hidden><h2>Paused</h2><div class="fd-go"><button type="button" data-act="resume">Go on</button><button type="button" class="alone" data-act="menu">Stop</button></div></div>
+    <div class="fd-panel dim" data-panel="over" hidden><h2 id="result">TIME UP</h2><div class="fd-go"><button type="button" data-act="again">Rematch</button><button type="button" class="alone" data-act="menu">Change something</button></div></div>
+    <div data-panel="play" class="fd-touch" hidden><button type="button" data-fire="0">Fire</button><button type="button" data-fire="1">Fire</button><p><b>W A S D</b> and <b>Space</b></p><p><b>↑ ← ↓ →</b> and <b>Enter</b></p></div>
+  </section>
+
+  <section class="fd-brief" id="briefing" aria-label="A briefing for each player">
+    <article class="fd-pane red" tabindex="0" aria-label="For red">
+      <header><kbd>W</kbd><span>You’re red. This half is yours. <b class="keys">Read on with W and S.</b><b class="swipe">Swipe to read on.</b></span><kbd>S</kbd></header>
+      <div><h2>Don’t show this to green</h2></div>
+      <div><div class="fd-keys" aria-hidden="true"><div><i></i><kbd>W</kbd><i></i></div><div><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div></div><h3>These are your wings</h3><p>Fire with <kbd>Space</kbd>. In the Windows game it’s <kbd>Ctrl</kbd>, but Ctrl and W together would close this tab, which is one way to win.</p></div>
+      <div><h3>Your bullet finds its own way</h3><p>You don’t aim. You let go of it and it turns towards green, wherever green goes.</p></div>
+      <div><h3>So shoot from far away</h3><p>The further off you are, the longer it hunts. Up close it hardly turns at all.</p></div>
+      <div><h3>Then get another one going</h3><p>A bullet comes back to you when it hits, or when it leaves the screen. Two from different sides are hard to dodge at once.</p></div>
+      <div><h3>And hurry</h3><p>Green grows a life back every five seconds. Seven slow hits get you nowhere.</p></div>
+      <div><h2>That’s all. Look innocent.</h2></div>
+    </article>
+    <article class="fd-pane green" tabindex="0" aria-label="For green">
+      <header><kbd>↑</kbd><span>You’re green. This half is yours. <b class="keys">Read on with the arrows.</b><b class="swipe">Swipe to read on.</b></span><kbd>↓</kbd></header>
+      <div><h2>Don’t show this to red</h2></div>
+      <div><div class="fd-keys" aria-hidden="true"><div><i></i><kbd>↑</kbd><i></i></div><div><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div></div><h3>These are your wings</h3><p>Fire with <kbd>Enter</kbd>. You have the better chair, too: nothing of yours is next to the Windows key.</p></div>
+      <div><h3>You can’t outrun it</h3><p>Red’s bullet follows you across the whole screen, a little faster than you fly. Don’t try.</p></div>
+      <div><h3>Wait for it to give up</h3><p>About 200 pixels from you it stops steering. From there it flies straight on, whatever you do.</p></div>
+      <div><h3>So move late</h3><p>Hold still until it’s close, then step aside. It sails past, off the screen, and only then does red get it back.</p></div>
+      <div><h3>And you heal</h3><p>One life every five seconds, up to seven. If you’re losing, just stay alive for a while.</p></div>
+      <div><h2>That’s all. Smile at red.</h2></div>
+    </article>
+  </section>
+
+  <section class="fd-hunt" id="hunt">
+    <div class="fd-words"><h2>It hunts you. Until it doesn’t.</h2><p>This is the whole game. Outside the dashed square a bullet turns to follow you. Inside, it has made up its mind. Move around, and get out of the way late.</p><p class="fd-count" id="huntSaid" aria-live="off">Hit 0, dodged 0</p></div>
+    <canvas aria-label="A practice field. Move the pointer to dodge homing bullets."></canvas>
+  </section>
+
+  <section class="fd-score" aria-label="The rules in numbers">
+    <div class="r"><b>7</b><span>lives each</span></div><div class="y"><b>120</b><span>seconds, then nobody wins</span></div><div class="g"><b>5</b><span>seconds to grow one back</span></div>
+  </section>
+
+  <section class="fd-bug" id="six">
+    <h2>One of these six is wrong</h2>
+    <p>Each player has three bullets, and I wrote the steering out for every one of them. These are the six blocks as they’d look side by side. In one, a mistake has been sitting since 2024. Find it.</p>
+    <div class="fd-six"><button type="button" data-n="1"><b>1</b><code>}else if(b1x == p2x){
+  if(p2y &gt; b1y){
+    bvx1 = 0;
+    bvy1 = 2;
+  }else if(b1y &gt; p2y){
+    bvx1 = 0;
+    bvy1 = -2;
+  }
+}</code></button><button type="button" data-n="2"><b>2</b><code>}else{
+  if(p1y &gt; b2y){
+    bvx2 = 0;
+    bvy2 = 2;
+  }else if(b2y &gt; p1y){
+    bvx2 = 0;
+    bvy2 = -2;
+  }
+}</code></button><button type="button" data-n="3"><b>3</b><code>}else if(b3x == p2x){
+  if(p2y &gt; b3y){
+    bvx3 = 0;
+    bvy3 = 2;
+  }else if(b3y &gt; p2y){
+    bvx3 = 0;
+    bvy3 = -2;
+  }
+}</code></button><button type="button" data-n="4"><b>4</b><code>}else{
+  if(p1y &gt; b4y){
+    bvx4 = 0;
+    bvy4 = 2;
+  }else if(b4y &gt; p1y){
+    bvx4 = 0;
+    bvy4 = -2;
+  }
+}</code></button><button type="button" data-n="5"><b>5</b><code>}else if(b5x == p2x){
+  if(p2y &gt; b5y){
+    bvx5 = 0;
+    bvy5 = 2;
+  }else if(b1y &gt; p2y){
+    bvx5 = 0;
+    bvy5 = -2;
+  }
+}</code></button><button type="button" data-n="6"><b>6</b><code>}else{
+  if(p1y &gt; b6y){
+    bvx6 = 0;
+    bvy6 = 2;
+  }else if(b6y &gt; p1y){
+    bvx6 = 0;
+    bvy6 = -2;
+  }
+}</code></button></div>
+    <p id="sixSaid" class="fd-said" aria-live="polite"></p>
+  </section>
+
+  <section class="fd-end" id="get">
+    <h2><span data-winner>SOMEBODY</span> WON THE MATCH</h2>
+    <div class="fd-go"><button type="button" data-act="again">Rematch</button><a href="https://github.com/Shashwat-Gupta57/Flying-Dual/releases/download/v1.0.0/Flying-Dual-1.0.0-windows.zip">Download for Windows</a></div>
+    <p>Full screen, 65 KB, needs Java 21. No Java? <a href="../jre-installer/">One click installs it.</a></p>
+    <p><a href="docs.html">Read the docs</a> <a href="https://github.com/Shashwat-Gupta57/Flying-Dual" target="_blank" rel="noopener">Source on GitHub</a></p>
+  </section>
+</div>

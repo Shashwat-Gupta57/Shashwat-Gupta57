@@ -1,0 +1,69 @@
+<!-- Terminal Game's documentation, as a Javadoc page. Checked against Terminal_game2_basic.java, line by line -->
+<div class="tg jd">
+  <nav class="jd-nav" aria-label="On this page"><a href="#get">Install</a><a href="#title">Title screen</a><a href="#settings">Settings</a><a href="#game">In the game</a><a href="#frames">How it draws</a><a href="#fields">Fields</a><a href="#bugs">Known bugs</a><a href="#build">Build</a><a href="#faq">Questions</a></nav>
+  <div class="jd-body">
+    <p class="jd-pack">Package &lt;Unnamed&gt;</p>
+    <h1>Class Terminal_game2_basic</h1>
+    <pre class="jd-tree">java.lang.Object
+    Terminal_game2_basic</pre>
+    <pre class="jd-sig">public class <b>Terminal_game2_basic</b>
+extends java.lang.Object</pre>
+    <p>A game for the terminal, in one method. A character falls from the top of the screen, lands, and walks to whatever column you type. You talk to it only by typing a word and pressing Enter.</p>
+    <dl><dt>Since:</dt><dd>November 2023</dd><dt>Author:</dt><dd>Shashwat Gupta, 9th grade</dd><dt>See Also:</dt><dd><a href="index.html#terminal">the game, running in your browser</a>, <a href="../cps-tester/">CPS Tester</a>, <a href="../rex-run/">Rex Run</a></dd></dl>
+
+    <section id="get"><h2>Installing it</h2>
+      <h3>On Windows</h3><ol><li>You need Java 21 or newer. If you don’t have it, the <a href="../jre-installer/">JRE Installer</a> sets it up in one click, without administrator rights.</li><li>Download <a href="https://github.com/Shashwat-Gupta57/Terminal-Game/releases/download/v1.0.0/Terminal-Game-1.0.0-windows.zip">Terminal-Game-1.0.0-windows.zip</a> (60 KB) and unzip it.</li><li>Run <code>Terminal Game.exe</code>. It looks best in Windows Terminal, with the window made wide: the title screen is 150 characters across.</li><li>The program isn’t code-signed, so Windows may warn you the first time. Choose More info, then Run anyway.</li></ol>
+      <h3>In BlueJ, as it was written</h3><p>Open the folder as a project, right-click the class and choose <code>void main(String[] args)</code>. BlueJ’s terminal understands the clear-screen character the game depends on.</p>
+      <h3>In your browser</h3><p>It’s <a href="index.html#terminal">on the front page</a>. The page runs the original file, translated line by line. For five recorded sessions its output was compared with real Java and matched to the last character. The one difference is that columns stop at 400.</p></section>
+
+    <section id="title"><h2>Command Summary</h2>
+      <table class="jd-sum"><caption>Title screen</caption><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><a href="#play"><code>play</code></a></td><td>Asks for your gamer tag, shows the loading bar, and starts the game.</td></tr><tr><td><a href="#settings-c"><code>settings</code></a></td><td>Opens the settings. The screen spells it <code>setings</code>, which doesn’t work.</td></tr><tr><td><a href="#exit"><code>exit</code></a></td><td>Closes the program.</td></tr></tbody></table>
+      <table class="jd-sum"><caption>Settings</caption><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><a href="#speed"><code>speed</code></a></td><td>Slow, normal or fast. Starts the game straight away.</td></tr><tr><td><a href="#loading"><code>loading</code></a></td><td>Turns the loading bar off.</td></tr><tr><td><a href="#info"><code>info</code></a></td><td>Lists the commands.</td></tr><tr><td><code>back</code></td><td>Returns to the title screen.</td></tr></tbody></table>
+      <table class="jd-sum"><caption>In the game</caption><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><a href="#number"><code><i>number</i></code></a></td><td>Walks to that column.</td></tr><tr><td><a href="#action"><code>#action#</code></a></td><td>Turns action mode on.</td></tr><tr><td><a href="#action"><code>#normal#</code></a></td><td>Turns action mode off.</td></tr><tr><td><a href="#pause"><code>pause</code></a></td><td>Shows the pause screen.</td></tr><tr><td><a href="#restart"><code>restart</code></a></td><td>Drops him in again from the top.</td></tr><tr><td><a href="#exit"><code>exit</code></a></td><td>Closes the program.</td></tr></tbody></table>
+    </section>
+
+    <section id="settings"><h2>Command Detail</h2><h3>Title screen and settings</h3>
+      <section class="jd-detail" id="play"><h4>play</h4><pre>play</pre><p>Asks PLEASE ENTER YOUR GAMER TAG. Whatever you type, spaces included, appears under the character’s feet for the whole session. Then the loading bar counts from 0% to 100%.</p><dl><dt>Takes:</dt><dd>about 5 seconds, or 1 with the loading bar off</dd><dt>Case:</dt><dd>Commands are compared exactly. <code>Play</code> is invalid input, and costs you a 3-second wait</dd></dl></section>
+      <section class="jd-detail" id="settings-c"><h4>settings</h4><pre>settings</pre><p>Opens a second menu with <code>speed</code>, <code>loading</code>, <code>info</code> and <code>back</code>.</p></section>
+      <section class="jd-detail" id="speed"><h4>speed</h4><pre>speed  &rarr;  slow | normal | fast</pre><p>Changes how long he waits between steps, then leaves the menu and starts the game at once, without asking your name.</p><dl><dt>slow:</dt><dd>400 ms a step</dd><dt>normal:</dt><dd>200 ms a step</dd><dt>fast:</dt><dd>100 ms a step</dd><dt>Throws:</dt><dd>anything else prints <code>invalid speed entered , too fast</code>, waits 7 seconds, and closes the program</dd></dl></section>
+      <section class="jd-detail" id="loading"><h4>loading</h4><pre>loading  &rarr;  yes | back</pre><p>Asks whether to turn the loading screen off. <code>yes</code> turns it off until you close the program; there is no way to turn it on again.</p></section>
+      <section class="jd-detail" id="info"><h4>info</h4><pre>info</pre><p>Prints the list of commands. Type <code>back</code> to leave.</p></section></section>
+
+    <section id="game"><h3>In the game</h3>
+      <section class="jd-detail" id="number"><h4>number</h4><pre>&lt;any whole number&gt;</pre><p>He turns to that side and walks there, three columns to a step. The arrow under him marks the column, with your gamer tag below it.</p><dl><dt>0 to 3:</dt><dd>are treated as 4, so that he never leaves the left edge</dd><dt>30:</dt><dd>is where he lands, so at the start it does nothing</dd><dt>Not a multiple of three away?:</dt><dd>The first step makes up the difference</dd></dl></section>
+      <section class="jd-detail" id="action"><h4>#action#, #normal#</h4><pre>#action#   #normal#</pre><p>A hash-code. In action mode he bends forward, his arms go out, and every step takes half the time. <code>#normal#</code> turns it off. He stays where he is.</p></section>
+      <section class="jd-detail" id="pause"><h4>pause</h4><pre>pause</pre><p>Shows GAME PAUSED. Only <code>resume</code> and <code>exit</code> do anything here; any other word prints the screen again.</p></section>
+      <section class="jd-detail" id="restart"><h4>restart</h4><pre>restart</pre><p>He falls in again and lands on column 30. Your gamer tag, the speed and action mode are kept.</p></section>
+      <section class="jd-detail" id="exit"><h4>exit</h4><pre>exit</pre><p>Prints PROGRAM CLOSED SUCCESSFULLY and stops. It works on the title screen, in the game and on the pause screen, but not in the settings.</p></section>
+      <p>A word it doesn’t know, like <code>hello</code>, is ignored in the game: nothing is printed and it waits for the next one.</p></section>
+
+    <section id="frames"><h2>How it draws</h2>
+      <p>There is no picture of him anywhere in the file. A row is printed like this: a <code>do-while</code> loop prints spaces until <code>counter</code> reaches the column, then one <code>println</code> prints that row’s characters. Six rows make a pose.</p>
+      <pre class="jd-sig">counter = 1;
+do
+{
+    System.out.print(" ");
+    counter++;
+}while(counter &lt;= spawn_int);
+System.out.println("/|\\");</pre>
+      <p>Characters that sit further left or right in the pose start <code>counter</code> at another number, from -1 to 6. That is the whole of the alignment system.</p>
+      <h3>Animation</h3><p>After a pose comes the floor, a <code>Thread.sleep</code>, and <code>System.out.println("\u000C")</code>, the form feed character, which BlueJ’s terminal takes as “clear the screen”. <code>turn</code> counts from 1 to 4 and picks the next pose.</p>
+      <h3>The walks</h3><p>Four blocks of code, one each for left and right, normal and action. Walking right his head is printed <code>&lt;|</code>, walking left <code>|&gt;</code>. The columns still to go are divided by <code>stepsize</code>, and the loop counts that number down.</p></section>
+
+    <section id="fields"><h2>Variable Summary</h2><table class="jd-sum"><caption>All of them are local to main</caption><thead><tr><th>Variable</th><th>Description</th></tr></thead><tbody><tr><td><code>String spawn</code></td><td>What you typed last in the game</td></tr><tr><td><code>int spawn_int</code></td><td>The column he should be in</td></tr><tr><td><code>int b</code></td><td>The column he was in before</td></tr><tr><td><code>int temp</code></td><td>The column he is in during a walk</td></tr><tr><td><code>int stepsize</code></td><td>3. Columns to a step</td></tr><tr><td><code>int stepmul</code></td><td>Steps still to go</td></tr><tr><td><code>int turn</code></td><td>1 to 4. Which pose comes next</td></tr><tr><td><code>int counter</code></td><td>Counts the spaces before each row</td></tr><tr><td><code>long speed</code></td><td>200. Milliseconds a pose is shown</td></tr><tr><td><code>int a</code></td><td>0 until he has landed</td></tr><tr><td><code>boolean action</code></td><td>Whether action mode is on</td></tr><tr><td><code>boolean resumed</code></td><td>Whether the game was just resumed, so that he doesn’t fall in again</td></tr><tr><td><code>boolean loading_agree</code></td><td>Whether the loading bar is shown</td></tr><tr><td><code>String GamerTag</code></td><td>Your name</td></tr><tr><td><code>int percentage_complete</code></td><td>Where the loading bar is</td></tr></tbody></table></section>
+
+    <section id="bugs"><h2>Known bugs</h2><p>They are part of it now, and stay.</p><ul>
+      <li><b><code>setings</code></b> on the title screen has to be typed <code>settings</code>.</li>
+      <li><b><code>#addPlayer#</code></b> is on the info screen, but no code handles it.</li>
+      <li><b>Choosing a speed</b> skips the gamer tag and the loading bar.</li>
+      <li><b>A wrong speed</b> closes the program.</li>
+      <li><b>A number above 2,147,483,647</b> ends the game with a <code>NumberFormatException</code>. A merely enormous one makes him walk for a very long time.</li></ul></section>
+
+    <section id="build"><h2>Building it</h2><pre class="jd-sig">git clone https://github.com/Shashwat-Gupta57/Terminal-Game
+cd Terminal-Game
+javac Terminal_game2_basic.java
+java Terminal_game2_basic</pre><p>Most terminals don’t clear the screen on a form feed, so there the poses are printed below each other. The Windows program adds a small launcher that swaps that character for the usual clear-screen code. The game’s own file is untouched.</p></section>
+
+    <section id="faq"><h2>Questions</h2><dl class="jd-faq"><dt>He doesn’t move, he only scrolls.</dt><dd>Your terminal doesn’t clear on a form feed. Use the Windows program, BlueJ, or the browser.</dd><dt>The lines wrap and everything looks broken.</dt><dd>Make the window wider or the text smaller. The floor alone is 200 characters long, but he needs only the columns he walks in.</dd><dt>Can I use the arrow keys?</dt><dd>No. <code>Scanner</code> only sees whole lines.</dd><dt>Can I use the code?</dt><dd>Yes, under the GPL-3.0 licence.</dd></dl></section>
+  </div>
+</div>

@@ -1,0 +1,90 @@
+<!-- Terminal Game's own site: its source file, open in BlueJ, running (css/essence/terminal-game.css, js/essence/terminal-game.js) -->
+<div class="tg">
+  <p class="tg-code-line"><span class="k">import</span> java.util.Scanner;</p>
+  <div class="tg-class">
+    <p class="tg-code-line"><span class="k">public class</span> Terminal_game2_basic {</p>
+    <header class="tg-hero">
+      <div><h1>One method.<br />3,279 lines.</h1>
+        <p class="tg-lead">In November 2023, in 9th grade, I wanted a character to walk across the terminal. I knew <code>print</code>, <code>if</code> and <code>for</code>. So I typed every frame by hand.</p></div>
+      <div class="tg-bench"><div class="tg-box" aria-hidden="true"><b>Terminal_game2_basic</b><i></i></div>
+        <ul class="tg-menu"><li><span>new Terminal_game2_basic()</span></li><li><button type="button" data-run>void main(String[] args)</button></li><li><a href="https://github.com/Shashwat-Gupta57/Terminal-Game/blob/main/Terminal_game2_basic.java" target="_blank" rel="noopener">Open Editor</a></li><li><a href="docs.html">Documentation</a></li><li><a href="download.html">Download</a></li></ul></div>
+    </header>
+
+    <div class="tg-main">
+      <p class="tg-code-line"><span class="k">public static void</span> main(<span class="y">String</span> args[]) {</p>
+
+      <section class="tg-window" id="terminal" aria-label="The game, running">
+        <div class="tg-bar"><b>BlueJ: Terminal Window</b><span id="ghost">Somebody is showing you how it goes. Type to take over.</span></div>
+        <pre class="tg-screen" aria-live="off"></pre>
+        <form><label for="tgIn">Scanner</label><input id="tgIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="type here, then Enter" /><button type="submit">Enter</button></form>
+        <div class="tg-chips" role="group" aria-label="What you can type here"></div>
+        <div class="tg-map" aria-hidden="true"><i></i></div>
+        <div class="tg-editor"><p>Line <b id="lineNo">6</b> of 3,279 is running</p><div class="tg-code" aria-hidden="true"></div></div>
+      </section>
+      <p class="tg-under"><span class="c">// This isn’t a remake. It’s the original file. Your browser fetches it, turns each line into the same line of JavaScript, and runs it.</span></p>
+
+      <section class="tg-text" id="why">
+        <p class="tg-code-line"><span class="c">/*</span></p>
+        <p class="tg-big">I genuinely disliked coding. Then one evening I wondered whether I could make somebody walk across the BlueJ terminal, to wherever I typed.</p>
+        <p>A month later I had this. It’s built from what the 9th-grade syllabus teaches: variables, <code>Scanner</code>, <code>if</code>, <code>for</code>, <code>equals</code> and printing. Only two things came from outside the classroom: the character that clears the terminal, and the <code>do-while</code> loop.</p>
+        <p>No arrays. No second method. Nothing in it knows what a person looks like. There are only spaces and slashes, printed into exactly the right column.</p>
+        <p class="tg-code-line"><span class="c">*/</span></p>
+      </section>
+
+      <section class="tg-loop" id="fall">
+        <p class="tg-code-line"><span class="k">if</span>(resumed == <span class="k">false</span> &amp;&amp; a == 0)<span class="c">// falling animation at the start</span></p>
+        <h2>He falls in, one screen at a time</h2>
+        <div class="tg-fall"><pre aria-hidden="true"></pre>
+          <div><label for="fallAt">Drag through the fall</label><input id="fallAt" type="range" min="0" max="25" value="0" />
+            <dl><div><dt>Screen</dt><dd id="fallNo">1</dd></div><div><dt>Printed by line</dt><dd id="fallLine">511</dd></div><div><dt>Shown for</dt><dd><span id="fallMs">20</span> ms</dd></div></dl>
+            <p>Each screen is its own block of code, with less air above his head than the one before. The final ones are slower, so that he lands instead of stopping.</p></div></div>
+      </section>
+
+      <section class="tg-loop walk" id="walk">
+        <p class="tg-code-line"><span class="k">else if</span>(b &lt; spawn_int &amp;&amp; a &gt; 0 &amp;&amp; action == <span class="k">false</span>) <span class="c">// moving right</span></p>
+        <h2>Four poses make a walk</h2>
+        <p class="tg-lead">Three columns to a step. Left and right are written separately, and so is action mode, which bends his body and halves the wait. That’s four walks of four poses.</p>
+        <div class="tg-walks" id="walks"></div>
+      </section>
+
+      <section class="tg-if" id="file">
+        <p class="tg-code-line"><span class="k">while</span>(counter &lt;= spawn_int);</p>
+        <h2>This is all of it</h2>
+        <p class="tg-lead">Every line of the file, two pixels tall. Point at one to read it. The long, even stretches are him, falling and walking.</p>
+        <div class="tg-legend" role="group" aria-label="Show only"><button type="button" data-k="print" aria-pressed="false">942 prints</button><button type="button" data-k="loop" aria-pressed="false">418 loops</button><button type="button" data-k="if" aria-pressed="false">56 ifs</button><button type="button" data-k="clear" aria-pressed="false">55 screen clears</button><button type="button" data-k="sleep" aria-pressed="false">36 pauses</button><button type="button" data-k="read" aria-pressed="false">10 questions</button></div>
+        <div class="tg-sheet" id="sheet"><canvas role="img" aria-label="A picture of the whole source file: 3,279 lines, coloured by what they do"></canvas><div class="tg-lens" hidden></div></div>
+      </section>
+
+      <section class="tg-text" id="lies">
+        <p class="tg-code-line"><span class="c">// TODO</span></p>
+        <h2>Three things it says that aren’t so</h2>
+        <ol class="tg-lies">
+          <li><pre>TYPE "setings" TO OPEN SETTINGS</pre><p>Type exactly that and you get INVALID INPUT. The code on line 90 wants <code>settings</code>, with two t’s.</p></li>
+          <li><pre>"#addPlayer#" ADDS THE SECOND PLAYER</pre><p>It’s on the info screen, and nowhere else. There is no second player. He never got written.</p></li>
+          <li><pre>enter the speed of animation</pre><p>It asks for a speed and, once it has one, forgets the menu and starts the game. No loading bar, and nobody asks your name.</p></li>
+        </ol>
+      </section>
+
+      <section class="tg-loop next" id="next">
+        <p class="tg-code-line"><span class="k">continue</span>;</p>
+        <h2>And then?</h2>
+        <p class="tg-lead">The terminal wasn’t enough any more. In December 2023 came <a href="../cps-tester/">my first window</a>, and in February 2024 <a href="../rex-run/">my first real game</a>. Both know what a method is.</p>
+      </section>
+
+      <section class="tg-end" id="get">
+        <p class="tg-code-line">System.exit(0);</p>
+        <pre class="tg-man" aria-hidden="true">\(^_^)/
+ \-|-/
+   |
+   |
+  |+|
+  | |</pre>
+        <h2>Take him home</h2>
+        <p class="tg-acts"><a class="tg-btn main" href="https://github.com/Shashwat-Gupta57/Terminal-Game/releases/download/v1.0.0/Terminal-Game-1.0.0-windows.zip">Download for Windows</a><button type="button" class="tg-btn" data-run>Run it again</button><a class="tg-btn" href="docs.html">Read the documentation</a></p>
+        <p>60 KB, with Java 21. Don’t have Java? <a href="../jre-installer/">One click installs it.</a> Or open the <a href="https://github.com/Shashwat-Gupta57/Terminal-Game" target="_blank" rel="noopener">one file there is</a> in BlueJ, as intended.</p>
+      </section>
+      <p class="tg-code-line">}</p>
+    </div>
+    <p class="tg-code-line">}</p>
+  </div>
+</div>

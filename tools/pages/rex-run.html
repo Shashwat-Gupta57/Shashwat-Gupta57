@@ -1,0 +1,98 @@
+<!-- Rex Run's own site. Everything on it is the game: its art, its colours, its numbers (css/essence/rex-run.css, js/essence/rex-run.js) -->
+<div class="rr">
+  <section class="rr-title" id="game" data-mode="title">
+    <div class="rr-names">
+      <div><h1>REX RUN</h1><p class="rr-credit">DEVELOPED BY SHASHWAT GUPTA</p></div>
+      <div class="rr-him"><p>HIS NAME IS REX</p><i class="rr-face" role="img" aria-label="Rex, as you dressed him"></i><button type="button" class="rr-btn small" data-next-rex>EDIT AVATAR</button></div>
+    </div>
+    <div class="rr-screen">
+      <canvas tabindex="0" aria-label="Rex Run. Space jumps, Shift flips gravity, Enter pauses."></canvas>
+      <div class="rr-panel start" data-panel="title"><button type="button" class="rr-btn" data-act="start">CLICK TO START THE GAME</button></div>
+      <div class="rr-panel dim" data-panel="pause" hidden>
+        <h2 class="red">GAME PAUSED</h2>
+        <button type="button" class="rr-btn" data-act="resume">RESUME GAME</button>
+        <a class="rr-btn" href="#shop">SHOP</a>
+        <p class="rr-speed"><button type="button" class="rr-btn" data-act="slower" aria-label="Slower">-</button><span>SPEED = <b id="speed">1</b> X</span><button type="button" class="rr-btn" data-act="faster" aria-label="Faster">+</button></p>
+        <button type="button" class="rr-btn" data-act="quit">EXIT THE GAME</button>
+      </div>
+      <div class="rr-panel dim" data-panel="over" hidden>
+        <h2 class="red">GAME OVER</h2>
+        <p>Highest Score : <b data-high>0</b><br />Current Score : <b id="finalScore">0</b></p><p id="finalNote" class="rr-best"></p>
+        <button type="button" class="rr-btn" data-act="start">RESTART</button>
+      </div>
+      <div class="rr-panel none" data-panel="play" hidden></div>
+    </div>
+    <div class="rr-keys"><button type="button" class="rr-btn" data-key="jump"><kbd>Space</kbd> Jump</button><button type="button" class="rr-btn" data-key="flip"><kbd>Shift</kbd> Flip gravity</button><button type="button" class="rr-btn" data-act="pause"><kbd>Enter</kbd> Pause</button></div>
+  </section>
+
+  <section class="rr-story" data-stop>
+    <p class="rr-big">This is the first game I ever made. I took Chrome’s <mark class="g">offline dinosaur</mark>, the rhythm of <mark class="c">Geometry Dash</mark>, and added what I missed in both: <mark class="y">a shop</mark>, spare <mark class="p">lives</mark>, and a second floor on the ceiling.</p>
+    <p class="rr-note">Java and Swing, February to August 2024. The one running above is a port for the browser, with the same art and the same numbers. The real one is a <a href="download.html">223 KB download</a>.</p>
+  </section>
+
+  <section class="rr-lessons" id="moves" data-stop>
+    <h2>Two keys. Three moves.</h2>
+    <div class="rr-three">
+      <article><canvas data-lesson="jump" aria-label="Rex jumping over stones"></canvas><h3><kbd>Space</kbd> Jump</h3><p>270 pixels up and back in two thirds of a second. Every stone can be cleared this way, on the floor or on the ceiling.</p></article>
+      <article><canvas data-lesson="flip" aria-label="Rex flipping to the ceiling to pass a tall pillar"></canvas><h3><kbd>Shift</kbd> Flip</h3><p>Gravity turns over and Rex runs on the ceiling. It’s the only way past a full pillar: it leaves 100 pixels up there, and Rex is 80.</p></article>
+      <article><canvas data-lesson="float" aria-label="Rex floating through the gap of a gate"></canvas><h3><kbd>Shift</kbd> <kbd>Shift</kbd> Float</h3><p>Press it again on the way and he hangs in the air, with three seconds on the clock. That’s what the gates are for.</p></article>
+    </div>
+  </section>
+
+  <section class="rr-line" id="things" data-stop>
+    <h2>Everything in the way, to scale</h2>
+    <div class="rr-scale" role="list">
+      <figure role="listitem" style="--w:80;--h:80" class="you"><i class="rr-face"></i><figcaption><b>Rex</b>80 × 80</figcaption></figure>
+      <figure role="listitem" style="--w:60;--h:60"><img src="../../assets/img/rex-run/stone.png" width="60" height="60" alt="" /><figcaption><b>Stone</b>60 × 60. Jump.</figcaption></figure>
+      <figure role="listitem" style="--w:80;--h:80"><img src="../../assets/img/rex-run/stone.png" width="80" height="80" alt="" /><figcaption><b>Big stone</b>80 × 80. Jump.</figcaption></figure>
+      <figure role="listitem" style="--w:80;--h:100"><img src="../../assets/img/rex-run/stone.png" width="80" height="100" alt="" /><figcaption><b>Tall stone</b>80 × 100. Jump sooner.</figcaption></figure>
+      <figure role="listitem" style="--w:80;--h:160" class="twin"><img src="../../assets/img/rex-run/pillar.png" width="80" height="160" alt="" /><img src="../../assets/img/rex-run/pillar.png" width="80" height="100" alt="" /><figcaption><b>Gate</b>A gap of 160. Float.</figcaption></figure>
+      <figure role="listitem" style="--w:80;--h:320"><img src="../../assets/img/rex-run/pillar.png" width="80" height="320" alt="" /><figcaption><b>Pillar</b>320 tall. Flip.</figcaption></figure>
+    </div>
+    <p class="rr-aside">There’s no safe side. A new stone lands wherever you happen to be running, floor or ceiling.</p>
+  </section>
+
+  <section class="rr-loot" data-stop>
+    <article class="coin"><i class="rr-spin" aria-hidden="true"></i><h3>Rex-coin</h3><p>They come in fives. Fifty of them buy something.</p></article>
+    <article class="heart"><img src="../../assets/img/rex-run/heart.png" width="150" height="150" alt="" /><h3>Heart</h3><p>One more life. Hit something with a life to spare and you blink for three seconds, untouchable.</p></article>
+    <article class="shield"><img src="../../assets/img/rex-run/shield.png" width="150" height="150" alt="" /><h3>Shield</h3><p>Nine seconds in which nothing can hurt you. Run straight through the stones.</p></article>
+  </section>
+
+  <section class="rr-shop" id="shop" data-stop>
+    <h2>The shop sells one thing</h2>
+    <div class="rr-deal"><span class="rr-owned">OWNED <i class="rr-spin s"></i> X <b data-coins>0</b></span>
+      <p aria-label="One life costs fifty coins"><b>1</b><img src="../../assets/img/rex-run/heart.png" width="100" height="100" alt="" /><b>=</b><i class="rr-spin m"></i><b>x 50</b></p>
+      <button type="button" class="rr-btn" data-act="buy">BUY</button>
+      <output id="said" aria-live="polite"></output></div>
+    <p class="rr-aside">Your purse is real. You collect coins in the game, and one at each stop of this page. Watch the bottom edge.</p>
+  </section>
+
+  <section class="rr-wardrobe" id="rexes" data-stop>
+    <div class="rr-wear"><i class="rr-face big" role="img" aria-label="The Rex you chose"></i><p>Rex <b data-rexno>03</b> / 28</p></div>
+    <div><h2>Twenty-eight Rexes</h2><p class="rr-lead">Fifteen square, thirteen round, three of them moving. Pick one and he’s your Rex in the game above, too. Each has a second drawing for when it goes wrong. Hover, if you must.</p><div class="rr-rack" role="group" aria-label="Choose your Rex"></div></div>
+  </section>
+
+  <section class="rr-drawer" id="drawer" data-stop>
+    <h2>Drawn, never used</h2>
+    <p class="rr-lead">The game’s art folder has six pictures that the code never loads.</p>
+    <div class="rr-six">
+      <figure><img src="../../assets/img/rex-run/portal.png" width="80" height="150" alt="A portal gate in yellow and cyan" /><figcaption>portal gate</figcaption></figure><figure><img src="../../assets/img/rex-run/flame.png" width="96" height="96" alt="A flame" /><figcaption>flame fraction</figcaption></figure><figure><img src="../../assets/img/rex-run/obsidian.png" width="96" height="96" alt="A purple shard" /><figcaption>obsidian shard</figcaption></figure><figure><img src="../../assets/img/rex-run/spikes.png" width="100" height="100" alt="A blue disc ringed with red spikes" /><figcaption>spike circle</figcaption></figure><figure><img src="../../assets/img/rex-run/stick.png" width="96" height="96" alt="A stick" /><figcaption>wooden stick</figcaption></figure><figure><img src="../../assets/img/rex-run/pillar-inverted.png" width="80" height="150" alt="A yellow pillar, upside down" /><figcaption>pillar, inverted</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="rr-code" id="code" data-stop>
+    <h2>Two thirds of this game is a wardrobe</h2>
+    <div class="rr-bars" role="img" aria-label="5,843 lines of Java: 3,929 of them choose an avatar, 1,914 are the game">
+      <span style="--n:3929"><b>3,929 lines</b>picking an avatar</span><span style="--n:1914"><b>1,914 lines</b>the actual game</span></div>
+    <p class="rr-lead">28 Rexes at about 60 lines each, written out once for the title screen and again for the pause menu. It was my first game, and it works.</p>
+    <p class="rr-more"><a class="rr-btn" href="docs.html#code">Read how it’s built</a><a class="rr-btn" href="https://github.com/Shashwat-Gupta57/Rex-Run" target="_blank" rel="noopener">See all of it on GitHub</a></p>
+  </section>
+
+  <section class="rr-over" id="get" data-stop>
+    <h2 class="red">GAME OVER</h2>
+    <p>Highest Score : <b data-high>0</b></p>
+    <div class="rr-end"><a class="rr-btn big" href="https://github.com/Shashwat-Gupta57/Rex-Run/releases/download/v1.0.0/Rex-Run-1.0.0-windows.zip">DOWNLOAD THE REAL ONE</a><a class="rr-btn big" href="#game" data-act="start">RESTART</a></div>
+    <p class="rr-fine">Windows 10 or 11, with Java 21. Don’t have Java? <a href="../jre-installer/">One click installs it.</a> Free and open source, GPL-3.0. <a href="docs.html">Read the docs</a></p>
+  </section>
+  <div class="rr-track" aria-hidden="true"><i class="rr-runner"></i><span class="rr-purse"><i></i>x <b data-coins>0</b></span></div>
+</div>
