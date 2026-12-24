@@ -150,7 +150,7 @@
           '<button type="button" data-zoom="full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>' +
         '</div>' +
         '<canvas class="cn-ui cn-mini" aria-hidden="true"></canvas>' +
-        '<p class="cn-ui cn-hint mono">' + (coarse ? 'drag to explore · pinch to zoom' : 'drag to explore · ctrl + scroll to zoom · click to zoom in') + '</p>' +
+        '<p class="cn-ui cn-hint mono">' + (coarse ? 'drag to explore · pinch to zoom' : 'drag to explore · ctrl + scroll to zoom · click a project to open it') + '</p>' +
         '<button type="button" class="cn-ui cn-close mono" aria-label="Close the full-screen map">esc ✕</button>' +
         (coarse ? '<button type="button" class="cn-explore"><span class="mono">tap to explore the map ↗</span></button>' : '') +
       '</div></div>';
@@ -427,14 +427,13 @@
     view.addEventListener('pointercancel', lift);
     view.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
-    // a drag never opens the card it started on; zoomed out, a click zooms in instead of opening
+    // a drag never opens the card it started on; a click on a card opens it, on a group's name zooms to the group
     view.addEventListener('click', function (e) {
       if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; return; }
       var t = e.target.closest('.cn-card, .cn-label');
       if (!t || !world.contains(t)) return;
       if (compact) return;
       if (t.classList.contains('cn-label')) { e.preventDefault(); cluster(t.dataset.node.slice(1)); }
-      else if (far) { e.preventDefault(); cluster(nodes[t.dataset.id].g); }
     }, true);
 
     view.addEventListener('wheel', function (e) {
@@ -551,7 +550,7 @@
       view.classList.remove('is-query');
       nodes.forEach(function (n) { n.el.classList.remove('match'); });
       drawMini();
-      hint.textContent = coarse ? 'drag to explore · pinch to zoom' : 'drag to explore · ctrl + scroll to zoom · click to zoom in';
+      hint.textContent = coarse ? 'drag to explore · pinch to zoom' : 'drag to explore · ctrl + scroll to zoom · click a project to open it';
       if (!keepUI) { find.value = ''; resetChips(); }
     }
     function resetChips(except) {

@@ -1015,7 +1015,7 @@ kbd {
 .t1 .cn-shot { flex: 1; min-height: 0; aspect-ratio: auto; }
 .cn-view.far .cn-card > :not(.cn-far) { visibility: hidden; }
 .cn-view.far .cn-far { display: flex; }
-.cn-view.far .cn-card { cursor: zoom-in; background: linear-gradient(160deg, color-mix(in srgb, var(--p-from) 30%, var(--surface)), var(--surface) 70%); }
+.cn-view.far .cn-card { background: linear-gradient(160deg, color-mix(in srgb, var(--p-from) 30%, var(--surface)), var(--surface) 70%); }
 
 /* the controls floating over the map */
 .cn-ui { position: absolute; z-index: 2; }
