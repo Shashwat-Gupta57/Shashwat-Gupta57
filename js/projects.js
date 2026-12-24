@@ -220,18 +220,18 @@ window.PROJECTS = [
     year: '2026',
     tags: ['Python', 'CLI', 'PyPI'],
     poster: { from: '#111827', to: '#f59e0b', ink: '#fff', glyph: '{ }' },
-    stats: [['6★', 'on GitHub'], ['4,600+', 'lines of Python'], ['3', 'languages understood'], ['0', 'dependencies']],
+    stats: [['6★', 'on GitHub'], ['2,353', 'lines of Python, in one file'], ['3', 'languages understood'], ['0', 'dependencies']],
     links: [{ label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/Jctx' }, { label: 'PyPI', href: 'https://pypi.org/project/jctx/' }],
     shots: [{ src: 'assets/img/jctx.gif', caption: 'One command, one context file' }],
     story: [
       'You open an AI chat to get help with your project, and before you can even ask the question you spend ten minutes pasting files and explaining your class structure. Then the AI suggests a class that doesn’t exist.',
-      'Jctx does all of that in one command. It scans the project and writes a clean, structured context.txt — every class, every field, every method signature, every Javadoc, KDoc and docstring, and your build files — then prints a dashboard of token counts, language split and the dependency graph. Paste it, ask your question, and get an answer that names the exact class to change, and why.',
+      'Jctx does all of that in one command. It scans the project and writes a clean, structured context.txt — classes, fields, method signatures, their Javadoc, KDoc and docstrings, and your build files — then prints a dashboard of token counts, language split and the dependency graph. Paste it, ask your question, and get an answer that names the exact class to change, and why.',
       'No config, no dependencies: just Python and a folder. It started as a tool for my own Talken codebase and is now on PyPI.'
     ],
     highlights: [
-      { t: 'Whole-project context', d: 'File tree, build files, every class and interface, fields, numbered method signatures and all their docs.' },
+      { t: 'Whole-project context', d: 'File tree, build files, classes and interfaces, fields, numbered method signatures and their docs.' },
       { t: 'Three languages', d: 'Java, Kotlin and Python — including mixed projects, with per-language percentages.' },
-      { t: 'Token estimates', d: 'A total token count with a per-section breakdown, and which AI models’ context windows it fits.' },
+      { t: 'Token estimates', d: 'A rough token count with a per-section breakdown, and which AI models’ context windows it fits.' },
       { t: 'Dependency graph', d: 'Which of your classes depend on which — from imports and in-body type references, no library noise.' },
       { t: 'Markdown or text', d: 'Plain context.txt by default, or a clean context.md with --md.' },
       { t: 'Slim mode', d: '--slim keeps only class names and signatures, to save tokens on huge projects.' },
@@ -240,7 +240,7 @@ window.PROJECTS = [
     ],
     install: [
       { label: 'pip', code: 'pip install jctx' },
-      { label: 'Windows (manual)', code: '# download the latest release zip, unzip it, then:\nSetup.bat   # run as administrator' }
+      { label: 'Without pip', code: '# download the latest release zip, unzip it, then:\npython Jctx.py "path/to/project"' }
     ],
     commands: [
       { cmd: 'Jctx <project_folder>', d: 'Write context.txt into the project and print the dashboard' },
