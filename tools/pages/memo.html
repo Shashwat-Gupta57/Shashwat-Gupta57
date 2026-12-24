@@ -1,0 +1,38 @@
+<!-- Memo's own site: the game board. Four tiles and a circle; every tile opens, and the same four tiles play the game and take the quiz. Facts from main.java and p.java -->
+<h1 class="sr">Memo, a colour memory game</h1>
+<div class="mm" id="board" data-mode="home">
+  <section class="mm-tile r" data-id="rules">
+    <button class="mm-face" type="button" data-n="1"><span>How it works</span></button>
+    <div class="mm-body"><h2>It already knows how you’ll lose</h2>
+      <p>Before the first tile lights up, Memo has chosen all 999 colours. Each round only shows you one more of them.</p>
+      <canvas class="mm-seq" role="img" aria-label="A sequence of 999 colours, with the ones you have seen marked"></canvas>
+      <p class="mm-say" data-seq>This is what one looks like. Play, and yours will be here.</p>
+      <p>Watch, then click the same tiles in the same order. One mistake and the tile you clicked turns red. That’s the whole game.</p></div>
+  </section>
+  <section class="mm-tile g" data-id="numbers">
+    <button class="mm-face" type="button" data-n="2"><span>How far it goes</span></button>
+    <div class="mm-body"><h2>Every round is one longer</h2>
+      <p>A tile is lit for half a second, then there’s a tenth of a second of nothing. It never gets faster. It doesn’t need to.</p>
+      <label class="mm-range"><span>Play until round <output data-round>12</output></span><input type="range" min="0" max="1000" value="360" aria-label="Round"></label>
+      <dl class="mm-sums"><div><dt>the pattern takes</dt><dd data-now></dd></div><div><dt>you’ve watched for</dt><dd data-watch></dd></div><div><dt>you’ve clicked</dt><dd data-clicks></dd></div></dl>
+      <p>Round 999 is the last one there is. After it, the game has no more colours to give.</p></div>
+  </section>
+  <section class="mm-tile b" data-id="tricks">
+    <button class="mm-face" type="button" data-n="3"><span>How to remember</span></button>
+    <div class="mm-body"><h2>Don’t remember colours</h2>
+      <p>Remember something your head is better at. The same nine tiles, three ways:</p>
+      <div class="mm-ways"><button type="button" data-way="0" aria-pressed="true">Colours</button><button type="button" data-way="1" aria-pressed="false">Groups of three</button><button type="button" data-way="2" aria-pressed="false">A path</button></div>
+      <div class="mm-way" aria-live="polite"></div>
+      <p>Then try it. This one plays with a short breath after every third tile.</p>
+      <p class="mm-go"><button type="button" data-act="practise">Practise in threes</button></p></div>
+  </section>
+  <section class="mm-tile y" data-id="get">
+    <button class="mm-face" type="button" data-n="4"><span>Get the game</span></button>
+    <div class="mm-body"><h2>The real one fills your screen</h2>
+      <p>For Windows, with Java 21 or newer. It keeps your best score in a text file next to the program.</p>
+      <p class="mm-go"><a href="download.html">Download</a><a href="docs.html">Read the docs</a><a href="https://github.com/Shashwat-Gupta57/Memo" target="_blank" rel="noopener">Source code</a></p>
+      <img src="../../assets/img/shots/memo-1.webp" width="1600" height="1000" alt="The Windows game before it starts: four coloured tiles, and Start with the high score in the middle"></div>
+  </section>
+  <div class="mm-hub"><p data-top>HI 0</p><button type="button" data-act="start">Start!</button><p data-low></p></div>
+  <p class="sr" aria-live="assertive" data-live></p>
+</div>
