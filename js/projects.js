@@ -442,8 +442,7 @@ window.PROJECTS = [
           { sig: 'static String getStorageOccupiedFormatted(String accessToken)', d: 'Drive space used, as text like “15.2 GB”.' },
           { sig: 'static double getStorageOccupied(String accessToken, boolean inGigaBytes)', d: 'Drive space used, as a number.' },
           { sig: 'static String getTotalStorageFormatted(String accessToken)', d: 'Total Drive space, as text.' },
-          { sig: 'static double getTotalStorage(String accessToken, boolean inGigaBytes)', d: 'Total Drive space, as a number.' },
-          { sig: 'static String getStorageUsedByApp(String accessToken)', d: 'How much of it this app is using.' }
+          { sig: 'static double getTotalStorage(String accessToken, boolean inGigaBytes)', d: 'Total Drive space, as a number.' }
         ]
       },
       {
