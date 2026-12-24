@@ -167,17 +167,18 @@ window.PROJECTS = [
     year: '2026',
     tags: ['JavaScript', 'Vite', 'Firebase', 'Kotlin'],
     poster: { from: '#0c1a2e', to: '#2563eb', ink: '#fff', icon: 'assets/img/icons/backbench.png' },
-    stats: [['13,600+', 'lines of code'], ['61', 'commits in 9 days'], ['3', 'platforms'], ['15', 'feature modules']],
+    stats: [['13,600+', 'lines of code'], ['61', 'commits in 9 days'], ['3', 'platforms'], ['189', 'characters per post']],
     links: [{ label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/Backbench' }],
+    shots: [{ src: S + 'backbench-feed.webp', caption: 'The home feed, with made-up students' }, { src: S + 'backbench-petition.webp', caption: 'A petition on its way to 100 signatures' }, { src: S + 'backbench-polls.webp', caption: 'Polls, with up to 13 options' }],
     story: [
       'Every college runs on a dozen group chats, a notice board nobody reads and word of mouth. Backbench puts all of it in one place: a social network built for a single campus, where the people around you are the only people on it.',
       'It is a Vite web app on Firebase, wrapped natively for Android and for the desktop — sixty-one commits in nine days, from an empty folder to three platforms.'
     ],
     highlights: [
       { t: 'Posts & profiles', d: 'A home feed, rich profiles and friends — the social core, scoped to campus.' },
-      { t: 'Messages', d: 'Direct messages between students.' },
-      { t: 'Clubs', d: 'Every society gets a home, with its members and its updates.' },
-      { t: 'Events', d: 'What’s happening, when and where — in one calendar everyone sees.' },
+      { t: 'Messages', d: 'Direct messages between students, cleared after three days.' },
+      { t: '@bhai', d: 'Mention him, and an AI classmate answers under your post.' },
+      { t: 'Events', d: 'What’s happening, when and where — and who’s coming.' },
       { t: 'Polls & petitions', d: 'Ask the campus a question, or gather signatures for something that matters.' },
       { t: 'Announcements', d: 'Official notices that actually reach people.' },
       { t: 'Search & notifications', d: 'Find anyone or anything; never miss what concerns you.' },
