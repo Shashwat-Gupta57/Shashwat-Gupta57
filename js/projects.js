@@ -334,26 +334,28 @@ window.PROJECTS = [
   {
     id: 'workdesk',
     title: 'WorkDesk',
-    tagline: 'A workspace where every file is an artifact with an unbreakable history.',
+    tagline: 'A workspace for a small team, where saving never overwrites anything.',
     category: 'web',
     year: '2026',
     tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Tailwind', 'shadcn'],
     poster: { from: '#18181b', to: '#a855f7', ink: '#fff', glyph: '▦' },
-    stats: [['10,700+', 'lines of TypeScript'], ['3', 'database-enforced invariants']],
+    stats: [['10,600+', 'lines of code'], ['36', 'API routes'], ['0', 'versions ever overwritten']],
+    shots: [{ src: S + 'workdesk-editor.webp', caption: 'The editor, with all versions on the right' }, { src: S + 'workdesk-graph.webp', caption: 'Graph view: sets and what’s in them' }, { src: S + 'workdesk-bulletin.webp', caption: 'The bulletin, with a countdown' }, { src: S + 'workdesk-messages.webp', caption: 'Messages that point at the real document' }],
     links: [{ label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/WorkDesk' }],
     story: [
       'Shared drives copy files around until nobody knows which version is real. WorkDesk starts from three rules that never bend: every piece of work is a first-class artifact; sharing passes a reference, never a copy; and history is append-only.',
-      'The rules aren’t conventions in the code — they are enforced by PostgreSQL itself. A trigger rejects any attempt to rewrite a version, restoring an old version clones it forward as a new one, and there is simply no API to edit history.'
+      'The last rule isn’t just a habit in the code: PostgreSQL enforces it. A trigger rejects any attempt to rewrite a version, and restoring an old version adds it again as a new one. It runs on your own PC and is made for a team that trusts each other: everyone who can sign in can reach everything.'
     ],
     highlights: [
       { t: 'Artifacts, first-class', d: 'Every artifact is its own row with its own identity; nothing embeds another’s data.' },
-      { t: 'Reference, not copy', d: 'Sharing and publishing point at the artifact — no duplicated files, ever.' },
+      { t: 'Reference, not copy', d: 'Publishing and sending point at the artifact, so everyone sees the newest one. “Save to my desk” is the exception: that’s a copy of your own.' },
       { t: 'Append-only history', d: 'Save, commit and restore all add versions; a database trigger rejects edits.' },
       { t: 'Archive explorer', d: 'Set trees, grid and list views, context menus and a details panel.' },
-      { t: 'Artifact editor', d: 'Auto-save, commit, restore and a metadata panel.' },
-      { t: 'Own auth', d: 'Hand-rolled bcrypt sessions, login, register and password reset.' }
+      { t: 'Artifact editor', d: 'Save a draft, commit, restore, attach files and add tags. It warns you before you leave unsaved work.' },
+      { t: 'Own auth', d: 'Hand-rolled bcrypt sessions: register, log in, change your password and sign out other devices.' }
     ],
-    build: [['Framework', 'Next.js · React 19 · TypeScript (strict)'], ['Database', 'PostgreSQL via Kysely, with a migration runner'], ['UI', 'Tailwind · shadcn'], ['Integrity', 'Triggers enforce append-only versions']]
+    install: [{ label: 'On your PC', code: 'git clone https://github.com/Shashwat-Gupta57/WorkDesk\ncd WorkDesk\nnpm install --legacy-peer-deps\n# then set up the database, see the docs' }],
+    build: [['Framework', 'Next.js 14 · React 19 · TypeScript (strict)'], ['Database', 'PostgreSQL via Kysely, with a migration runner'], ['UI', 'Tailwind · shadcn'], ['Integrity', 'Triggers enforce append-only versions']]
   },
 
   /* ---------------- talken ecosystem ---------------- */
