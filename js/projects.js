@@ -639,7 +639,7 @@ window.PROJECTS = [
     tags: ['Java', 'Swing', 'Windows'],
     links: [{ label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/JRE-Installer' }, { label: 'Download', href: 'https://github.com/Shashwat-Gupta57/JRE-Installer/releases/latest' }],
     poster: { from: '#1c1917', to: '#f97316', ink: '#fff', icon: 'assets/img/icons/jre.png' },
-    stats: [['1', 'button'], ['0', 'admin rights needed'], ['21 LTS', 'Eclipse Temurin bundled'], ['12', 'apps that use it']],
+    stats: [['1', 'button'], ['0', 'admin rights needed'], ['21 LTS', 'Eclipse Temurin bundled'], ['13', 'apps that use it']],
     shots: [{ src: S + 'jre-2.webp', caption: 'Version 1.0.0 — one button, no admin rights' }, { src: S + 'jre-1.webp', caption: 'The original 2024 installer' }],
     story: [
       'Sharing my Java apps with friends meant first explaining what Java is. So I wrote an installer: one button copies a bundled Java runtime into the user’s own app-data folder — no admin rights, no setup wizard — and every one of my apps can run.',
@@ -651,10 +651,10 @@ window.PROJECTS = [
       { t: 'No admin rights', d: 'Installs into %LOCALAPPDATA%\\OpenJDK Adoptium JRE - SG\\JRE, inside the user’s own profile.' },
       { t: 'Bundled & verified', d: 'Ships Eclipse Temurin 21 LTS, checked against Adoptium’s published SHA-256.' },
       { t: 'Live progress', d: 'A timer-driven spinner and a percentage — the window never freezes.' },
-      { t: 'Safe reinstall', d: 'Copies into a fresh folder and swaps it in only when complete, so Java versions never get mixed.' },
+      { t: 'Safe reinstall', d: 'Copies into a fresh folder and swaps it in only when complete. Close my apps first, so nothing holds on to the old one.' },
       { t: 'Clear errors', d: 'A readable message and Retry if the runtime is missing or the copy fails.' }
     ],
-    build: [['UI', 'Java Swing'], ['Runtime', 'Eclipse Temurin 21.0.12.1 LTS (bundled)'], ['Install', 'Background SwingWorker copy into a staging folder, then an atomic swap'], ['Packaging', 'Launch4j exe that runs on its own bundled JRE']]
+    build: [['UI', 'Java Swing'], ['Runtime', 'Eclipse Temurin 21.0.12.1 LTS (bundled)'], ['Install', 'Background SwingWorker copy into a staging folder, then a swap'], ['Packaging', 'Launch4j exe that runs on its own bundled JRE']]
   },
   {
     id: 'cps-tester',
