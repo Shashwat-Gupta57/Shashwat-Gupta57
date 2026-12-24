@@ -198,11 +198,11 @@
 
     // the product-style top bar every page of a project's site shares
     function siteNav(p, active) {
-      var gh = ghLink(p);
+      var gh = ghLink(p), site = (DOCS[p.id] || {}).site || {};
       var tab = function (href, label, key) { return '<a href="' + href + '"' + (active === key ? ' aria-current="page"' : '') + '>' + label + '</a>'; };
       return '<header class="ms-nav" id="nav"><div class="wrap ms-nav-inner">' +
         '<a class="ms-brand" href="index.html">' + mark(p, 'ms-logo') + '<span>' + esc(p.title) + '</span></a>' +
-        '<nav class="ms-tabs mono" aria-label="' + esc(p.title) + '">' + tab('index.html', 'Overview', 'home') + tab('docs.html', 'Docs', 'docs') + tab('download.html', 'Download', 'download') +
+        '<nav class="ms-tabs mono" aria-label="' + esc(p.title) + '">' + tab('index.html', 'Overview', 'home') + (site.docs ? '<a href="' + esc(site.docs) + '" target="_blank" rel="noopener">Docs ↗</a>' : tab('docs.html', 'Docs', 'docs')) + tab('download.html', 'Download', 'download') +
           (gh ? '<a href="' + esc(gh) + '" target="_blank" rel="noopener">GitHub ↗</a>' : '') + '</nav>' +
         '<a class="ms-home mono" href="' + BASE + 'work.html" title="Shashwat Gupta — all projects"><span class="brand-mark">SG</span><span class="ms-home-label">all projects</span></a>' +
         '<button class="theme-btn" id="themeBtn" aria-label="Toggle colour theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button>' +
@@ -321,6 +321,11 @@
       return siteNav(p, 'home') + '<main id="main"><div id="pview" data-project="' + esc(p.id) + '">' + html + pager(p) + lightbox(p) + '</div></main>';
     }
 
+    // a project with a site of its own: a small version of that site, written by hand in tools/pages/<id>.html
+    function renderEssence(p, body) {
+      return siteNav(p, 'home') + '<main id="main"><div id="pview" data-project="' + esc(p.id) + '">' + body + pager(p) + '</div></main>';
+    }
+
     /* ---------- docs ---------- */
     var JRE_STEPS = [
       { t: 'Install Java once', d: 'Download the JRE Installer, unzip it and click Start Installing JRE — no admin rights. (Skip this if you already have Java 21 or newer.)' },
@@ -428,12 +433,14 @@
           p.install.map(function (t, i) { return '<button role="tab" aria-selected="' + (i === 0) + '" data-tab="' + i + '">' + esc(t.label) + '</button>'; }).join('') + '</div>' +
           p.install.map(function (t, i) { return '<div class="pv-code" data-panel="' + i + '"' + (i ? ' hidden' : '') + '><pre class="mono">' + esc(t.code) + '</pre><button class="pv-copy mono" data-copy>copy</button></div>'; }).join('') + '</div>';
       }
+      if (d.site && d.guide) body += '<div class="ms-guide" data-reveal><h3 class="ms-h3">Install it</h3>' + steps(d.guide) + '</div>';
       if (d.site) body += '<div class="ms-release" data-reveal><p class="eyebrow mono">Official site</p><h2>' + esc(p.title) + ' lives at <a class="ink-link" href="' + esc(d.site.href) + '" target="_blank" rel="noopener">' + esc(d.site.label) + '</a></h2><p>Downloads, updates and everything else are there.</p></div>';
       if (!body) {
         body = '<div class="ms-release" data-reveal><p class="eyebrow mono">' + esc(p.status || 'not released yet') + '</p><h2>No public download yet</h2><p>' +
           (gh ? 'The source is public — <a class="ink-link" href="' + esc(gh) + '" target="_blank" rel="noopener">browse it on GitHub</a>.' : esc(p.title) + ' isn’t publicly released. The <a class="ink-link" href="docs.html">docs</a> explain how it works.') + '</p></div>';
       }
-      var html = heroFor(p, 'Get ' + p.title, rel ? 'Version ' + esc(rel.tag.replace(/^v/, '')) + ' · released ' + esc(rel.date) + ' · free and open source.' : esc(p.tagline), '', '') +
+      var html = heroFor(p, 'Get ' + p.title, rel ? 'Version ' + esc(rel.tag.replace(/^v/, '')) + ' · released ' + esc(rel.date) + ' · free and open source.' : esc(p.tagline),
+        d.site && d.site.get ? '<div class="pv-links"><a class="btn btn-solid" href="' + esc(d.site.get) + '">' + esc(d.site.getLabel || 'Download the newest version') + '</a><a class="btn btn-ghost" href="' + esc(d.site.href) + '" target="_blank" rel="noopener">Visit ' + esc(d.site.label) + ' ↗</a></div>' : '', '') +
         '<section class="section pv-sec"><div class="wrap">' + body + '</div></section>';
       return siteNav(p, 'download') + '<main id="main"><div id="pview" data-project="' + esc(p.id) + '">' + html + pager(p) + '</div></main>';
     }
@@ -467,7 +474,7 @@
     }
 
     return { esc: esc, projectHref: projectHref, linkHTML: linkHTML, posterHTML: posterHTML, cardHTML: cardHTML, renderProject: renderProject,
-             renderLanding: renderLanding, renderDocs: renderDocs, renderDownload: renderDownload,
+             renderLanding: renderLanding, renderEssence: renderEssence, renderDocs: renderDocs, renderDownload: renderDownload,
              lsRow: lsRow, locOf: locOf };
   }
 

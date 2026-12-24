@@ -10,8 +10,53 @@
      usecases  [{ t, d }]                   — "perfect for"
      faq       [{ q, a }]
      notes     [paragraphs]                 — extra docs text
-     site      { label, href }              — the project's own website, if it has one       */
+     site      { label, href, docs?, get? } — the project's own website, its docs, its newest download */
 window.DOCS = {
+  // these have their own sites: docs.html forwards to site.docs, and `get` is always the newest build
+  'dyna': {
+    site: { label: 'dyna.talken.in', href: 'https://dyna.talken.in', docs: 'https://dyna.talken.in/docs.html', get: 'https://github.com/Shashwat-Gupta57/Dyna/releases/latest/download/Dyna.exe' },
+    guide: [
+      { t: 'Open Dyna.exe', d: 'You need 64-bit Windows 11, and nothing else: everything is in the one file.' },
+      { t: 'If Windows warns you', d: 'The file isn’t code-signed. Choose More info, then Run anyway.' },
+      { t: 'Choose what you want', d: 'The setup checks what works on your PC first, and installs just for you, without administrator rights.' },
+      { t: 'Push the top edge', d: 'Rest your mouse against the middle of it for a moment. There it is.' }
+    ]
+  },
+  'snipper': {
+    site: { label: 'snip.talken.in', href: 'https://snip.talken.in', docs: 'https://snip.talken.in/docs.html', get: 'https://github.com/Shashwat-Gupta57/Snipper/releases/latest/download/Snipper.exe' },
+    guide: [
+      { t: 'Run Snipper.exe', d: 'It installs itself for you, without administrator rights. You need 64-bit Windows 11.' },
+      { t: 'If Windows warns you', d: 'The file isn’t code-signed. Choose More info, then Run anyway.' },
+      { t: 'Press F6', d: 'Or Alt+Shift+S, or a shortcut of your own. Snipper drops in from the edge you choose.' }
+    ]
+  },
+  'vision': {
+    site: { label: 'vision.talken.in', href: 'https://vision.talken.in', docs: 'https://vision.talken.in/docs/', get: 'https://github.com/Shashwat-Gupta57/Vision/releases/latest/download/vision.zip' },
+    guide: [
+      { t: 'Download and unzip', d: 'Keep the folder somewhere permanent. Chrome runs Vision from it.' },
+      { t: 'Open chrome://extensions', d: 'Turn on Developer mode at the top right. You need desktop Chrome 123 or newer.' },
+      { t: 'Load the folder', d: 'Click Load unpacked and choose the unzipped vision folder.' },
+      { t: 'Choose your accounts', d: 'Sign in to them all in the same Chrome profile, click the Vision icon, tick two or more and press Save.' },
+      { t: 'Open Google Photos', d: 'Start on the account with your newest photos. The rest continue below.' }
+    ]
+  },
+  'kemper': {
+    // its documentation lives in the repository; the site has no docs page
+    site: { label: 'kemper.talken.in', href: 'https://kemper.talken.in', docs: 'https://github.com/Shashwat-Gupta57/Kemper/blob/main/docs/DOCUMENTATION.md', get: 'https://github.com/Shashwat-Gupta57/Kemper/releases/latest/download/kemper.pyw' },
+    guide: [
+      { t: 'Get the file', d: 'Keep kemper.pyw in a folder where it can stay. You also need Python 3.10 or newer.' },
+      { t: 'Add its window', d: 'In a terminal: python -m pip install pywebview' },
+      { t: 'Double-click it', d: 'Kemper opens and adds itself to your Start menu. On macOS and Linux, follow the setup on its site.' }
+    ]
+  },
+  'immerse': {
+    site: { label: 'immerse.talken.in', href: 'https://immerse.talken.in', docs: 'https://immerse.talken.in/docs/', get: 'https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg', getLabel: 'Add to Chrome' },
+    guide: [
+      { t: 'Add the tab switcher to Chrome', d: 'From the Chrome Web Store, so it keeps itself up to date. You need Chrome 130 or newer on a computer.' },
+      { t: 'Hold Alt, tap Q', d: 'Your open tabs appear as pictures, most recent first. Let go on the one you want.' },
+      { t: 'Want the site blocker too?', d: 'That’s the combined version above: unzip it, turn on Developer mode at chrome://extensions, and choose Load unpacked. Don’t run it together with the store version, because both use Alt+Q.' }
+    ]
+  },
   'rex-run': {
     controls: [
       { keys: 'Space', action: 'Jump' },

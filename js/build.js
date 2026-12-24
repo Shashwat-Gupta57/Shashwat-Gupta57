@@ -7,8 +7,8 @@
    edited. Tour mode scrolls along as each screen finishes; scrolling yourself takes over. Whatever is on
    your screen is built first; anything you scrolled past, or haven't reached, is kept as a backlog
    that free cursors go back to (off screen) whenever your screen doesn't need them. Nothing is skipped.
-   Every page builds itself once per browser session; the Tour button at the right of the nav
-   ("Tour site" on the home page, "Tour page" elsewhere) replays it. Esc or ✕ skips. Skipped under
+   The home page builds itself once per browser session; every other page only when asked, with the
+   Tour button at the right of the nav ("Tour site" on the home page, "Tour page" elsewhere). Esc or ✕ skips. Skipped under
    reduced motion (unless asked for), with ?build=off, and of course without JavaScript.
    js/prebuild.js, in each page's <head>, decides and hides the page before first paint (html.sw-on). */
 (function () {

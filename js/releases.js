@@ -60,7 +60,7 @@ window.RELEASES = {
     "size": 3144215,
     "url": "https://github.com/Shashwat-Gupta57/Notes/releases/download/v1.0.0/Notes-1.0.0-windows.zip",
     "sha256": "896922ede1fed78a8d032fe1510779adca076adeb0346c8bf67d855b38f59682",
-    "downloads": 0
+    "downloads": 2
    }
   ]
  },
@@ -106,7 +106,7 @@ window.RELEASES = {
     "size": 3076132,
     "url": "https://github.com/Shashwat-Gupta57/SG-Paint/releases/download/v1.0.0/SG-Paint-1.0.0-windows.zip",
     "sha256": "0391d0d3ef8344338645c2785ab976bedffb03a252979f3c28fc4c8b6aa9300f",
-    "downloads": 0
+    "downloads": 2
    }
   ]
  },
@@ -138,7 +138,7 @@ window.RELEASES = {
     "size": 292032,
     "url": "https://github.com/Shashwat-Gupta57/Flappy-Bird/releases/download/v1.0.0/Flappy-Bird-1.0.0-windows.zip",
     "sha256": "c1a8f94259391577732c975278e8071ab2784a3fe48ba62577a0af2867411e20",
-    "downloads": 0
+    "downloads": 2
    }
   ]
  },
@@ -170,7 +170,7 @@ window.RELEASES = {
     "size": 91381,
     "url": "https://github.com/Shashwat-Gupta57/Color-Picker/releases/download/v1.0.0/Color-Picker-1.0.0-windows.zip",
     "sha256": "99174620562b7b8892587e7f9ba365f88cbdc4da10bfe9108a7f896713470eea",
-    "downloads": 0
+    "downloads": 4
    }
   ]
  },
@@ -202,7 +202,7 @@ window.RELEASES = {
     "size": 60452,
     "url": "https://github.com/Shashwat-Gupta57/Terminal-Game/releases/download/v1.0.0/Terminal-Game-1.0.0-windows.zip",
     "sha256": "4603d7c686495b9f5e9835890ebb13a5cab63969eb69ab304da0220cf979156c",
-    "downloads": 0
+    "downloads": 1
    }
   ]
  },
@@ -218,7 +218,7 @@ window.RELEASES = {
     "size": 39451488,
     "url": "https://github.com/Shashwat-Gupta57/CodeMeter/releases/download/v2.5.2/codemeter-linux-amd64",
     "sha256": "7b2a3fd4d422cae080e9d99681c65e45b0d14aa1925d4fa7af302bdd1bef0083",
-    "downloads": 0
+    "downloads": 1
    },
    {
     "name": "codemeter-linux-arm64",
@@ -246,7 +246,7 @@ window.RELEASES = {
     "size": 14563800,
     "url": "https://github.com/Shashwat-Gupta57/CodeMeter/releases/download/v2.5.2/codemeter-windows-amd64.zip",
     "sha256": "f420772da33f2a4c4845fb65a637a19fb9980add876b47c0d0e899221d6a6801",
-    "downloads": 36
+    "downloads": 41
    },
    {
     "name": "codemeter.jar",
@@ -276,7 +276,23 @@ window.RELEASES = {
     "size": 23018,
     "url": "https://github.com/Shashwat-Gupta57/Jctx/releases/download/v2.1.0/Jctx-2.1.0.zip",
     "sha256": "a17798e431d3d9b461fdd896b316532b1e315411d0872e561258478969560084",
-    "downloads": 6
+    "downloads": 9
+   }
+  ]
+ },
+ "nglobe": {
+  "repo": "NGlobe",
+  "tag": "v0.3.1",
+  "name": "NGlobe v0.3.1",
+  "date": "2026-11-28",
+  "url": "https://github.com/Shashwat-Gupta57/NGlobe/releases/tag/v0.3.1",
+  "assets": [
+   {
+    "name": "NGlobe-Setup.exe",
+    "size": 91090564,
+    "url": "https://github.com/Shashwat-Gupta57/NGlobe/releases/download/v0.3.1/NGlobe-Setup.exe",
+    "sha256": "19a65c7800cfb7a4b04835ec7716ad0a414559cbf234ed57959898ad973cc388",
+    "downloads": 4
    }
   ]
  },
@@ -293,6 +309,102 @@ window.RELEASES = {
     "url": "https://github.com/Shashwat-Gupta57/Backbench/releases/download/v2.0.0/Backbench.apk",
     "sha256": "694ac049fe63067ed6ba8ecfae3a7a68759d08a0913cf569a93bc0617b9df0fa",
     "downloads": 9
+   }
+  ]
+ },
+ "dyna": {
+  "repo": "Dyna",
+  "tag": "v5.4.0",
+  "name": "Dyna 5.4.0",
+  "date": "2026-12-24",
+  "url": "https://github.com/Shashwat-Gupta57/Dyna/releases/tag/v5.4.0",
+  "assets": [
+   {
+    "name": "Dyna.exe",
+    "size": 190740021,
+    "url": "https://github.com/Shashwat-Gupta57/Dyna/releases/download/v5.4.0/Dyna.exe",
+    "sha256": "ec8f59ce28fb37ad6ea449ead8ae4baacb56dbac6ce158743444ac523c8df571",
+    "downloads": 2
+   }
+  ]
+ },
+ "stanex": {
+  "repo": "Stanex",
+  "tag": "v1.3.0",
+  "name": "Stanex 1.3.0",
+  "date": "2026-12-23",
+  "url": "https://github.com/Shashwat-Gupta57/Stanex/releases/tag/v1.3.0",
+  "assets": [
+   {
+    "name": "Stanex.exe",
+    "size": 158571699,
+    "url": "https://github.com/Shashwat-Gupta57/Stanex/releases/download/v1.3.0/Stanex.exe",
+    "sha256": "d119a7e94a0f3e7a08077b5ad3063e0cda3aa0a3c5683a185a1d4dea5426a254",
+    "downloads": 3
+   }
+  ]
+ },
+ "snipper": {
+  "repo": "Snipper",
+  "tag": "v2.5.0",
+  "name": "Snipper 2.5.0",
+  "date": "2026-12-20",
+  "url": "https://github.com/Shashwat-Gupta57/Snipper/releases/tag/v2.5.0",
+  "assets": [
+   {
+    "name": "Snipper.exe",
+    "size": 188955700,
+    "url": "https://github.com/Shashwat-Gupta57/Snipper/releases/download/v2.5.0/Snipper.exe",
+    "sha256": "84819ab9ea1e30f3d233138d7f74bb3b322477ea8e03ede6476642336ab3fe50",
+    "downloads": 8
+   }
+  ]
+ },
+ "vision": {
+  "repo": "Vision",
+  "tag": "v5.0.0",
+  "name": "Vision 5.0.0",
+  "date": "2026-12-24",
+  "url": "https://github.com/Shashwat-Gupta57/Vision/releases/tag/v5.0.0",
+  "assets": [
+   {
+    "name": "vision.zip",
+    "size": 64422,
+    "url": "https://github.com/Shashwat-Gupta57/Vision/releases/download/v5.0.0/vision.zip",
+    "sha256": "45dfdb093288c022dd3422c7f86da5604156a96606876b880193764f00f7d846",
+    "downloads": 2
+   }
+  ]
+ },
+ "kemper": {
+  "repo": "Kemper",
+  "tag": "v3.2.0",
+  "name": "Kemper v3.2.0",
+  "date": "2026-11-25",
+  "url": "https://github.com/Shashwat-Gupta57/Kemper/releases/tag/v3.2.0",
+  "assets": [
+   {
+    "name": "kemper.pyw",
+    "size": 201905,
+    "url": "https://github.com/Shashwat-Gupta57/Kemper/releases/download/v3.2.0/kemper.pyw",
+    "sha256": "907bb117147e17c92d2a444dadaa6d5f8a0fc6ae6c31445b7b6a5c78dc0d33b2",
+    "downloads": 2
+   }
+  ]
+ },
+ "immerse": {
+  "repo": "Immerse",
+  "tag": "v1.3.1",
+  "name": "Immerse 1.3.1",
+  "date": "2026-12-01",
+  "url": "https://github.com/Shashwat-Gupta57/Immerse/releases/tag/v1.3.1",
+  "assets": [
+   {
+    "name": "immerse-1.3.1.zip",
+    "size": 53126,
+    "url": "https://github.com/Shashwat-Gupta57/Immerse/releases/download/v1.3.1/immerse-1.3.1.zip",
+    "sha256": "450e8c0428747c11dd758be7278d48e47ca76ffaff0b6e462c6de9fe94d6e5d6",
+    "downloads": 2
    }
   ]
  }

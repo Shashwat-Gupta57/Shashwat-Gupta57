@@ -59,6 +59,80 @@ window.PROJECTS = [
     ]
   },
 
+  /* ---------------- projects with a site of their own (pages: tools/pages/<id>.html) ---------------- */
+  {
+    id: 'dyna',
+    title: 'Dyna',
+    tagline: 'A dynamic island for Windows 11: music, calls, notifications and timers at the edge of your screen.',
+    category: 'desktop',
+    year: 'Dec 2026',
+    tags: ['C#', '.NET', 'Windows 11'],
+    poster: { from: '#0b0b0c', to: '#2f6bff', ink: '#fff', icon: 'assets/img/icons/dyna.png', bare: true },
+    cover: 'assets/img/shots/dyna-site.webp',
+    stats: [['19,000+', 'lines of C#'], ['12', 'places on the screen'], ['11', 'sleep animations']],
+    links: [{ label: 'Website', href: 'https://dyna.talken.in' }, { label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/Dyna' }]
+  },
+  {
+    id: 'stanex',
+    title: 'Stanex',
+    tagline: 'Dyna’s sibling: power on your PC, and eight cursors build your desktop in front of you.',
+    category: 'desktop',
+    year: 'Dec 2026',
+    tags: ['C#', '.NET', 'Windows 11'],
+    poster: { from: '#020207', to: '#9b8cff', ink: '#fff', glyph: '↖' },
+    page: 'projects/dyna/#stanex',
+    stats: [['1,700+', 'lines of C#'], ['8', 'cursors']],
+    links: [{ label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/Stanex' }]
+  },
+  {
+    id: 'snipper',
+    title: 'Snipper',
+    tagline: 'Screenshots and screen recording for Windows 11, at up to 120 fps, in one exe.',
+    category: 'desktop',
+    year: 'Nov 2026',
+    tags: ['C#', '.NET', 'Windows 11'],
+    poster: { from: '#0e3b2e', to: '#ff5238', ink: '#fff', icon: 'assets/img/icons/snipper.svg', bare: true },
+    cover: 'assets/img/shots/snipper-site.webp',
+    stats: [['6,100+', 'lines of C#'], ['120', 'frames a second'], ['0', 'telemetry']],
+    links: [{ label: 'Website', href: 'https://snip.talken.in' }, { label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/Snipper' }]
+  },
+  {
+    id: 'vision',
+    title: 'Vision',
+    tagline: 'All your Google Photos accounts as one library, right inside Google Photos.',
+    category: 'extension',
+    year: 'Dec 2026',
+    tags: ['JavaScript', 'Chrome extension'],
+    poster: { from: '#0b0b0f', to: '#ec008c', ink: '#fff', icon: 'assets/img/icons/vision.png', bare: true },
+    cover: 'assets/img/shots/vision-site.webp',
+    stats: [['1,900+', 'lines of JavaScript'], ['0', 'dependencies'], ['0', 'servers']],
+    links: [{ label: 'Website', href: 'https://vision.talken.in' }, { label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/Vision' }]
+  },
+  {
+    id: 'kemper',
+    title: 'Kemper',
+    tagline: 'The characters your keyboard left out: any symbol or text from a key combo, in every app.',
+    category: 'desktop',
+    year: 'Nov 2026',
+    tags: ['Python', 'Windows', 'macOS', 'Linux'],
+    poster: { from: '#0C0D12', to: '#2433FF', ink: '#fff', icon: 'assets/img/icons/kemper.png', bare: true },
+    cover: 'assets/img/shots/kemper-site.webp',
+    stats: [['3,200+', 'lines of Python'], ['1', 'file'], ['110', 'combos in the Marketplace']],
+    links: [{ label: 'Website', href: 'https://kemper.talken.in' }, { label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/Kemper' }]
+  },
+  {
+    id: 'immerse',
+    title: 'Immerse',
+    tagline: 'Alt+Tab for your Chrome tabs: see the page before you switch to it.',
+    category: 'extension',
+    year: 'Nov 2026',
+    tags: ['JavaScript', 'Chrome extension'],
+    poster: { from: '#06333f', to: '#fb9a6f', ink: '#fff', icon: 'assets/img/icons/immerse.svg', bare: true },
+    cover: 'assets/img/shots/immerse-site.webp',
+    stats: [['2,900+', 'lines of JavaScript'], ['15', 'colour presets'], ['0', 'trackers']],
+    links: [{ label: 'Website', href: 'https://immerse.talken.in' }, { label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/Immerse' }]
+  },
+
   /* ---------------- cross-platform & android ---------------- */
   {
     id: 'life',
@@ -810,6 +884,7 @@ window.CATEGORIES = {
   tools: 'Dev tools',
   web: 'Web',
   desktop: 'Desktop apps',
+  extension: 'Browser extensions',
   widget: 'Widgets',
   game: 'Games',
   freelance: 'Freelance',

@@ -17,11 +17,12 @@
     { key: 'games', name: 'Games', cats: ['game'], angle: 40 },
     { key: 'desktop', name: 'Desktop & widgets', cats: ['desktop', 'widget'], angle: 140 },
     { key: 'products', name: 'Products', cats: ['cross', 'android', 'web'], angle: -150 },
-    { key: 'other', name: 'Everything else', cats: [], angle: 90 }
+    { key: 'extensions', name: 'Browser extensions', cats: ['extension'], angle: 90 },
+    { key: 'other', name: 'Everything else', cats: [], angle: 110 }
   ];
   var RX = 1300, RY = 820;
   var T1 = ['talken', 'notes-plus'];
-  var T2 = ['life', 'backbench', 'expenses', 'workdesk', 'jctx', 'codemeter', 'nglobe', 'drive-handler',
+  var T2 = ['dyna', 'snipper', 'vision', 'kemper', 'immerse', 'life', 'backbench', 'expenses', 'workdesk', 'jctx', 'codemeter', 'nglobe', 'drive-handler',
             'notes', 'sg-paint', 'widgets', 'rex-run', 'terminal-game'];
   // the real threads between projects; '#key' is a whole cluster
   var LINKS = [
@@ -32,10 +33,12 @@
     ['jctx', 'talken', 'built for its code'],
     ['terminal-game', 'cps-tester', 'then a window'],
     ['cps-tester', 'rex-run', 'then a game'],
+    ['stanex', 'dyna', 'its power-on'],
+    ['snipper', 'dyna', 'its screenshots'],
     ['jre-installer', '#games', 'runs them all'],
     ['jre-installer', '#desktop', 'runs them all']
   ];
-  var CHIPS = ['Java', 'Swing', 'JavaFX', 'Kotlin', 'Android', 'Python', 'Firebase', 'CLI'];
+  var CHIPS = ['Java', 'Swing', 'JavaFX', 'Kotlin', 'Android', 'C#', 'Python', 'Firebase', 'CLI'];
   var PAD_IN = 84, PAD_OUT = 280;     // whitespace between cards, and between clusters
   var FAR = 0.58, MAX_S = 1.6;        // below FAR the cards collapse to icon + title
   var MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
@@ -150,7 +153,7 @@
     var W = 0, H = 0, built = false;
     // On a phone the map is laid out top to bottom instead: the spider first, then each cluster in
     // turn, fitted to the screen width and scrolled with the page (no panning or zooming to fight with).
-    var compact = false, PHONE = ['talken', 'products', 'tools', 'desktop', 'games', 'other'];
+    var compact = false, PHONE = ['talken', 'products', 'tools', 'desktop', 'extensions', 'games', 'other'];
     function phone() { return window.innerWidth < 720; }
     function layout() {
       nodes.forEach(function (n) { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; });
@@ -311,7 +314,7 @@
       list.forEach(function (n) { x0 = Math.min(x0, n.l); y0 = Math.min(y0, n.t); x1 = Math.max(x1, n.l + n.w); y1 = Math.max(y1, n.t + n.h); });
       return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
     }
-    function fitAll(dur) { var b = bbox(nodes); fly(viewFor(b.x, b.y, b.w, b.h, 1, 30), dur); }
+    function fitAll(dur) { var b = bbox(nodes); fly(viewFor(b.x, b.y, b.w, b.h, 1, 64), dur); }   // clear of the buttons along the edges
     function focusNode(n, scale) { fly(viewFor(n.l, n.t, n.w, n.h, scale || 1, 80)); }
     function cluster(key) {
       var list = nodes.filter(function (n) { return n.g === key; });

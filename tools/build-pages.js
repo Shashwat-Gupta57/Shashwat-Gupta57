@@ -8,6 +8,9 @@
    social preview, so each can be linked from the project's GitHub repo. Data comes from
    js/projects.js, js/docs.js, js/structure.js and js/releases.js.
 
+   A project with tools/pages/<id>.html has a site of its own: its landing page is that hand-written
+   file, in the look of that site (css/essence, js/essence), and docs.html forwards to the site's docs.
+
    Run after editing the data:   node tools/build-pages.js
    (the Pages deploy runs it too, so the site never drifts from the data) */
 const fs = require('fs');
@@ -31,9 +34,13 @@ const PAGES = [
   { file: 'download.html', render: R.renderDownload, title: (p) => `Download ${p.title}`, desc: (p) => `Download ${p.title} — latest release, checksums and install steps.` },
 ];
 
+const essence = (p) => path.join(__dirname, 'pages', `${p.id}.html`);
+const hasEssence = (p) => fs.existsSync(essence(p));
+
 const shell = (p, page, body) => {
+  const own = hasEssence(p), docs = own && DOCS[p.id].site.docs;
   const pz = p.poster || {};
-  const img = (p.shots && p.shots[0] && p.shots[0].src) || pz.icon || 'assets/img/developer.jpg';
+  const img = p.cover || (p.shots && p.shots[0] && p.shots[0].src) || pz.icon || 'assets/img/developer.jpg';
   const url = `${SITE}projects/${p.id}/${page.file === 'index.html' ? '' : page.file}`;
   const accent = pz.to ? ` style="--accent:${esc(pz.to)};--accent-soft:color-mix(in srgb, ${esc(pz.to)} 14%, transparent)"` : '';
   return `<!DOCTYPE html>
@@ -54,15 +61,15 @@ const shell = (p, page, body) => {
   <script>document.documentElement.classList.remove("no-js");(function(){try{var t=localStorage.getItem('sg-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script src="../../js/prebuild.js?v=dev"></script>
   <link rel="stylesheet" href="../../assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="../../css/style.css?v=dev" />
+  <link rel="stylesheet" href="../../css/style.css?v=dev" />${own ? `\n  <link rel="stylesheet" href="../../css/essence/${p.id}.css?v=dev" />` : ''}
 </head>
-<body class="pv-site ms-site"${accent}>
+<body class="pv-site ms-site${own ? ` es es-${p.id}` : ''}"${own ? '' : accent}>
   <a class="skip" href="#main">Skip to content</a>
   ${body}
   <footer class="foot">
     <div class="wrap foot-inner mono">
       <span>${esc(p.title)} · © <span id="year">2026</span> Shashwat Gupta · Flex Studios</span>
-      <span class="ms-foot-links"><a href="index.html">Overview</a> · <a href="docs.html">Docs</a> · <a href="download.html">Download</a></span>
+      <span class="ms-foot-links"><a href="index.html">Overview</a> · <a href="${docs ? esc(docs) : 'docs.html'}">Docs</a> · <a href="download.html">Download</a></span>
       <a href="../../work.html">← all projects</a>
     </div>
   </footer>
@@ -72,7 +79,7 @@ const shell = (p, page, body) => {
   <script src="../../js/paths.js?v=dev" defer></script>
   <script src="../../js/main.js?v=dev" defer></script>
   <script src="../../js/gate.js?v=dev" defer></script>
-  <script src="../../js/build.js?v=dev" defer></script>
+  <script src="../../js/build.js?v=dev" defer></script>${own && page.file === 'index.html' ? `\n  <script type="module" src="../../js/essence/${p.id}.js?v=dev"></script>` : ''}
 </body>
 </html>
 `;
@@ -87,11 +94,14 @@ const redirect = (to) => `<!DOCTYPE html>
 
 let n = 0;
 for (const p of PROJECTS) {
-  if (p.page) continue; // Talken and Notes+ have hand-built pages
+  if (p.page) continue; // Talken and Notes+ have hand-built pages, Stanex is part of Dyna's
   const dir = path.join(ROOT, 'projects', p.id);
   fs.mkdirSync(dir, { recursive: true });
   for (const page of PAGES) {
-    fs.writeFileSync(path.join(dir, page.file), shell(p, page, page.render(p)));
+    const own = hasEssence(p);
+    const html = own && page.file === 'docs.html' ? redirect(DOCS[p.id].site.docs)
+      : shell(p, page, own && page.file === 'index.html' ? R.renderEssence(p, fs.readFileSync(essence(p), 'utf8')) : page.render(p));
+    fs.writeFileSync(path.join(dir, page.file), html);
     n++;
   }
   // the old one-page URL forwards to the new site

@@ -12,6 +12,7 @@ REPOS = {
     'widgets': 'Widgets', 'sg-paint': 'SG-Paint', 'jre-installer': 'JRE-Installer', 'flappy-bird': 'Flappy-Bird',
     'memo': 'Memo', 'color-picker': 'Color-Picker', 'tic-tac-toe': 'Tic-Tac-Toe', 'terminal-game': 'Terminal-Game',
     'codemeter': 'CodeMeter', 'jctx': 'Jctx', 'nglobe': 'NGlobe', 'backbench': 'Backbench', 'workdesk': 'WorkDesk',
+    'dyna': 'Dyna', 'stanex': 'Stanex', 'snipper': 'Snipper', 'vision': 'Vision', 'kemper': 'Kemper', 'immerse': 'Immerse',
 }
 
 
@@ -37,6 +38,8 @@ for pid, repo in REPOS.items():
     rel = json.loads(raw)
     assets = []
     for a in rel.get('assets', []):
+        if a['name'].endswith(('LICENSE', '.md', '.crx')):  # not things to install
+            continue
         digest = (a.get('digest') or '').replace('sha256:', '')
         local = os.path.join(DIST, a['name'])
         if not digest and os.path.exists(local) and os.path.getsize(local) == a['size']:
