@@ -1,0 +1,38 @@
+<!-- CPS Tester's own site: one enormous button, and a tally mark for every click. Facts from CPS.java -->
+<div class="cp">
+  <section class="cp-hero" id="test" data-on="title">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cp-hud" aria-hidden="true"><p>Elapsed time<b data-time>0.0</b></p><p>Clicks<b data-n>0</b></p><p>CPS<b data-cps>0.0</b></p></div>
+    <div class="cp-panel" data-panel="title"><h1>How fast can you click?</h1><p>Pick a time. After GO, this whole screen is the button.</p><div class="cp-times" role="group" aria-label="Length of the test"><button type="button" data-s="1">1 second</button><button type="button" data-s="5">5 seconds</button><button type="button" data-s="10">10 seconds</button><button type="button" data-s="15">15 seconds</button></div><p data-best></p></div>
+    <div class="cp-panel" data-panel="count" hidden><p class="cp-big" data-count aria-live="assertive"></p></div>
+    <button class="cp-panel cp-click" type="button" data-panel="run" hidden><span>Click here</span></button>
+    <div class="cp-panel" data-panel="over" hidden tabindex="-1"><p class="cp-his">YOUR CPS IS :<span data-his></span></p><p class="cp-real" data-real></p><svg class="cp-strip" viewBox="0 0 1000 90" role="img" aria-label="Every click along the time of the test" preserveAspectRatio="none"></svg><p data-facts></p><div class="cp-times"><button type="button" data-act="again">Again</button><button type="button" data-act="menu">Another time</button></div></div>
+  </section>
+
+  <section class="cp-round" id="rounding">
+    <div><h2>It always rounds you down</h2><p>My app divides whole numbers, and Java throws the rest away. So 49 clicks in 5 seconds is 9.0, not 9.8. The .0 is decoration.</p><p>Take the marks, deal them out evenly over the seconds, and the pink ones never happened.</p>
+      <label><span data-rl></span><input type="range" min="0" max="75" value="49" aria-label="Clicks"></label><div class="cp-times small" role="group" aria-label="Seconds"><button type="button" data-rs="1" aria-pressed="false">1 s</button><button type="button" data-rs="5" aria-pressed="true">5 s</button><button type="button" data-rs="10" aria-pressed="false">10 s</button><button type="button" data-rs="15" aria-pressed="false">15 s</button></div></div>
+    <figure><svg viewBox="0 0 640 520" role="img" data-deal></svg><figcaption data-rt aria-live="polite"></figcaption></figure>
+  </section>
+
+  <section class="cp-pad" id="counts">
+    <div><h2>What counts as a click?</h2><p>Any button does: left, right, even the wheel. Two fingers taking turns on two buttons nearly double your score, and the app never objects.</p><p>But hold the mouse still. If it slides while the button is down, Java calls that a drag, and the click is gone.</p><p>Try them all.</p></div>
+    <div class="cp-try" tabindex="0" role="button" aria-label="Try different clicks here"><p data-try aria-live="polite">Left, right, middle, and one that slides</p><ul></ul></div>
+  </section>
+
+  <section class="cp-first" id="first">
+    <div><h2>My first window</h2><p>Everything I’d made before this lived in a terminal. This was the first one with a window, a button and a colour. Five screens, 343 lines.</p></div>
+    <ol>
+      <li><svg viewBox="0 0 1200 800" role="img" aria-label="Start screen: Clicks per second test, by Shashwat Gupta"><path fill="#808080" d="M0 0h1200v800H0z"/><g font-family="Arial, sans-serif" font-weight="700"><text x="200" y="168" font-size="50" fill="#ff0">CLICKS PER SECOND TEST</text><text x="600" y="212" font-size="35" fill="#fff">BY SHASHWAT GUPTA</text><text x="230" y="460" font-size="30" fill="#0ff">CLICK THE BUTTON BELOW TO START THE TEST</text><rect x="470" y="570" width="200" height="50" rx="8" fill="#ff0"/><text x="570" y="602" font-size="20" text-anchor="middle">START</text></g></svg><p>Say hello</p></li>
+      <li><svg viewBox="0 0 1200 800" role="img" aria-label="Four yellow buttons for 1, 5, 10 and 15 seconds"><path fill="#808080" d="M0 0h1200v800H0z"/><g font-family="Arial, sans-serif" font-weight="700" font-size="16" text-anchor="middle"><text x="100" y="127" font-size="20" fill="#fff" text-anchor="start">PLEASE SWITCH THE WINDOW TO FULL SCREEN FOR BEST EXPERIENCE</text><g fill="#ff0"><rect x="500" y="300" width="400" height="50" rx="8"/><rect x="500" y="400" width="400" height="50" rx="8"/><rect x="500" y="500" width="400" height="50" rx="8"/><rect x="500" y="600" width="400" height="50" rx="8"/></g><text x="700" y="331">CLICK HERE TO START THE 1 SEC TEST</text><text x="700" y="431">CLICK HERE TO START THE 5 SEC TEST</text><text x="700" y="531">CLICK HERE TO START THE 10 SEC TEST</text><text x="700" y="631">CLICK HERE TO START THE 15 SEC TEST</text></g></svg><p>Choose a time</p></li>
+      <li><svg viewBox="0 0 1200 800" role="img" aria-label="A large pink 3"><path fill="#808080" d="M0 0h1200v800H0z"/><text x="600" y="525" font-family="Arial, sans-serif" font-weight="700" font-size="350" fill="#ffafaf">3</text></svg><p>Get ready</p></li>
+      <li><svg viewBox="0 0 1200 800" role="img" aria-label="A cyan button larger than the window, with a black bar on top"><path fill="#0ff" d="M0 0h1200v800H0z"/><text class="ink" x="650" y="640" font-size="180" text-anchor="middle">CLICK HERE</text><path d="M30 10h1140v80H30z"/><g font-family="Arial, sans-serif" font-weight="700"><g fill="#fff" font-size="20"><text x="75" y="34">ELAPSED TIME</text><text x="600" y="34">CLICKS</text><text x="1040" y="34">CPS</text></g><g fill="#0f0" font-size="40"><text x="80" y="78">3.271</text><text x="630" y="78">26</text><text x="1030" y="78">7.95</text></g></g></svg><p>Click</p></li>
+      <li><svg viewBox="0 0 1200 800" role="img" aria-label="Your CPS is 8.0, by using the 5 second test"><path fill="#808080" d="M0 0h1200v800H0z"/><g fill="#fff"><text class="ink" x="400" y="390" font-size="50">YOUR CPS IS :8.0</text><text x="400" y="490" font-size="40" font-family="Arial, sans-serif" font-weight="700">BY USING THE 5S test</text></g><g fill="#0ff"><rect x="120" y="600" width="500" height="50" rx="8"/><rect x="900" y="600" width="300" height="50" rx="8"/></g><g font-family="Arial, sans-serif" font-weight="700" font-size="40" text-anchor="middle"><text x="370" y="640">EXIT APPLICATION</text><text x="1040" y="640">RESTART</text></g></svg><p>Get rounded down</p></li>
+    </ol>
+  </section>
+
+  <section class="cp-end" id="total">
+    <h2>You’ve clicked <span data-total>0</span> times on this page</h2><svg data-all aria-hidden="true"></svg>
+    <p>The Windows app isn’t out for download yet, so the test up there is the one to use.</p><p class="cp-times"><a href="#test">Take the test</a><a href="docs.html">Read the docs</a></p>
+  </section>
+</div>
