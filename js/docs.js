@@ -153,13 +153,11 @@ window.DOCS = {
       { keys: 'Ctrl + = / Ctrl + −', action: 'Bigger / smaller text' }
     ],
     guide: [
-      { t: 'Write', d: 'It works like Notepad: type, open and save plain .txt files.' },
+      { t: 'Write', d: 'It works like Notepad: type, open and save. Files start with a short header; Privacy → Don’t Save Configuration leaves it out.' },
       { t: 'Theme one file', d: 'Design → Change Current File Background / Text Color gives just this file its own colours.' },
       { t: 'Theme everything', d: 'Design → Change Universal Background / Text Color restyles every file at once.' },
-      { t: 'Use a picture', d: 'Design → Set Image As Background puts an image behind your text.' },
       { t: 'Lock a file', d: 'Privacy → Enable Encryption saves the file scrambled; Decrypt Current File turns it back.' },
-      { t: 'Back up', d: 'Privacy → Enable Backup and Backup Directory keep copies in a folder you choose.' },
-      { t: 'Write Java', d: 'The Dev menu compiles and runs the Java file you have open.' }
+      { t: 'Back up', d: 'Privacy → Enable Backup keeps a dated copy of every save in %LOCALAPPDATA%\\Notes\\Backup.' }
     ],
     files: [
       { name: 'saves.txt', d: 'Your theme, colours and font — remembered between launches' },

@@ -571,22 +571,22 @@ window.PROJECTS = [
     tags: ['Java', 'Swing', 'Encryption'],
     links: [{ label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/Notes' }, { label: 'Download', href: 'https://github.com/Shashwat-Gupta57/Notes/releases/latest' }, { label: 'Its successor: Notes+', href: 'projects/notes-plus/', internal: true }],
     poster: { from: '#292524', to: '#eab308', ink: '#fff', icon: 'assets/img/icons/notes.png', bare: true },
-    stats: [['2,500+', 'lines of Java'], ['8', 'source files']],
+    stats: [['2,380', 'lines of Java'], ['8', 'source files']],
     shots: [
       { src: S + 'notes-1.webp', caption: 'A note, with the status bar tracking line, column and font size' },
-      { src: S + 'notes-2.webp', caption: 'The Design menu: per-file and universal colours, image backgrounds, fonts' },
+      { src: S + 'notes-2.webp', caption: 'The Design menu: per-file and universal colours, pictures, fonts' },
       { src: S + 'notes-3.webp', caption: 'A file with its own background colour' }
     ],
     story: [
-      'Notepad hasn’t really changed in thirty years. Notes started as my Notepad clone and kept going: themes per file and for everything at once, image backgrounds, fonts, automatic backups — and its own encryption, so a text file can be locked.',
+      'Notepad hasn’t really changed in thirty years. Notes started as my Notepad clone and kept going: themes per file and for everything at once, fonts, automatic backups — and its own encryption, so a text file can be locked.',
       'It’s where Notes+ began. In 2026 I redesigned Notes from the ground up and extended everything it could do — it grew into Notes+: six kinds of note instead of one, Android and the web alongside the desktop, live sync on one account, real AES-256-GCM encryption in place of my old cipher, and hidden vaults underneath. Notes is the first chapter; Notes+ is what it became.'
     ],
     highlights: [
       { t: 'Per-file design', d: 'Give any single file its own background and text colour.' },
       { t: 'Universal themes', d: 'Or change the background and text colour of every file at once.' },
-      { t: 'Image backgrounds', d: 'Set a picture as the background behind your text.' },
+      { t: 'A hidden header', d: 'Colours, backup and encryption travel inside the file, held together by invisible characters.' },
       { t: 'Fonts', d: 'Change the font, its size and style.' },
-      { t: 'Backups', d: 'Automatic backups into a folder you choose.' },
+      { t: 'Backups', d: 'A dated copy of the file every time you save.' },
       { t: 'Encryption', d: 'Encrypt a file, decrypt it back — built into the editor’s Privacy menu.' },
       { t: 'It became Notes+', d: 'Redesigned and extended into Notes+ — six kinds of note, three platforms, live sync, AES-256-GCM and hidden vaults.' }
     ],

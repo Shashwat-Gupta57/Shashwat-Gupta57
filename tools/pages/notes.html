@@ -1,0 +1,42 @@
+<!-- Notes' own site: pale yellow paper, and a lamp that shows what's written between the lines. Every claim was checked by running Notes.java, Encrypter.java and Decrypter.java -->
+<div class="nt">
+  <section class="nt-hero" id="top">
+    <div class="day"><h1>Notes</h1><p>A text editor. You type, you save, you close it. Nothing else to see here.</p></div>
+    <div class="uv sw-atom" aria-hidden="true"><b class="g a">&lt;null&gt;</b><b class="g b">U+200D</b><b class="g c">U+200F</b><b class="g d">seed 11</b><b class="g e">(X):.,E{]&gt;</b><b class="g f">U+FEFF</b><strong>Notes</strong><p>Every file it saves begins with words you never typed. Some of them can’t be seen at all.</p></div>
+  </section>
+
+  <section class="nt-file" id="file">
+    <div class="day"><h2>What you type</h2><p>Write something and switch things on. The sheet is the file, as any other editor would show it.</p></div>
+    <div class="uv sw-atom" aria-hidden="true"><h2>What it saves</h2><p>A header with five fields: cipher, seed, backup, background, text. Between them sit characters without a shape. That’s how Notes finds them again.</p></div>
+    <div class="live"><label>Your note<textarea rows="3" spellcheck="false">Buy milk.
+Call Grandma.</textarea></label><div class="opts"><label><input type="checkbox" data-o="enc"> Encrypt</label><label><input type="checkbox" data-o="bak"> Back up</label><label><input type="checkbox" data-o="bg"> Own background</label><label><input type="checkbox" data-o="cfg"> Don’t save configuration</label></div>
+      <div class="sheet" tabindex="0" aria-label="The saved file"><pre class="day"></pre><pre class="uv" aria-hidden="true"></pre></div><p class="cap" data-count aria-live="polite"></p></div>
+  </section>
+
+  <section class="nt-cipher" id="cipher">
+    <div class="day"><h2>A secret nobody can read</h2><p>Encryption I made up myself. Every letter is a number <i>c</i>. Multiply it by a secret seed <i>s</i>, take both away again:</p><p class="eq">c × s − (c + s)</p><p>Out comes a page of strange letters. Without the seed, who could turn it back?</p></div>
+    <div class="uv sw-atom" aria-hidden="true"><h2>The seed is in the file</h2><p>In plain digits, second field. The lock comes with its key taped to it.</p><p class="eq">(c + s) ÷ (s − 1)</p><p>Even without it there are only 90 seeds. And the same letter always becomes the same sign, so you could do it with a pencil.</p></div>
+    <div class="live"><label>Message<input type="text" maxlength="40" value="Meet me at nine" spellcheck="false"></label><label class="rng"><span data-seed></span><input type="range" min="1" max="90" value="11" aria-label="Seed"></label>
+      <div class="sheet big" tabindex="0" aria-label="The encrypted message"><pre class="day"></pre><pre class="uv" aria-hidden="true"></pre></div><p class="cap" data-cnote aria-live="polite"></p><p class="nt-row"><button type="button" data-break>Try all 90 seeds</button></p><ol class="tries" hidden></ol></div>
+  </section>
+
+  <section class="nt-care" id="careful">
+    <div class="day"><h2>Four ways to lose a note</h2><ul>
+      <li><h3>Two windows</h3><p>New Window looks like a second editor. Save in it, and it can overwrite the file from the first.</p></li>
+      <li><h3>New and Open</h3><p>Neither asks about the text you haven’t saved. It’s gone.</p></li>
+      <li><h3>Encryption</h3><p>About one save in ninety turns every letter into the same sign. No seed brings that back.</p></li>
+      <li><h3>Hindi, and emoji</h3><p>Encrypted, most of what isn’t Latin letters doesn’t survive the trip.</p></li></ul></div>
+    <div class="uv sw-atom" aria-hidden="true"><h2>And why</h2><ul>
+      <li><h3>static</h3><p><code>private static TextArea textArea;</code> One text and one file for all windows together.</p></li>
+      <li><h3>newFile()</h3><p><code>textArea.setText("");</code> That’s its first line. The question only comes when you close.</p></li>
+      <li><h3>seed 1</h3><p><code>c × 1 − (c + 1) = −1</code> For every c there is.</p></li>
+      <li><h3>char</h3><p>It ends at 65,535. A large letter times a large seed goes past that, and the front falls off.</p></li></ul></div>
+  </section>
+
+  <section class="nt-next" id="next">
+    <div class="day"><h2>The first draft</h2><p>Notes began as my own Notepad. Then came colours, fonts, backups and this cipher. In 2026 I started again from nothing, and it became <a href="../notes-plus/">Notes+</a>.</p><p>You can still have the first one: 3 MB for Windows, with Java 21 or newer. For shopping lists, not for secrets.</p></div>
+    <div class="uv sw-atom" aria-hidden="true"><h2>What it became</h2><p>Six kinds of note instead of one. Windows, Android and the web. AES-256-GCM where this cipher was. And vaults that don’t show, unless you know where to look.</p></div>
+    <p class="nt-row live"><a href="download.html">Download</a><a href="docs.html">Read the docs</a><a href="../notes-plus/">See Notes+</a><a href="https://github.com/Shashwat-Gupta57/Notes" target="_blank" rel="noopener">Source code</a></p>
+  </section>
+  <i class="nt-lamp" aria-hidden="true"></i><button type="button" class="nt-switch" aria-pressed="false">Lights off</button>
+</div>
