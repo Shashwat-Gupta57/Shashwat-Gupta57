@@ -309,27 +309,27 @@ window.PROJECTS = [
   {
     id: 'nglobe',
     title: 'NGlobe',
-    tagline: 'Your machine’s network traffic, live, on a 3D globe.',
+    tagline: 'Your machine’s network traffic, live, on a map of the world.',
     category: 'tools',
     year: '2026',
     tags: ['Python', 'FastAPI', 'mitmproxy', 'React', 'Deck.gl'],
     poster: { from: '#020617', to: '#0891b2', ink: '#fff', icon: 'assets/img/icons/nglobe.svg', bare: true },
-    stats: [['14,000+', 'lines of code'], ['60fps', '3D rendering'], ['1', 'command to start']],
-    links: [{ label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/NGlobe' }],
+    stats: [['5,551', 'lines of code'], ['1', 'click to install'], ['0', 'bytes of your traffic sent anywhere']],
+    links: [{ label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/NGlobe' }, { label: 'Download', href: 'https://github.com/Shashwat-Gupta57/NGlobe/releases/latest' }],
     story: [
       'Wireshark and Fiddler are incredibly powerful, but they show your traffic as endless rows of text. They have no sense of place. When your laptop quietly talks to a server on another continent, you never feel it.',
-      'NGlobe makes it visible. It intercepts your machine’s traffic, looks up where every request is going, and flies it across an interactive 3D globe in real time — so tracking requests routed to faraway data centres stop being invisible.'
+      'NGlobe makes it visible. It intercepts your machine’s traffic, looks up where every request is going, and flies it across a map of the world in real time — so tracking requests routed to faraway data centres stop being invisible.'
     ],
     highlights: [
-      { t: 'Interactive 3D globe', d: 'Built on Deck.gl and MapLibre for smooth 60 fps rendering.' },
+      { t: 'The whole world, live', d: 'A map you can turn, tilt and zoom, drawn with Deck.gl and MapLibre.' },
       { t: 'Packets as particles', d: 'Every request becomes a particle flying to its destination server.' },
-      { t: 'HTTPS too', d: 'mitmproxy captures both HTTP and decrypted HTTPS traffic.' },
-      { t: 'Rich analytics', d: 'Exact IPs, autonomous systems, hostnames and transfer volumes in a live sidebar.' },
-      { t: 'Zero configuration', d: 'nglobe start — a wizard handles certificates, proxy settings and GeoIP databases.' },
+      { t: 'Browsers, or every app', d: 'After one admin prompt it sees all apps. Their traffic is never decrypted; for browsers you can switch the details on.' },
+      { t: 'Rich analytics', d: 'Hosts, IPs, cities, network owners and bytes in a live list, with the top countries and networks.' },
+      { t: 'Leaves no trace', d: 'It puts your proxy settings back when it closes, and the uninstaller removes everything.' },
       { t: 'History', d: 'Every event is written asynchronously to SQLite, so you can look back.' }
     ],
-    install: [{ label: 'From source', code: 'git clone https://github.com/Shashwat-Gupta57/NGlobe\ncd NGlobe && pip install .\nnglobe start' }],
-    build: [['Capture', 'mitmproxy as a local proxy'], ['Pipeline', 'Python 3.11 · FastAPI event pipeline'], ['Geo', 'MaxMind GeoLite2 lookups'], ['Transport', 'WebSocket batches to the browser'], ['Frontend', 'React · TypeScript · Tailwind · Zustand'], ['Visuals', 'Deck.gl · MapLibre GL · Framer Motion'], ['Storage', 'SQLite via SQLModel']]
+    install: [{ label: 'Windows', code: '1. Download NGlobe-Setup.exe from the latest release\n2. Run it and click Install (no admin rights)' }, { label: 'From source', code: 'git clone https://github.com/Shashwat-Gupta57/NGlobe\ncd NGlobe/frontend && npm ci && npm run build && cd ..\npip install -e .\npython -m nglobe' }],
+    build: [['Capture', 'mitmproxy as a local proxy'], ['Pipeline', 'Python · FastAPI event pipeline'], ['Geo', 'MaxMind GeoLite2 lookups'], ['Transport', 'WebSocket batches to the browser'], ['Frontend', 'React · TypeScript · Tailwind · Zustand'], ['Visuals', 'Deck.gl · MapLibre GL · Framer Motion'], ['Storage', 'SQLite']]
   },
   {
     id: 'workdesk',

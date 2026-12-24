@@ -251,8 +251,8 @@ window.DOCS = {
     usecases: [{ t: 'Your year in code', d: 'codemeter wrapped at the end of the year.' }, { t: 'CI dashboards', d: 'codemeter stats emits script-friendly numbers.' }]
   },
   'nglobe': {
-    guide: [{ t: 'Install', d: 'Clone the repo and pip install .' }, { t: 'Start', d: 'nglobe start — the wizard sets up the certificate, proxy and GeoIP database.' }, { t: 'Watch', d: 'Open the globe in your browser and use your machine as normal.' }],
-    faq: [{ q: 'Why does it need a certificate?', a: 'To show HTTPS requests, mitmproxy must decrypt them locally — only on your own machine.' }]
+    guide: [{ t: 'Install', d: 'Run NGlobe-Setup.exe and click Install.' }, { t: 'Start', d: 'Say yes to the admin prompt to see all apps, or no to see only browsers.' }, { t: 'Watch', d: 'The map opens in your browser. Use your PC as normal.' }],
+    faq: [{ q: 'Why does it need a certificate?', a: 'Only for HTTPS details, which are off to begin with. It’s made on your own PC and never leaves it.' }]
   },
   'backbench': {},
   'drive-handler': {
