@@ -254,7 +254,7 @@ window.DOCS = {
     guide: [{ t: 'Install', d: 'Run NGlobe-Setup.exe and click Install.' }, { t: 'Start', d: 'Say yes to the admin prompt to see all apps, or no to see only browsers.' }, { t: 'Watch', d: 'The map opens in your browser. Use your PC as normal.' }],
     faq: [{ q: 'Why does it need a certificate?', a: 'Only for HTTPS details, which are off to begin with. It’s made on your own PC and never leaves it.' }]
   },
-  'backbench': { site: { terms: 'the app shows a website that isn’t online at the moment' } },
+  'backbench': { terms: 'the app shows a website that isn’t online at the moment' },
   'drive-handler': {
     notes: ['Tokens are plain strings the app stores itself, so the library never decides where secrets live. Every call that can fail throws a DriveException with a reason — wrap calls in DriveRetry.run to retry only what waiting can fix.']
   }

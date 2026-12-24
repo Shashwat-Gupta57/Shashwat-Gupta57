@@ -141,14 +141,14 @@ window.PROJECTS = [
     status: 'private · going public soon',
     tags: ['Kotlin', 'Compose', 'Node.js', 'Express', 'WebSocket', 'SQLite'],
     poster: { from: '#3b0a1e', to: '#be185d', ink: '#fff', icon: 'assets/img/icons/life.png' },
-    stats: [['35,000+', 'lines of Kotlin'], ['182', 'Kotlin files'], ['10+', 'connected spaces'], ['1', 'server of my own']],
+    stats: [['29,800+', 'lines of Kotlin'], ['167', 'Kotlin files'], ['10+', 'connected spaces'], ['1', 'server of my own']],
     story: [
       'Most social apps are built for everyone you have ever met. Life is built for the few people who actually matter — a single, warm, private place to share a day, plan the future and remember the past.',
-      'It started as a private app made for two people: not a generic app, but a monument. It is now growing up — account-based, public and commercial — without losing that intimacy.',
+      'It started as a private app made for two people: not a generic app, but a monument. Next it’s meant to grow up — with accounts, and open to everyone — without losing that intimacy.',
       'Every space is a screen you swipe between, and everything syncs live. Behind it is my own Node.js and Express server with a SQLite database and a WebSocket protocol for real-time sync, deployed to my own VPS with a one-command deploy script.'
     ],
     highlights: [
-      { t: 'The vault', d: 'A real-time chat with read receipts, super-reactions, unread dividers and full-screen photo and video viewing.' },
+      { t: 'The vault', d: 'A real-time chat with photos, videos and voice notes, read receipts and reactions that fill the whole screen.' },
       { t: 'Snaps', d: 'A 24-hour story strip shot straight from the built-in camera.' },
       { t: 'Journal & nostalgia', d: 'Write the day down together, and get yesterday handed back to you in a nostalgia feed.' },
       { t: 'Bucket list', d: 'Every plan you’ve ever made together, in one place, ready to be ticked off.' },

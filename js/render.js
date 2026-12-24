@@ -439,7 +439,7 @@
         body = '<div class="ms-release" data-reveal><p class="eyebrow mono">' + esc(p.status || 'not released yet') + '</p><h2>No public download yet</h2><p>' +
           (gh ? 'The source is public — <a class="ink-link" href="' + esc(gh) + '" target="_blank" rel="noopener">browse it on GitHub</a>.' : esc(p.title) + ' isn’t publicly released. The <a class="ink-link" href="docs.html">docs</a> explain how it works.') + '</p></div>';
       }
-      var html = heroFor(p, 'Get ' + p.title, rel ? 'Version ' + esc(rel.tag.replace(/^v/, '')) + ' · released ' + esc(rel.date) + ' · ' + esc((d.site || {}).terms || 'free and open source') + '.' : esc(p.tagline),
+      var html = heroFor(p, 'Get ' + p.title, rel ? 'Version ' + esc(rel.tag.replace(/^v/, '')) + ' · released ' + esc(rel.date) + ' · ' + esc(d.terms || (d.site || {}).terms || 'free and open source') + '.' : esc(p.tagline),
         d.site && d.site.get ? '<div class="pv-links"><a class="btn btn-solid" href="' + esc(d.site.get) + '">' + esc(d.site.getLabel || 'Download the newest version') + '</a><a class="btn btn-ghost" href="' + esc(d.site.href) + '" target="_blank" rel="noopener">Visit ' + esc(d.site.label) + ' ↗</a></div>' : '', '') +
         '<section class="section pv-sec"><div class="wrap">' + body + '</div></section>';
       return siteNav(p, 'download') + '<main id="main"><div id="pview" data-project="' + esc(p.id) + '">' + html + pager(p) + '</div></main>';
