@@ -1,0 +1,12 @@
+<!-- The Talken REST API's own site: a small post office with brass boxes. Limits and behaviour from the source, checked on a local copy of the server. No addresses and no request formats on purpose -->
+<div class="po">
+  <section class="po-top" id="counter"><div class="say"><h1>The post office behind Talken</h1><p>Talken sends messages straight from one device to the other. This little server only helps out when that doesn’t work: it’s the phone book, and it keeps your letters while you’re away.</p>
+      <div class="desk"><label class="sw"><input type="checkbox" data-on> <span>Mira is online</span></label><button type="button" data-send>Write to Mira</button></div><p class="told" data-told aria-live="polite">Mira is away. Write to her, then let her come online.</p></div>
+    <div class="wall sw-atom"><div class="boxes"></div><div class="air" aria-hidden="true"></div></div></section>
+
+  <section class="po-book" id="book"><h2>What’s in the phone book</h2><div class="pages"><div><h3>It knows</h3><ul><li>Your name and email address</li><li>Your picture and your “about”</li><li>Your current address in the network</li><li>Your public key, so that others can seal letters for you</li><li>Who’s in which group</li></ul></div><div class="no"><h3>It doesn’t know</h3><ul><li>What’s in your private messages</li><li>Your password</li><li>When you talk, once you’re connected directly</li></ul><p>While a letter is waiting here, it does know who it’s from and who it’s for. Like on any envelope.</p></div></div></section>
+
+  <section class="po-rules" id="rules"><h2>House rules</h2><dl><div><dt>1,000</dt><dd>letters fit into one box</dd></div><div><dt>3 years</dt><dd>is how long they wait</dd></div><div><dt>100</dt><dd>people can be in a group</dd></div><div><dt>10</dt><dd>channels per person, with 20 writers each</dd></div><div><dt>10 minutes</dt><dd>is how long a recovery code works</dd></div><div><dt>1 second</dt><dd>later at most, a new channel post is out</dd></div></dl></section>
+
+  <section class="po-end" id="more"><h2>Behind the counter</h2><p>11,600 lines of Java with Spring Boot, and one database file. It isn’t a public service: only the Talken apps talk to it, and the code is private.</p><p class="links"><a href="docs.html">How it works</a><a href="../talken/">Get to know Talken</a></p></section>
+</div>

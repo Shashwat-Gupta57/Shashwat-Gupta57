@@ -490,15 +490,15 @@ window.PROJECTS = [
     stats: [['11,600+', 'lines of Java'], ['90', 'source files'], ['1,000', 'offline messages held per user'], ['3 yrs', 'offline retention']],
     story: [
       'A peer-to-peer messenger still needs a way for two strangers to find each other. Talken’s REST API is the smallest possible answer: a phone book, a key-recovery desk and a post-office box — and nothing else. It never routes a live conversation and never holds a readable message.',
-      'Written from scratch in Spring Boot, it ships its own client library that both the desktop and Android apps use, and every request that changes anything is authenticated by a proof derived from the user’s own key.'
+      'Written from scratch in Spring Boot, it ships its own client library that both the desktop and Android apps use.'
     ],
     highlights: [
       { t: 'Discovery', d: 'Find a person and their current mesh address — the public user directory.' },
-      { t: 'Key recovery', d: 'Your private key, sealed on your own device before it ever arrives, recoverable with your password.' },
+      { t: 'Key recovery', d: 'Forgot your password? If you’ve switched on email recovery, a six-digit code gets your key back.' },
       { t: 'Offline mailbox', d: 'Holds up to 1,000 sealed messages per person for three years and hands them over on sign-in.' },
       { t: 'Groups & channels', d: 'Membership, roles and channel metadata, enforced on every change.' },
       { t: 'Own client library', d: 'A typed Java client shipped into both apps.' },
-      { t: 'Proof, not passwords', d: 'Mutations carry an Argon2-derived identity proof, never the key itself.' }
+      { t: 'Channels without the server', d: 'Readers get a public channel straight from fast storage. The server is only asked when someone posts.' }
     ],
     build: [['Framework', 'Spring Boot 3 · Java 21'], ['Storage', 'MapDB'], ['Client', 'talken-rest-client, used by desktop and Android'], ['Deploy', 'Push to main → api.talken.in']]
   },
