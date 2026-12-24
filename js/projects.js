@@ -524,7 +524,7 @@ window.PROJECTS = [
     tags: ['Java', 'Swing'],
     links: [{ label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/SG-Paint' }, { label: 'Download', href: 'https://github.com/Shashwat-Gupta57/SG-Paint/releases/latest' }],
     poster: { from: '#1f2937', to: '#ef4444', ink: '#fff', icon: 'assets/img/icons/sgpaint.png', bare: true },
-    stats: [['3,500+', 'lines of Java'], ['84', 'compiled classes'], ['20+', 'tools & swatches']],
+    stats: [['3,435', 'lines of Java'], ['84', 'compiled classes'], ['20+', 'tools & swatches']],
     shots: [
       { src: S + 'sgpaint-2.webp', caption: 'Ellipses, rectangles and freehand strokes on the canvas' },
       { src: S + 'sgpaint-1.webp', caption: 'The full tool bar: swatches, stroke widths, shapes, pencil, fill, eraser, resize' },
@@ -532,14 +532,14 @@ window.PROJECTS = [
     ],
     story: [
       'Every Windows kid has drawn in MS Paint. SG Paint is what happened when I decided to build my own — from an empty JFrame to a full painting program, with its own canvas, its own tools and its own file handling.',
-      'Everything you see is hand-drawn in Swing: the swatch grid, the custom colour picker, the shape tools, the resize panel with its arrow nudges, and native open/save dialogs.'
+      'Everything you see is laid out by hand in Swing: the swatch grid, the shape tools, the resize panel, the arrows that move the picture, and native open/save dialogs.'
     ],
     highlights: [
-      { t: 'Shapes', d: 'Rectangles, rounded rectangles, ellipses, triangles and lines — outlined or filled.' },
+      { t: 'Shapes', d: 'Squares, rectangles, circles, ellipses and triangles, outlined or filled, and lines.' },
       { t: 'Pencil, fill & eraser', d: 'Freehand drawing, flood fill and an eraser.' },
-      { t: 'Colour', d: 'A swatch grid plus a full built-in colour picker for any custom colour.' },
+      { t: 'Colour', d: 'Twenty swatches, and a colour picker to change any of them.' },
       { t: 'Stroke widths', d: 'Pick how thick every line and outline is.' },
-      { t: 'Resize', d: 'Set the canvas width and height precisely, or nudge it with arrows.' },
+      { t: 'Resize', d: 'Set the width and height of the picture, and move it around with the arrows.' },
       { t: 'Files', d: 'New, open and save-as images through native file dialogs.' }
     ],
     build: [['UI', 'Java Swing, custom-painted canvas'], ['Dialogs', 'Native file chooser via JNA'], ['Classes', '84 compiled classes']]

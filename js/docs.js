@@ -175,17 +175,17 @@ window.DOCS = {
     controlsTitle: 'Tools',
     controls: [
       { keys: 'Pencil', action: 'Freehand drawing' }, { keys: 'Fill', action: 'Flood-fill an area' }, { keys: 'Eraser', action: 'Erase' },
-      { keys: 'Shapes', action: 'Rectangles, rounded rectangles, ellipses, triangles, lines — outlined or filled' },
+      { keys: 'Shapes', action: 'Squares, rectangles, circles, ellipses and triangles, outlined or filled, and lines' },
       { keys: 'Stroke', action: 'Line thickness' }, { keys: 'Swatches + ✚', action: 'Pick a colour or open the custom colour picker' },
-      { keys: 'Resize', action: 'Width/height fields plus arrow nudges; Enter applies' },
+      { keys: 'Resize', action: 'A new width and height; Confirm applies them' }, { keys: 'Arrows', action: 'Move the picture by 50 pixels' },
       { keys: 'New / Open / Save As', action: 'Native file dialogs' }
     ],
     guide: [
       { t: 'Pick a colour', d: 'Click a swatch, or ✚ for any custom colour.' },
       { t: 'Pick a tool', d: 'Pencil, fill, eraser or one of the shapes. Choose outlined or filled shapes.' },
       { t: 'Draw', d: 'Click and drag on the canvas.' },
-      { t: 'Resize', d: 'Type a width and height, or use the arrows, and press Enter.' },
-      { t: 'Save', d: 'Save As writes your picture as an image file.' }
+      { t: 'Resize', d: 'Type a width and height and press Confirm. The picture is cut or extended, not scaled.' },
+      { t: 'Save', d: 'Save As writes your picture as a PNG. Give the name the ending .png: with .jpg nothing is saved.' }
     ],
     files: [{ name: 'res/', d: 'Tool icons' }]
   },

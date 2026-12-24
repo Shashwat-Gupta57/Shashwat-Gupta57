@@ -18,7 +18,7 @@
   var BASE = root.getAttribute('data-base') || '';
   var SKIP = 'script, style, noscript, template, link, meta, br, wbr, .gate, .sw-ui';
   // pieces built as one unit: wiped in, never taken apart or typed into
-  var ATOMS = '.term, .hz-end, img, svg, canvas, video, pre';
+  var ATOMS = '.sw-atom, .term, .hz-end, img, svg, canvas, video, pre';
   // classes that only mark state, so they don't make two otherwise identical siblings different
   var STATE = { active: 1, in: 1, on: 1, lit: 1, match: 1, launch: 1, future: 1 };
   var COLORS = ['#9b8cff', '#5b9bff', '#ff6a3d', '#3ddc84', '#ffc247', '#f472b6', '#22d3ee', '#ef4444'];
