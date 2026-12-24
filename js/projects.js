@@ -32,7 +32,6 @@ window.PROJECTS = [
     status: 'beta',
     tags: ['Java 21', 'JavaFX', 'Kotlin', 'Compose', 'Netty', 'Yggdrasil'],
     poster: { from: '#5450AA', to: '#FF7A5C', ink: '#fff', icon: 'assets/img/icons/talken.png' },
-    page: 'projects/talken.html',
     cover: 'assets/img/talken-main-interface.png',
     stats: [['140,000+', 'lines of code'], ['705', 'source files'], ['0', 'servers that see a live message']],
     blurb: 'No message server, no phone number, no middleman. Messages travel device to device over an encrypted mesh, files stay in your own Drive, and your account is a key only you hold. I built every layer of it myself — the wire protocol, the calling stack, the offline mailbox and the backend.',
@@ -49,8 +48,7 @@ window.PROJECTS = [
     year: '2026',
     tags: ['Java', 'Android', 'JavaFX', 'PWA', 'Firebase'],
     poster: { from: '#1e1b4b', to: '#6366f1', ink: '#fff', icon: 'assets/img/icons/notesplus.png' },
-    page: 'projects/notes-plus.html',
-    cover: 'assets/img/notes-plus/windows-notes.webp',
+    cover: 'assets/img/notes-plus/desk-home-dark.webp',
     stats: [['0', 'servers of its own'], ['3', 'apps, one account'], ['65,000+', 'lines']],
     blurb: 'What my old Notes app grew into. Android, Windows and the web on one account, with Backend Zero — no servers of its own — and two hidden, encrypted vaults beneath a perfectly ordinary notes app.',
     links: [
@@ -194,6 +192,8 @@ window.PROJECTS = [
     category: 'android',
     year: '2026',
     tags: ['Java', 'Android', 'Google Sign-In'],
+    cover: 'assets/img/shots/expenses-site.webp',
+    links: [{ label: 'Website', href: 'https://expenses.talken.in' }, { label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/Expense' }],
     poster: { from: '#052e16', to: '#16a34a', ink: '#fff', icon: 'assets/img/icons/expenses.png' },
     stats: [['3,800+', 'lines of Java'], ['33', 'source files'], ['19', 'screens']],
     story: [
@@ -569,7 +569,7 @@ window.PROJECTS = [
     category: 'desktop',
     year: '2024',
     tags: ['Java', 'Swing', 'Encryption'],
-    links: [{ label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/Notes' }, { label: 'Download', href: 'https://github.com/Shashwat-Gupta57/Notes/releases/latest' }, { label: 'Its successor: Notes+', href: 'projects/notes-plus.html', internal: true }],
+    links: [{ label: 'GitHub', href: 'https://github.com/Shashwat-Gupta57/Notes' }, { label: 'Download', href: 'https://github.com/Shashwat-Gupta57/Notes/releases/latest' }, { label: 'Its successor: Notes+', href: 'projects/notes-plus/', internal: true }],
     poster: { from: '#292524', to: '#eab308', ink: '#fff', icon: 'assets/img/icons/notes.png', bare: true },
     stats: [['2,500+', 'lines of Java'], ['8', 'source files']],
     shots: [

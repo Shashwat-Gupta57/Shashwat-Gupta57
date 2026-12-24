@@ -312,6 +312,73 @@ window.RELEASES = {
    }
   ]
  },
+ "notes-plus": {
+  "repo": "Notes-Plus",
+  "tag": "v22.3.0",
+  "name": "Notes+ 22.3",
+  "date": "2026-11-30",
+  "url": "https://github.com/Shashwat-Gupta57/Notes-Plus/releases/tag/v22.3.0",
+  "assets": [
+   {
+    "name": "Notes-Plus-22.3-x86_64.AppImage",
+    "size": 81668600,
+    "url": "https://github.com/Shashwat-Gupta57/Notes-Plus/releases/download/v22.3.0/Notes-Plus-22.3-x86_64.AppImage",
+    "sha256": "023efeb2cca67fd9be3bb3680f51965ce2d46f50310a71b3e746f87eb21f0110",
+    "downloads": 3
+   },
+   {
+    "name": "Notes-Plus-22.3.apk",
+    "size": 13815420,
+    "url": "https://github.com/Shashwat-Gupta57/Notes-Plus/releases/download/v22.3.0/Notes-Plus-22.3.apk",
+    "sha256": "c69caf7a02a3954d79ce5b52dd1950c75165e1fcd5e8e6c443ceebb9ec702459",
+    "downloads": 6
+   },
+   {
+    "name": "Notes-Plus-Linux-22.3.tar.gz",
+    "size": 82037491,
+    "url": "https://github.com/Shashwat-Gupta57/Notes-Plus/releases/download/v22.3.0/Notes-Plus-Linux-22.3.tar.gz",
+    "sha256": "cbb075e59622a240f5d0372e0d3792e9d87ead80dbc34c2d2bbe0ffc03ec8caf",
+    "downloads": 3
+   },
+   {
+    "name": "Notes-Plus-Setup-22.3.exe",
+    "size": 81285120,
+    "url": "https://github.com/Shashwat-Gupta57/Notes-Plus/releases/download/v22.3.0/Notes-Plus-Setup-22.3.exe",
+    "sha256": "d81f2b213f1946fb311f3805951377fc49c4479f8653cef82a3c0d9c3bac0810",
+    "downloads": 3
+   },
+   {
+    "name": "Notes-Plus-Windows-22.3.zip",
+    "size": 81201850,
+    "url": "https://github.com/Shashwat-Gupta57/Notes-Plus/releases/download/v22.3.0/Notes-Plus-Windows-22.3.zip",
+    "sha256": "6bbfe2f7c6cbce65bca575d0c0d63d7db138da12b18e0b255a7cbaf5cd18b7ec",
+    "downloads": 3
+   },
+   {
+    "name": "notes-plus_22.3_amd64.deb",
+    "size": 78513346,
+    "url": "https://github.com/Shashwat-Gupta57/Notes-Plus/releases/download/v22.3.0/notes-plus_22.3_amd64.deb",
+    "sha256": "feb2cc5c8b8d4e4ee90520ccf6c125ea7fdbc4b1c10d7ce61ed0b37ff8b9f54c",
+    "downloads": 3
+   }
+  ]
+ },
+ "expenses": {
+  "repo": "Expenses",
+  "tag": "v1.6.2",
+  "name": "Expenses 1.6.2",
+  "date": "2026-12-24",
+  "url": "https://github.com/Shashwat-Gupta57/Expenses/releases/tag/v1.6.2",
+  "assets": [
+   {
+    "name": "Expenses.apk",
+    "size": 7510258,
+    "url": "https://github.com/Shashwat-Gupta57/Expenses/releases/download/v1.6.2/Expenses.apk",
+    "sha256": "41484b357e889a44d5368e22340d6c8c83e2da67452eaf0f46ce1f2352afa9d0",
+    "downloads": 3
+   }
+  ]
+ },
  "dyna": {
   "repo": "Dyna",
   "tag": "v5.4.0",
@@ -324,7 +391,7 @@ window.RELEASES = {
     "size": 190740021,
     "url": "https://github.com/Shashwat-Gupta57/Dyna/releases/download/v5.4.0/Dyna.exe",
     "sha256": "ec8f59ce28fb37ad6ea449ead8ae4baacb56dbac6ce158743444ac523c8df571",
-    "downloads": 2
+    "downloads": 4
    }
   ]
  },
@@ -356,7 +423,7 @@ window.RELEASES = {
     "size": 188955700,
     "url": "https://github.com/Shashwat-Gupta57/Snipper/releases/download/v2.5.0/Snipper.exe",
     "sha256": "84819ab9ea1e30f3d233138d7f74bb3b322477ea8e03ede6476642336ab3fe50",
-    "downloads": 8
+    "downloads": 9
    }
   ]
  },
@@ -372,7 +439,7 @@ window.RELEASES = {
     "size": 64422,
     "url": "https://github.com/Shashwat-Gupta57/Vision/releases/download/v5.0.0/vision.zip",
     "sha256": "45dfdb093288c022dd3422c7f86da5604156a96606876b880193764f00f7d846",
-    "downloads": 2
+    "downloads": 3
    }
   ]
  },
@@ -388,7 +455,7 @@ window.RELEASES = {
     "size": 201905,
     "url": "https://github.com/Shashwat-Gupta57/Kemper/releases/download/v3.2.0/kemper.pyw",
     "sha256": "907bb117147e17c92d2a444dadaa6d5f8a0fc6ae6c31445b7b6a5c78dc0d33b2",
-    "downloads": 2
+    "downloads": 3
    }
   ]
  },

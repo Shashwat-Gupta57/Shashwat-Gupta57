@@ -10,8 +10,35 @@
      usecases  [{ t, d }]                   — "perfect for"
      faq       [{ q, a }]
      notes     [paragraphs]                 — extra docs text
-     site      { label, href, docs?, get? } — the project's own website, its docs, its newest download */
+     site      { label, href, docs?, get? } — the project's own website, its docs (docsLabel), its newest download */
 window.DOCS = {
+  // talken.in has no docs: the inside story of how it's built stands in for them
+  'talken': {
+    site: { label: 'talken.in', href: 'https://talken.in', docs: '../talken-inside.html', docsLabel: 'Inside', get: 'https://talken.in/downloads.html', getLabel: 'Download for Windows or Android' },
+    guide: [
+      { t: 'Pick your device', d: 'Windows 10 or 11, 64-bit, or Android 8.0 and newer. Only ever download Talken from talken.in.' },
+      { t: 'Run it', d: 'Everything Talken needs is inside. Windows and Android each ask one extra question the first time, because the app isn’t from a store.' },
+      { t: 'Set up', d: 'Create your account and connect your own Google Drive for photos and files.' },
+      { t: 'Say hello', d: 'Add a friend and say hi. Talken stays reachable in the background.' }
+    ]
+  },
+  'notes-plus': {
+    site: { label: 'notes.talken.in', href: 'https://notes.talken.in', docs: 'https://notes.talken.in/docs.html', get: 'https://notes.talken.in/app/', getLabel: 'Open it in your browser' },
+    guide: [
+      { t: 'Windows', d: 'Run the Setup .exe on Windows 10 or 11, 64-bit. The .zip is the portable version.' },
+      { t: 'Android', d: 'Open the .apk on Android 7 or later. After that, Notes+ updates itself.' },
+      { t: 'Linux', d: 'Install the .deb, run the .AppImage, or unpack the .tar.gz.' },
+      { t: 'Everything else', d: 'On a Mac, iPhone or iPad, Notes+ runs in the browser and can be installed from it.' }
+    ]
+  },
+  'expenses': {
+    site: { label: 'expenses.talken.in', href: 'https://expenses.talken.in', docs: 'https://expenses.talken.in/docs.html', get: 'https://github.com/Shashwat-Gupta57/Expenses/releases/latest/download/Expenses.apk', terms: 'free, no ads' },
+    guide: [
+      { t: 'Open Expenses.apk', d: 'You need Android 7.0 or newer.' },
+      { t: 'Allow it once', d: 'It doesn’t come from a store, so Android asks whether this source may install apps.' },
+      { t: 'Start a trip', d: 'Sign in with Google, add your friends, and add the first expense.' }
+    ]
+  },
   // these have their own sites: docs.html forwards to site.docs, and `get` is always the newest build
   'dyna': {
     site: { label: 'dyna.talken.in', href: 'https://dyna.talken.in', docs: 'https://dyna.talken.in/docs.html', get: 'https://github.com/Shashwat-Gupta57/Dyna/releases/latest/download/Dyna.exe' },
@@ -230,7 +257,6 @@ window.DOCS = {
     guide: [{ t: 'Install', d: 'Clone the repo and pip install .' }, { t: 'Start', d: 'nglobe start — the wizard sets up the certificate, proxy and GeoIP database.' }, { t: 'Watch', d: 'Open the globe in your browser and use your machine as normal.' }],
     faq: [{ q: 'Why does it need a certificate?', a: 'To show HTTPS requests, mitmproxy must decrypt them locally — only on your own machine.' }]
   },
-  'expenses': { site: { label: 'expenses.talken.in', href: 'https://expenses.talken.in' } },
   'backbench': {},
   'drive-handler': {
     notes: ['Tokens are plain strings the app stores itself, so the library never decides where secrets live. Every call that can fail throws a DriveException with a reason — wrap calls in DriveRetry.run to retry only what waiting can fix.']

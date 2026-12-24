@@ -12,7 +12,7 @@ REPOS = {
     'widgets': 'Widgets', 'sg-paint': 'SG-Paint', 'jre-installer': 'JRE-Installer', 'flappy-bird': 'Flappy-Bird',
     'memo': 'Memo', 'color-picker': 'Color-Picker', 'tic-tac-toe': 'Tic-Tac-Toe', 'terminal-game': 'Terminal-Game',
     'codemeter': 'CodeMeter', 'jctx': 'Jctx', 'nglobe': 'NGlobe', 'backbench': 'Backbench', 'workdesk': 'WorkDesk',
-    'dyna': 'Dyna', 'stanex': 'Stanex', 'snipper': 'Snipper', 'vision': 'Vision', 'kemper': 'Kemper', 'immerse': 'Immerse',
+    'notes-plus': 'Notes-Plus', 'expenses': 'Expenses', 'dyna': 'Dyna', 'stanex': 'Stanex', 'snipper': 'Snipper', 'vision': 'Vision', 'kemper': 'Kemper', 'immerse': 'Immerse',
 }
 
 

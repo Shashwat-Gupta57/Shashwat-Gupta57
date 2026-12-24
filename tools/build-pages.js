@@ -69,7 +69,7 @@ const shell = (p, page, body) => {
   <footer class="foot">
     <div class="wrap foot-inner mono">
       <span>${esc(p.title)} · © <span id="year">2026</span> Shashwat Gupta · Flex Studios</span>
-      <span class="ms-foot-links"><a href="index.html">Overview</a> · <a href="${docs ? esc(docs) : 'docs.html'}">Docs</a> · <a href="download.html">Download</a></span>
+      <span class="ms-foot-links"><a href="index.html">Overview</a> · <a href="${docs ? esc(docs) : 'docs.html'}">${docs ? esc(DOCS[p.id].site.docsLabel || 'Docs') : 'Docs'}</a> · <a href="download.html">Download</a></span>
       <a href="../../work.html">← all projects</a>
     </div>
   </footer>
@@ -94,7 +94,7 @@ const redirect = (to) => `<!DOCTYPE html>
 
 let n = 0;
 for (const p of PROJECTS) {
-  if (p.page) continue; // Talken and Notes+ have hand-built pages, Stanex is part of Dyna's
+  if (p.page) continue; // Stanex is part of Dyna's page
   const dir = path.join(ROOT, 'projects', p.id);
   fs.mkdirSync(dir, { recursive: true });
   for (const page of PAGES) {

@@ -874,6 +874,7 @@ kbd {
 .ms-dl-cols { margin-top: 12px; }
 .ms-dl-cols .pv-code { border: 1px solid var(--line); border-radius: 10px; background: #0a0a0b; margin: 8px 0; }
 .ms-foot-links a { text-decoration: none; }
+@media (max-width: 480px) { .ms-nav-inner { gap: 8px; } .ms-tabs a { padding-inline: 8px; } .ms-tabs a:last-child[href*="github.com"] { display: none; } }   /* three tabs fit beside the buttons */
 .es .eyebrow { color: var(--accent); }   /* pages in the look of a project's own site (css/essence) */
 .ms-guide { margin: 44px 0; }
 

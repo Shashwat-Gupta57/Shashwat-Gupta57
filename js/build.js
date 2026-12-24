@@ -660,7 +660,8 @@
         backlog = backlog.filter(function (J) { return !state.tour || atEnd() || where(jobEl(J)) === 'above'; })
           .sort(function (a, b) { return distance(jobEl(a)) - distance(jobEl(b)); });
         while (free.length && backlog.length) take(backlog.shift(), free);
-        state.sets.slice().sort(function (a, b) { return distance(a.queue[0].el) - distance(b.queue[0].el); }).forEach(function (g) {
+        // a set joined above may just have given out its last piece
+        state.sets.filter(function (g) { return g.queue.length; }).sort(function (a, b) { return distance(a.queue[0].el) - distance(b.queue[0].el); }).forEach(function (g) {
           while (free.length && g.queue.length && g.helpers < HELPERS) join(g, free);
         });
       }

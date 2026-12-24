@@ -24,7 +24,7 @@
         '<li><b>Nothing to raid.</b> No message server, no phone number, your key is your account. Dear governments, you can knock, but there’s no door.</li>' +
         '<li><b>Same rules here.</b> No cookies, no trackers, not even Google Fonts. I genuinely don’t know you’re reading this.</li>' +
       '</ul>' +
-      '<a class="gate-talken" href="' + base + 'projects/talken.html">' +
+      '<a class="gate-talken" href="' + base + 'projects/talken/">' +
         '<img src="' + base + 'assets/img/icons/talken.png" alt="" />' +
         '<span><b>Talken</b>: the most private messenger on the planet. Yeah, I said it. A league of its own.</span>' +
         '<i aria-hidden="true">→</i>' +

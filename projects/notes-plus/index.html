@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-base="../../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes+ — Backend Zero: a notes ecosystem with no servers — and hidden encrypted vaults underneath.</title>
+  <meta name="description" content="Notes+: Backend Zero: a notes ecosystem with no servers — and hidden encrypted vaults underneath. A project by Shashwat Gupta." />
+  <link rel="canonical" href="https://dev.talken.in/projects/notes-plus/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Notes+ — Backend Zero: a notes ecosystem with no servers — and hidden encrypted vaults underneath." />
+  <meta property="og:description" content="Backend Zero: a notes ecosystem with no servers — and hidden encrypted vaults underneath." />
+  <meta property="og:url" content="https://dev.talken.in/projects/notes-plus/" />
+  <meta property="og:image" content="https://dev.talken.in/assets/img/notes-plus/desk-home-dark.webp" />
+  <meta name="theme-color" content="#0c0c0e" />
+  <link rel="icon" href="../../assets/img/icons/notesplus.png" />
+  <script>document.documentElement.classList.remove("no-js");(function(){try{var t=localStorage.getItem('sg-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script src="../../js/prebuild.js?v=dev"></script>
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="../../css/style.css?v=dev" />
+  <link rel="stylesheet" href="../../css/essence/notes-plus.css?v=dev" />
+</head>
+<body class="pv-site ms-site es es-notes-plus">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="ms-nav" id="nav"><div class="wrap ms-nav-inner"><a class="ms-brand" href="index.html"><img class="ms-logo" src="../../assets/img/icons/notesplus.png" alt="" /><span>Notes+</span></a><nav class="ms-tabs mono" aria-label="Notes+"><a href="index.html" aria-current="page">Overview</a><a class="" href="https://notes.talken.in/docs.html" target="_blank" rel="noopener">Docs <span aria-hidden="true">↗</span></a><a href="download.html">Download</a><a href="https://github.com/Shashwat-Gupta57/Notes-Plus" target="_blank" rel="noopener">GitHub ↗</a></nav><a class="ms-home mono" href="../../work.html" title="Shashwat Gupta — all projects"><span class="brand-mark">SG</span><span class="ms-home-label">all projects</span></a><button class="theme-btn" id="themeBtn" aria-label="Toggle colour theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button><a class="tour-btn" href="?tour" data-tour title="Watch this page build itself"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Tour page</span></a></div></header><main id="main"><div id="pview" data-project="notes-plus"><!-- Notes+ in small: the one ink line of notes.talken.in (css/essence/notes-plus.css, js/essence/notes-plus.js) -->
+<div class="np">
+  <section class="hero" id="top">
+    <canvas class="rules" aria-hidden="true"></canvas>
+    <svg class="ink" aria-hidden="true"><path/></svg>
+    <h1><span>Not every thought</span> <span>is a paragraph<i class="end">.</i></span></h1>
+    <p class="say">Some are lists, some are maps, some are a drawing or thirty seconds of talking. Notes+ keeps them all together, on your phone, your computer and the web.</p>
+    <div class="go"><a class="nbtn" href="https://notes.talken.in" target="_blank" rel="noopener">Visit notes.talken.in ↗</a><a class="nbtn plain" href="download.html">Download</a></div>
+    <div class="show">
+        <div class="lift" data-drift="-.03"><span class="shot desk"><img class="l" src="../../assets/img/notes-plus/desk-home-light.webp" alt="Notes+ on a computer: a grid of notes, lists, a journal day, a sketch, a mind map and recordings" width="2000" height="1250" loading="lazy"><img class="d" src="../../assets/img/notes-plus/desk-home-dark.webp" alt="Notes+ on a computer: a grid of notes, lists, a journal day, a sketch, a mind map and recordings" width="2000" height="1250" loading="lazy"></span></div>
+        <div class="lift phone-wrap" data-drift="-.13"><span class="shot phone"><img class="l" src="../../assets/img/notes-plus/phone-home-light.webp" alt="The same notes on a phone" width="640" height="1313" loading="lazy"><img class="d" src="../../assets/img/notes-plus/phone-home-dark.webp" alt="The same notes on a phone" width="640" height="1313" loading="lazy"></span></div>
+      </div>
+    </section>
+
+  <section class="kinds" id="kinds" aria-label="Kinds of note">
+      <div class="stage">
+        <ol>
+          <li class="on">
+            <button type="button">Words</button>
+            <p><span>Headings look like headings and bold looks bold, right as you type. Underneath it’s plain Markdown, so your notes are never stuck here.</span></p>
+          </li>
+          <li>
+            <button type="button">Lists</button>
+            <p><span>Tick things off, give an item a day and a time, and get a reminder. Renew the list and it’s ready for next Saturday.</span></p>
+          </li>
+          <li>
+            <button type="button">Days</button>
+            <p><span>A date, a mood, a few pictures and whatever happened. It doesn’t mind if you skip a week.</span></p>
+          </li>
+          <li>
+            <button type="button">Maps</button>
+            <p><span>Start with one idea and pull the others out of it. Colour the branches, fold them away, link one to another note.</span></p>
+          </li>
+          <li>
+            <button type="button">Sketches</button>
+            <p><span>Pen, marker, eraser, eight inks. For when it’s quicker to draw it than to explain it.</span></p>
+          </li>
+          <li>
+            <button type="button">Voice</button>
+            <p><span>Press record and say it. Recordings sit together under one title, each with a name you’ll recognise later.</span></p>
+          </li>
+        </ol>
+        <canvas id="line" aria-hidden="true"></canvas>
+        <div class="shot phone">
+          <div class="reel">
+            <span class="shot "><img class="l" src="../../assets/img/notes-plus/phone-words-light.webp" alt="A text note called Books for the winter, with headings, a list and a quote" width="640" height="1313" loading="lazy"><img class="d" src="../../assets/img/notes-plus/phone-words-dark.webp" alt="A text note called Books for the winter, with headings, a list and a quote" width="640" height="1313" loading="lazy"></span>
+            <span class="shot "><img class="l" src="../../assets/img/notes-plus/phone-list-light.webp" alt="A checklist called Saturday market with two of seven items ticked" width="640" height="1313" loading="lazy"><img class="d" src="../../assets/img/notes-plus/phone-list-dark.webp" alt="A checklist called Saturday market with two of seven items ticked" width="640" height="1313" loading="lazy"></span>
+            <span class="shot "><img class="l" src="../../assets/img/notes-plus/phone-day-light.webp" alt="A journal day with a mood, a picture of the sea and a few lines" width="640" height="1313" loading="lazy"><img class="d" src="../../assets/img/notes-plus/phone-day-dark.webp" alt="A journal day with a mood, a picture of the sea and a few lines" width="640" height="1313" loading="lazy"></span>
+            <span class="shot "><img class="l" src="../../assets/img/notes-plus/phone-map-light.webp" alt="A mind map about Lisbon with coloured branches" width="640" height="1313" loading="lazy"><img class="d" src="../../assets/img/notes-plus/phone-map-dark.webp" alt="A mind map about Lisbon with coloured branches" width="640" height="1313" loading="lazy"></span>
+            <span class="shot "><img class="l" src="../../assets/img/notes-plus/phone-sketch-light.webp" alt="A drawing of a chair and a plant by a window" width="640" height="1313" loading="lazy"><img class="d" src="../../assets/img/notes-plus/phone-sketch-dark.webp" alt="A drawing of a chair and a plant by a window" width="640" height="1313" loading="lazy"></span>
+            <span class="shot "><img class="l" src="../../assets/img/notes-plus/phone-voice-light.webp" alt="Three named voice recordings with their waveforms" width="640" height="1313" loading="lazy"><img class="d" src="../../assets/img/notes-plus/phone-voice-dark.webp" alt="Three named voice recordings with their waveforms" width="640" height="1313" loading="lazy"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <section class="both" id="sync">
+      <h2>Tick it here, it’s ticked there</h2>
+      <p>Try it on either one. Sign in and your notes keep in step on Android, Windows, Linux and the web. Don’t, and they stay on your device.</p>
+      <div class="pair">
+        <svg class="ink" aria-hidden="true"><path class="way"/><path class="run"/></svg>
+        <div class="pad" role="group" aria-label="A list on a computer">
+          <h3>Saturday market</h3>
+          <label><input type="checkbox" checked><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7"/><path pathLength="1" d="M7 15l6 6L26 2"/></svg><span>Bread, the seeded one</span></label>
+          <label><input type="checkbox"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7"/><path pathLength="1" d="M7 15l6 6L26 2"/></svg><span>Coffee beans</span></label>
+          <label><input type="checkbox"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7"/><path pathLength="1" d="M7 15l6 6L26 2"/></svg><span>Lemons</span></label>
+          <label><input type="checkbox"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7"/><path pathLength="1" d="M7 15l6 6L26 2"/></svg><span>Candles for Thursday</span></label>
+          <label><input type="checkbox"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7"/><path pathLength="1" d="M7 15l6 6L26 2"/></svg><span>Something for the neighbours</span></label>
+          <small aria-live="polite">1 of 5 done</small>
+        </div>
+        <div class="pad tall" role="group" aria-label="The same list on a phone">
+          <h3>Saturday market</h3>
+          <label><input type="checkbox" checked><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7"/><path pathLength="1" d="M7 15l6 6L26 2"/></svg><span>Bread, the seeded one</span></label>
+          <label><input type="checkbox"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7"/><path pathLength="1" d="M7 15l6 6L26 2"/></svg><span>Coffee beans</span></label>
+          <label><input type="checkbox"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7"/><path pathLength="1" d="M7 15l6 6L26 2"/></svg><span>Lemons</span></label>
+          <label><input type="checkbox"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7"/><path pathLength="1" d="M7 15l6 6L26 2"/></svg><span>Candles for Thursday</span></label>
+          <label><input type="checkbox"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="7"/><path pathLength="1" d="M7 15l6 6L26 2"/></svg><span>Something for the neighbours</span></label>
+          <small aria-live="polite">1 of 5 done</small>
+        </div>
+      </div>
+    </section>
+
+  <section class="quiet night" id="private">
+    <canvas class="rules" aria-hidden="true"></canvas><canvas id="knot" aria-hidden="true"></canvas>
+    <h2>Some of it is nobody’s business</h2>
+    <p class="soft">Behind the notes there’s an encrypted vault for photos and videos, a chat that never rings, and notes that aren’t on the list. Nobody finds them by looking.</p>
+    <div class="go"><a class="nbtn" href="https://notes.talken.in/private.html" target="_blank" rel="noopener">See the private spaces</a></div>
+  </section>
+
+  <section class="get" id="get">
+    <svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><path class="ring" pathLength="1" d="M343 412A178 178 0 1 0 169 412Q256 455 343 412"/><g class="nib"><path class="barrel" pathLength="1" d="M181 398 205 280Q206 276 212 276H300Q306 276 307 280L331 398"/><path class="point" d="M256 172 223 278H289Z"/></g></svg>
+    <div>
+      <h2>Write something down</h2>
+      <a class="nbtn big" href="https://notes.talken.in" target="_blank" rel="noopener">Open notes.talken.in ↗</a>
+      <p class="soft">Free, all of it: no trial, no ads, nothing to buy. Android, Windows, Linux and the web.</p>
+      <p class="after"><a class="link" href="https://notes.talken.in/docs.html" target="_blank" rel="noopener">Read the docs</a><a class="link" href="download.html">Download</a><a class="link" href="../notes-plus-inside.html">How I built it</a><a class="link" href="https://github.com/Shashwat-Gupta57/Notes-Plus" target="_blank" rel="noopener">See the code</a></p>
+    </div>
+  </section>
+</div>
+<nav class="wrap pv-pager mono" aria-label="More projects"><a href="../../projects/talken/"><span class="dim">← previous project</span>Talken</a><a href="../../projects/dyna/"><span class="dim">next project →</span>Dyna</a></nav></div></main>
+  <footer class="foot">
+    <div class="wrap foot-inner mono">
+      <span>Notes+ · © <span id="year">2026</span> Shashwat Gupta · Flex Studios</span>
+      <span class="ms-foot-links"><a href="index.html">Overview</a> · <a href="https://notes.talken.in/docs.html">Docs</a> · <a href="download.html">Download</a></span>
+      <a href="../../work.html">← all projects</a>
+    </div>
+  </footer>
+
+  <script src="../../js/projects.js?v=dev"></script>
+  <script src="../../js/render.js?v=dev"></script>
+  <script src="../../js/paths.js?v=dev" defer></script>
+  <script src="../../js/main.js?v=dev" defer></script>
+  <script src="../../js/gate.js?v=dev" defer></script>
+  <script src="../../js/build.js?v=dev" defer></script>
+  <script type="module" src="../../js/essence/notes-plus.js?v=dev"></script>
+</body>
+</html>

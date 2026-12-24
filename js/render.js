@@ -202,7 +202,7 @@
       var tab = function (href, label, key) { return '<a href="' + href + '"' + (active === key ? ' aria-current="page"' : '') + '>' + label + '</a>'; };
       return '<header class="ms-nav" id="nav"><div class="wrap ms-nav-inner">' +
         '<a class="ms-brand" href="index.html">' + mark(p, 'ms-logo') + '<span>' + esc(p.title) + '</span></a>' +
-        '<nav class="ms-tabs mono" aria-label="' + esc(p.title) + '">' + tab('index.html', 'Overview', 'home') + (site.docs ? '<a href="' + esc(site.docs) + '" target="_blank" rel="noopener">Docs ↗</a>' : tab('docs.html', 'Docs', 'docs')) + tab('download.html', 'Download', 'download') +
+        '<nav class="ms-tabs mono" aria-label="' + esc(p.title) + '">' + tab('index.html', 'Overview', 'home') + (site.docs ? linkHTML({ label: site.docsLabel || 'Docs', href: site.docs }, '') : tab('docs.html', 'Docs', 'docs')) + tab('download.html', 'Download', 'download') +
           (gh ? '<a href="' + esc(gh) + '" target="_blank" rel="noopener">GitHub ↗</a>' : '') + '</nav>' +
         '<a class="ms-home mono" href="' + BASE + 'work.html" title="Shashwat Gupta — all projects"><span class="brand-mark">SG</span><span class="ms-home-label">all projects</span></a>' +
         '<button class="theme-btn" id="themeBtn" aria-label="Toggle colour theme"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></button>' +
@@ -439,7 +439,7 @@
         body = '<div class="ms-release" data-reveal><p class="eyebrow mono">' + esc(p.status || 'not released yet') + '</p><h2>No public download yet</h2><p>' +
           (gh ? 'The source is public — <a class="ink-link" href="' + esc(gh) + '" target="_blank" rel="noopener">browse it on GitHub</a>.' : esc(p.title) + ' isn’t publicly released. The <a class="ink-link" href="docs.html">docs</a> explain how it works.') + '</p></div>';
       }
-      var html = heroFor(p, 'Get ' + p.title, rel ? 'Version ' + esc(rel.tag.replace(/^v/, '')) + ' · released ' + esc(rel.date) + ' · free and open source.' : esc(p.tagline),
+      var html = heroFor(p, 'Get ' + p.title, rel ? 'Version ' + esc(rel.tag.replace(/^v/, '')) + ' · released ' + esc(rel.date) + ' · ' + esc((d.site || {}).terms || 'free and open source') + '.' : esc(p.tagline),
         d.site && d.site.get ? '<div class="pv-links"><a class="btn btn-solid" href="' + esc(d.site.get) + '">' + esc(d.site.getLabel || 'Download the newest version') + '</a><a class="btn btn-ghost" href="' + esc(d.site.href) + '" target="_blank" rel="noopener">Visit ' + esc(d.site.label) + ' ↗</a></div>' : '', '') +
         '<section class="section pv-sec"><div class="wrap">' + body + '</div></section>';
       return siteNav(p, 'download') + '<main id="main"><div id="pview" data-project="' + esc(p.id) + '">' + html + pager(p) + '</div></main>';
