@@ -1,0 +1,39 @@
+<!-- Ping Pong's own site: one long table with a line down the middle, and the case that the match is fixed. Every claim was checked by running panel.java -->
+<div class="tt" data-bg="2">
+  <section class="tt-hero" id="play" data-on="title">
+    <canvas tabindex="0" aria-label="The table. Player 1 has W and S, Player 2 has the up and down arrows, Space pauses"></canvas>
+    <h1><span>Ping</span> <span>Pong</span></h1>
+    <div class="tt-side"><p>Player 1</p><button type="button" data-act="two">Two players</button><small class="keys"><kbd>W</kbd> <kbd>S</kbd> against <kbd>↑</kbd> <kbd>↓</kbd></small><small class="touch">Drag up and down on your half</small></div>
+    <div class="tt-side"><p>Player 2</p><button type="button" data-act="one">Play the computer</button><small>You’re Player 1. That’s <a href="#fixed">an advantage</a>.</small></div>
+    <div class="tt-over" hidden><p data-title></p><p data-sub></p><button type="button" data-act="go"></button> <button type="button" data-act="menu">Leave the table</button></div>
+  </section>
+
+  <section id="fixed">
+    <div class="tt-text"><h2>Player 2 can’t win</h2><p>In my Ping Pong you don’t score when the other one misses. You score when you hit. The first miss ends the match, and more hits wins.</p><p>But the ball always goes to Player 1 first, and then you take turns. So Player 2 can catch up. Never get ahead.</p><p>Don’t believe me. Make Player 2 win.</p></div>
+    <div class="tt-pad" aria-label="A match you decide">
+      <p class="tt-score" aria-live="polite"><b data-s1>0</b><b data-s2>0</b></p><p class="tt-turn" data-turn aria-live="polite">The ball goes to Player 1</p>
+      <p class="tt-row"><button type="button" data-pad="hit">Hit it</button><button type="button" data-pad="miss">Miss it</button></p>
+      <dl><div><dt>Player 1 won</dt><dd data-t="0">0</dd></div><div><dt>Draw</dt><dd data-t="1">0</dd></div><div><dt>Player 2 won</dt><dd data-t="2">0</dd></div></dl>
+      <p><button type="button" class="plain" data-pad="many">Play 1,000 matches for me</button></p></div>
+  </section>
+
+  <section id="late" class="flip">
+    <div class="tt-text"><h2>Unless you’re late</h2><p>There’s one way out. Let the ball in beside the end of your paddle, then move onto it.</p><p>Now it’s stuck to you. Every step it touches the paddle counts as another hit, so it rattles, and your score runs: more than a hundred from a single save. Then it slips out behind you. You’ve lost the ball, and won the match.</p></div>
+    <figure><canvas role="img" aria-label="Slow motion: the ball slips in beside Player 2’s paddle, rattles against it, and the score goes up"></canvas><figcaption><span data-late aria-live="polite"></span><button type="button" data-act="late">Again, slowly</button></figcaption></figure>
+  </section>
+
+  <section id="path">
+    <div class="tt-text"><h2>One angle, for ever</h2><p>The ball moves two pixels across and two pixels up or down, always. It doesn’t matter where on the paddle you hit it. It leaves at 45 degrees.</p><p>So the size of your screen decides where every ball will land, before anyone has served.</p><p class="tt-fact" data-path aria-live="polite"></p></div>
+    <figure><canvas role="img" aria-label="The path of the ball across a screen, hit after hit"></canvas><figcaption><label><span data-hits></span><input type="range" min="1" max="60" value="7" aria-label="Hits to draw"></label><span class="tt-sizes"></span></figcaption></figure>
+  </section>
+
+  <section id="dress" class="flip">
+    <div class="tt-text"><h2>54 ways to look</h2><p>The ball, both paddles and the table, just as on the pause screen of the game. Press one: this whole page is the table.</p></div>
+    <div class="tt-dress"><p><span>Ball</span><button type="button" data-dress="ball"></button></p><p><span>Paddle 1</span><button type="button" data-dress="p1"></button></p><p><span>Paddle 2</span><button type="button" data-dress="p2"></button></p><p><span>Background</span><button type="button" data-dress="bg"></button></p></div>
+  </section>
+
+  <section id="get">
+    <div class="tt-text"><h2>Now find a Player 2</h2><p>The Windows game is for two people at one keyboard. 123 KB, with Java 21 or newer.</p><p>Tell them about the late save. Or don’t.</p><p class="tt-row"><a href="download.html">Download</a><a href="docs.html">Read the laws</a><a href="https://github.com/Shashwat-Gupta57/Ping-Pong" target="_blank" rel="noopener">Source code</a></p></div>
+    <figure><img src="../../assets/img/shots/pingpong-2.webp" width="1600" height="1000" alt="The Windows game: two white paddles, a cyan ball, one hit each"></figure>
+  </section>
+</div>

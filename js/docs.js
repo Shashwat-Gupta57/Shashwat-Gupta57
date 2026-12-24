@@ -130,7 +130,7 @@ window.DOCS = {
     controls: [
       { keys: 'W / S', action: 'Left paddle up / down' },
       { keys: '↑ / ↓', action: 'Right paddle up / down' },
-      { keys: 'Space', action: 'Pause / resume' },
+      { keys: 'Space', action: 'Pause; RESUME GAME on the pause screen goes on' },
       { keys: 'Enter', action: 'Move to the next name field on the start screen' }
     ],
     guide: [
