@@ -27,10 +27,12 @@
   // the tour glides steadily: a share of the screen height per second, slower while lots on screen is unbuilt
   var GLIDE = { base: .085, busy: .28, some: .6, idle: 3, smooth: 450, holdAt: .25, creepAt: .5, creep: .18 };
   var HELPERS = 3;
+  var SPEEDS = [1, 1.5, 2, 4], SPEED = 1.5;   // the tour starts at 1.5×; its button goes round the others
   // Parts that run on code: a cursor right-clicks, picks "Write code…", and the part's real source is
   // typed into an editor beside it (read from the site's own scripts, so it's always the current code)
   var CODE = [
     { sel: '.term', file: 'main.js', from: '(function walker()', lines: 30 },
+    { sel: '.hn-stage', file: 'honours.js', from: '/* ---- the timeline.', lines: 12 },
     { sel: '.spider-box', file: 'spider.js', from: '  function drawSpider(', lines: 30 },
     { sel: '.cn-view', file: 'constellation.js', from: '    /* ---------- the camera ---------- */', lines: 30 },
     { sel: '.cn-svg', file: 'constellation.js', from: "    // the spider's web", lines: 26 },
@@ -214,6 +216,8 @@
   function reveal(layer, how) {
     layer.el.setAttribute('data-sw', '1');
     var d = (how === 'wipe' ? T.wipe : how === 'fade' ? 1400 : 380) / state.speed;
+    // the coat scene comes down from above, like a stage curtain let go
+    if (how === 'wipe' && layer.el.hasAttribute('data-drop')) { layer.el.animate([{ translate: '0 -102%' }, { translate: '0 0', offset: .62, easing: 'ease-out' }, { translate: '0 -2.2%', offset: .8, easing: 'ease-in' }, { translate: '0 0' }], { duration: 1500 / state.speed, easing: 'cubic-bezier(.5,0,.9,.6)' }); return; }
     if (how === 'fade') { layer.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: d, easing: 'ease-out' }); return; }
     if (how === 'wipe') layer.el.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: d, easing: 'cubic-bezier(.16,1,.3,1)' });
     else if (how === 'pop') layer.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: d, easing: 'ease-out' });
@@ -560,7 +564,7 @@
       '<span class="sw-layers"><b data-sw-built>0</b> / ' + total + ' layers</span>' +
       '<span class="sw-bar" aria-hidden="true"><i></i></span>' +
       '<button type="button" data-a="tour" aria-pressed="true">Touring</button>' +
-      '<button type="button" data-a="speed" aria-label="Build speed">1×</button>' +
+      '<button type="button" data-a="speed" aria-label="Build speed">' + SPEED + '×</button>' +
       '<button type="button" data-a="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sw-wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Tap for sound</span></button>' +
       '<button type="button" data-a="skip" aria-label="Skip the build (Esc)">✕</button>';
   }
@@ -676,7 +680,11 @@
       // is still unbuilt, keeps a gentle pace otherwise, and speeds up across stretches with nothing to do.
       // And it never carries unfinished work out of view: while the highest unfinished piece on screen
       // is near the top it holds still, and creeps while it's in the upper half.
-      if (state.tour) {
+      // the coat scene plays itself while it fills the screen; the cursors step aside for it
+      var show = state.tour && window.SGCoat ? window.SGCoat.glide(dt / 1000 * state.speed) : null;
+      state.agents.forEach(function (a) { var to = show != null && !a.task ? 0 : 1; a.alpha = (a.alpha == null ? 1 : a.alpha) + (to - (a.alpha == null ? 1 : a.alpha)) * Math.min(1, dt / 260); });
+      if (show != null) { state.sy = show; state.v = GLIDE.base * H * state.speed; state.lastGain = now; window.scrollTo({ top: show, behavior: 'instant' }); }
+      else if (state.tour) {
         var max = document.documentElement.scrollHeight - H;
         var pace = pending > 8 ? GLIDE.busy : pending > 3 ? GLIDE.some : pending === 0 && !busyHere ? GLIDE.idle : 1;
         if (!(state.frameN = (state.frameN || 0) + 1) || state.frameN % 4 === 0) state.top = topUnfinished();
@@ -813,7 +821,7 @@
     if (direct) tile.style.display = 'none';
 
     state = { layers: layers, jobs: jobs, agents: agents, canvas: canvas, ctx: canvas.getContext('2d'), tile: tile, hud: hud, fading: [],
-              built: 0, head: 0, sets: [], flashes: [], speed: 1, tour: true, sound: false, phase: 'scan', t0: performance.now() };
+              built: 0, head: 0, sets: [], flashes: [], speed: SPEED, tour: true, sound: false, phase: 'scan', t0: performance.now() };
     state.msg = hud.querySelector('.sw-msg'); state.msg.innerHTML = 'Scanning page…';
     if (direct) { state.phase = 'build'; state.tStart = state.t0; state.msg.innerHTML = '<b>' + agents.length + '</b> agents'; }
     state.builtEl = hud.querySelector('[data-sw-built]'); state.barI = hud.querySelector('.sw-bar i');
@@ -834,7 +842,7 @@
       if (a === 'close') { hud.remove(); return; }
       if (!state) return;
       if (a === 'tour') setTour(!state.tour);
-      else if (a === 'speed') { state.speed = state.speed >= 4 ? 1 : state.speed * 2; b.textContent = state.speed + '×'; }
+      else if (a === 'speed') { state.speed = SPEEDS[(SPEEDS.indexOf(state.speed) + 1) % SPEEDS.length]; b.textContent = state.speed + '×'; }
       else if (a === 'sound') {
         state.sound = !state.sound; b.setAttribute('aria-pressed', String(state.sound));
         if (state.sound && !ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (x) {} }

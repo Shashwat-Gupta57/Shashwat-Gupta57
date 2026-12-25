@@ -14,6 +14,7 @@
   <script src="js/prebuild.js?v=dev" data-auto></script>
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="css/style.css?v=dev" />
+  <link rel="stylesheet" href="css/honours.css?v=dev" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -145,11 +146,28 @@
       </div>
     </section>
 
+    <!-- ============ THE COAT: scroll through it (js/honours.js) ============ -->
+    <section class="hn" id="coat" data-hue="story" aria-label="President of the G.K. Association, St. Joseph’s College, 2026–27, and 27 certificates">
+      <div class="hn-scene">
+        <div class="hn-stage sw-atom" data-drop>
+          <canvas aria-hidden="true"></canvas>
+          <img class="hn-still" src="assets/img/honours/coat.webp" alt="A navy school coat with a white satin sash: President, G.K. Association, SJC Prayagraj, 2026–27" width="2174" height="2894" loading="lazy" />
+          <p class="hn-tag eyebrow mono"><span class="sec-num">02</span> The coat</p>
+          <p class="hn-hint" data-hint></p>
+          <div class="hn-cap" data-cap="who"><b>President</b><span>G.K. Association</span><small>St. Joseph’s College, 2026–27</small></div>
+          <div class="hn-num" data-cap="num" aria-hidden="true"><b data-n>1</b><span data-t></span><small data-s></small></div>
+          <div class="hn-end" data-cap="end"><b lang="la">Semper sursum</b><span>Always upward</span></div>
+          <p class="hn-bar"><button type="button" data-book>All certificates</button><button type="button" data-sound aria-pressed="false">Sound off</button><a href="#work">Skip ↓</a></p>
+          <div class="hn-line" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ THE WEB: every project on one map ============ -->
     <section class="section cn-section flow" id="work" data-hue="work">
       <div class="wrap">
-        <header class="sec-head" data-step="02" data-reveal>
-          <span class="sec-num mono">02</span>
+        <header class="sec-head" data-step="03" data-reveal>
+          <span class="sec-num mono">03</span>
           <div>
             <p class="eyebrow mono">The web</p>
             <h2 class="sec-title"><span class="decrypt" data-text="Everything">Everything</span> <em>is connected.</em></h2>
@@ -166,10 +184,10 @@
 
     <!-- ============ JOURNEY: scroll down, travel sideways ============ -->
     <section class="journey flow" id="journey" data-hue="story" data-hscroll>
-      <div class="hz-pin" data-step="03">
+      <div class="hz-pin" data-step="04">
         <div class="hz-track">
           <div class="hz-intro">
-            <p class="eyebrow mono"><span class="sec-num">03</span> Origin</p>
+            <p class="eyebrow mono"><span class="sec-num">04</span> Origin</p>
             <h2 class="sec-title"><span class="decrypt" data-text="From “boring”">From “boring”</span> <em>to decentralized.</em></h2>
             <p class="sec-sub">Until my 9th-grade half-yearlies I genuinely disliked coding. Two years later, I had a peer-to-peer messenger in beta.</p>
             <p class="hz-period mono">Oct 2023 <span>→</span> Apr 2027</p>
@@ -226,20 +244,6 @@
             <figcaption class="mono">where it’s all heading → <a class="ink-link" href="projects/talken/">Talken</a></figcaption>
           </figure>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ THE COAT: a dark room, a light you hold, and the way into the film (honours.html) ============ -->
-    <section class="coat" id="coat" data-hue="story" data-coat>
-      <div class="coat-in">
-        <div class="coat-copy" data-step="04">
-          <p class="eyebrow mono"><span class="sec-num">04</span> The coat</p>
-          <h2 class="sec-title">Always <em>upward.</em></h2>
-          <p class="sec-sub">President of the G.K. Association, St. Joseph’s College, 2026–27. The motto on the sash says it in Latin: <i lang="la">semper sursum</i>. Turn the lights off and see what the coat carries.</p>
-          <p class="hero-actions"><a class="btn btn-solid" href="honours.html#sound">Watch with sound</a><a class="btn btn-ghost" href="honours.html">Without sound</a></p>
-          <p class="mono dim">a minute and a half</p>
-        </div>
-        <div class="coat-fig sw-atom"><img src="assets/img/honours/coat-s.webp" alt="A navy school coat with a white satin sash that says President, G.K. Association, 2026–27" width="900" height="1198" loading="lazy" /><img class="lit" src="assets/img/honours/coat-s.webp" alt="" width="900" height="1198" loading="lazy" /><img class="sash" src="assets/img/honours/sash-s.webp" alt="" width="900" height="1198" loading="lazy" /></div>
       </div>
     </section>
 
@@ -329,10 +333,13 @@
     </div>
   </footer>
 
+  <dialog class="hn-book" aria-label="All certificates"><h2>All 27</h2><ol data-list></ol><button type="button" class="x" aria-label="Close">×</button></dialog>
+  <dialog class="hn-view" aria-label="Certificate"><img alt="" /><p><button type="button" data-prev aria-label="Previous">←</button><span><b data-v></b><small data-w></small></span><button type="button" data-next aria-label="Next">→</button></p><button type="button" class="x" aria-label="Close">×</button></dialog>
+
   <script src="js/projects.js?v=dev"></script>
   <script src="js/render.js?v=dev"></script>
+  <script type="module" src="js/honours.js?v=dev"></script>
   <script src="js/structure.js?v=dev"></script>
-  <script src="js/coat.js?v=dev" defer></script>
   <script src="js/releases.js?v=dev"></script>
   <script src="js/paths.js?v=dev" defer></script>
   <script src="js/spider.js?v=dev" defer></script>

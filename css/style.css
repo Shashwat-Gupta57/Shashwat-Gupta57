@@ -1497,10 +1497,3 @@ html.sw-on .hz-dot { transform: translate(-50%, -50%); transition: none; }
   .np-gallery { grid-template-columns: 1fr; }
   .np-gallery .wide { grid-column: auto; }
 }
-
-/* ---------- the coat (js: coat): always a dark room, in both themes ---------- */
-.coat { --text: #eef0f6; --muted: #b4bacb; --dim: #8a91a5; --line-2: #ffffff3d; --accent: #ffd9a3; --accent-ink: #030407; position: relative; z-index: 1; background: #030407; color: var(--text); overflow: hidden; }
-.coat-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 5vw, 90px); align-items: center; max-width: var(--maxw); min-height: 100svh; margin: 0 auto; padding: 70px var(--gutter); } .coat .sec-title em { color: var(--accent); } .coat .sec-title { font-size: clamp(54px, 7.4vw, 112px); } .coat .sec-sub { margin: 24px 0 30px; padding: 0; max-width: 31em; justify-self: start; font-size: clamp(17px, 1.3vw, 20px); } .coat .hero-actions { margin-bottom: 14px; }
-.coat-fig { position: relative; --x: 40%; --y: 40%; justify-self: center; width: min(100%, 66svh); } .coat-fig img { display: block; width: 100%; height: auto; filter: brightness(.13) saturate(.7); } .coat-fig .lit, .coat-fig .sash { position: absolute; inset: 0; } .coat-fig .lit { filter: brightness(1.12); mask-image: radial-gradient(circle at var(--x) var(--y), #000 0, #000b 13%, #0004 27%, #0000 44%); -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 0, #000b 13%, #0004 27%, #0000 44%); } .coat-fig .sash { opacity: 0; filter: brightness(1.05) drop-shadow(0 0 26px #9db6ff99); transition: opacity .9s; } .coat:has(.hero-actions a:is(:hover, :focus-visible)) .sash { opacity: 1; }
-.coat::after { content: ""; position: fixed; inset: 0; z-index: 9999; background: #030407; opacity: 0; pointer-events: none; transition: opacity .8s; } .lights-out .coat::after { opacity: 1; } .lights-out { overflow: hidden; }
-@media (max-width: 860px) { .coat-in { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 80px; } .coat-fig { order: -1; width: min(82%, 400px); } }
